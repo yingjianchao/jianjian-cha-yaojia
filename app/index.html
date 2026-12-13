@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>健健查药价 · 全国药品与医疗服务价格地图</title>
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 <header>
@@ -22,9 +22,16 @@
     </div>
     <div class="summary"><span class="badge" id="count">加载中…</span><span>数据来自公开公示，未收录项不会被编造</span></div>
     <div id="loading" class="loading">正在读取价格数据…</div>
+    <div class="col-toggles" id="colToggles" aria-label="可选显示列">
+      <span>列显示：</span>
+      <button type="button" class="col-toggle" data-col="code" aria-pressed="false">医保编码</button>
+      <button type="button" class="col-toggle" data-col="city" aria-pressed="false">城市</button>
+      <button type="button" class="col-toggle" data-col="captured_at" aria-pressed="false">日期</button>
+      <button type="button" class="col-toggle" data-col="note" aria-pressed="false">备注</button>
+    </div>
     <div style="overflow-x:auto">
       <table>
-        <thead><tr><th>名称 / 通用名</th><th title="药品为国家医保药品代码（品种层），医疗服务项目为15位医保项目编码；未收录显示 —">医保编码</th><th>规格</th><th>省份</th><th>城市</th><th>渠道</th><th>价格类型</th><th>价格</th><th>来源</th><th>日期</th><th>备注</th></tr></thead>
+        <thead><tr><th data-col="name">名称 / 通用名</th><th data-col="code" class="col-hidden" title="药品为国家医保药品代码（品种层），医疗服务项目为15位医保项目编码；未收录显示 —">医保编码</th><th data-col="spec">规格</th><th data-col="province">省份</th><th data-col="city" class="col-hidden">城市</th><th data-col="channel">渠道</th><th data-col="price_type">价格类型</th><th data-col="price">价格</th><th data-col="source">来源</th><th data-col="captured_at" class="col-hidden">日期</th><th data-col="note" class="col-hidden">备注</th></tr></thead>
         <tbody id="tbody"></tbody>
       </table>
     </div>
@@ -42,6 +49,6 @@
     <p><b>比价前请对齐：</b>通用名、剂型、规格、生产企业、包装数量。本页非购药建议，实际价格以门店/医院为准。</p>
   </section>
 </main>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

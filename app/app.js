@@ -12,11 +12,31 @@ let rows = [];
 let currentList = [];
 let visibleLimit = 300;
 const PAGE_SIZE = 300;
+const OPTIONAL_COLS = ['code','city','captured_at','note'];
+const visibleCols = new Set();
+try {
+  JSON.parse(localStorage.getItem('jjcyj_cols') || '[]').forEach(c => {
+    if (OPTIONAL_COLS.includes(c)) visibleCols.add(c);
+  });
+} catch (e) {}
 
 function $(id) { return document.getElementById(id); }
 function fillSelect(sel, vals) { vals.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=v; sel.appendChild(o); }); }
 function showNotice(msg) { const n=$('notice'); n.textContent=msg; n.style.display='block'; }
 function cell(row, key, cls) { const td=document.createElement('td'); if(cls) td.className=cls; td.textContent=row[key] ?? ''; return td; }
+
+function updateColumns() {
+  document.querySelectorAll('th[data-col]').forEach(th => {
+    const col = th.dataset.col;
+    th.classList.toggle('col-hidden', OPTIONAL_COLS.includes(col) && !visibleCols.has(col));
+  });
+  document.querySelectorAll('.col-toggle').forEach(btn => {
+    const on = visibleCols.has(btn.dataset.col);
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  try { localStorage.setItem('jjcyj_cols', JSON.stringify([...visibleCols])); } catch (e) {}
+}
 
 function renderProvinces() {
   const host=$('provGrid'); host.textContent='';
@@ -56,13 +76,15 @@ function paintRows() {
     const n=document.createElement('div'); n.textContent=r.name; c0.appendChild(n);
     const m=document.createElement('div'); m.className='muted'; m.textContent='通用名：'+(r.generic_name||'—'); c0.appendChild(m);
     tr.appendChild(c0);
-    const codeCell = document.createElement('td');
-    codeCell.className = 'code';
-    codeCell.textContent = r.code || '—';
-    tr.appendChild(codeCell);
+    if (visibleCols.has('code')) {
+      const codeCell = document.createElement('td');
+      codeCell.className = 'code';
+      codeCell.textContent = r.code || '—';
+      tr.appendChild(codeCell);
+    }
     tr.appendChild(cell(r,'spec'));
     tr.appendChild(cell(r,'province'));
-    tr.appendChild(cell(r,'city'));
+    if (visibleCols.has('city')) tr.appendChild(cell(r,'city'));
     tr.appendChild(cell(r,'channel'));
     const pt = cell(r,'price_type');
     const help = PRICE_TYPE_HELP[r.price_type];
@@ -76,8 +98,9 @@ function paintRows() {
       a.textContent=r.source||'来源链接'; cs.appendChild(a);
     } else { cs.textContent=r.source||''; }
     tr.appendChild(cs);
-    tr.appendChild(cell(r,'captured_at'));
-    tr.appendChild(cell(r,'note')); tbody.appendChild(tr);
+    if (visibleCols.has('captured_at')) tr.appendChild(cell(r,'captured_at'));
+    if (visibleCols.has('note')) tr.appendChild(cell(r,'note'));
+    tbody.appendChild(tr);
   });
   const btn=$('loadMore');
   if (btn) {
@@ -94,6 +117,14 @@ fetch('data/prices.json')
     ['q','fProv','fChannel','fType'].forEach(id=>{ $(id).addEventListener('input',renderTable); $(id).addEventListener('change',renderTable); });
     const btn=$('loadMore');
     if (btn) btn.addEventListener('click',()=>{ visibleLimit+=PAGE_SIZE; paintRows(); });
+    document.querySelectorAll('.col-toggle').forEach(b=>{
+      b.addEventListener('click',()=>{
+        const col=b.dataset.col;
+        if (visibleCols.has(col)) visibleCols.delete(col); else visibleCols.add(col);
+        updateColumns(); paintRows();
+      });
+    });
+    updateColumns();
     renderProvinces(); renderTable();
   })
   .catch(err => { $('loading').style.display='none'; showNotice('价格数据加载失败：'+err.message); });
