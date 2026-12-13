@@ -18,6 +18,8 @@ th { color:#52606d; font-weight:600; background:#f8fafc; }
 .code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; color:#4b5563; white-space:nowrap; }
 td a { color:#2b6cb0; text-decoration:none; }
 td a:hover { text-decoration:underline; }
+.drug-link { color:#17568f; text-decoration:none; font-weight:600; }
+.drug-link:hover { text-decoration:underline; color:#0f4374; }
 .muted { color:#6b7280; font-size:12px; }
 .prov-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(168px,1fr)); gap:8px; margin-top:10px; }
 .prov { border:1px solid #e3e8ef; border-radius:8px; padding:9px 10px; font-size:13px; }

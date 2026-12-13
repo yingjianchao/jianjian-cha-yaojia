@@ -127,6 +127,15 @@
       },
       "record_id": {
         "type": "string"
+      },
+      "wiki_url": {
+        "type": "string"
+      },
+      "wiki_title": {
+        "type": "string"
+      },
+      "wiki_direct": {
+        "type": "boolean"
       }
     }
   }

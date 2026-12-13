@@ -25,6 +25,31 @@ function fillSelect(sel, vals) { vals.forEach(v => { const o=document.createElem
 function showNotice(msg) { const n=$('notice'); n.textContent=msg; n.style.display='block'; }
 function cell(row, key, cls) { const td=document.createElement('td'); if(cls) td.className=cls; td.textContent=row[key] ?? ''; return td; }
 
+function drugNameCell(r) {
+  const td = document.createElement('td');
+  const n = document.createElement('div');
+  if (r.wiki_url) {
+    const a = document.createElement('a');
+    a.href = r.wiki_url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.className = 'drug-link';
+    a.textContent = r.name;
+    a.title = r.wiki_direct
+      ? ('维基百科：' + (r.wiki_title || r.name))
+      : ('在维基百科搜索：' + (r.wiki_title || r.name));
+    n.appendChild(a);
+  } else {
+    n.textContent = r.name;
+  }
+  td.appendChild(n);
+  const m = document.createElement('div');
+  m.className = 'muted';
+  m.textContent = '通用名：' + (r.generic_name || '—');
+  td.appendChild(m);
+  return td;
+}
+
 function updateColumns() {
   document.querySelectorAll('th[data-col]').forEach(th => {
     const col = th.dataset.col;
@@ -72,10 +97,7 @@ function paintRows() {
   const tbody=$('tbody'); tbody.textContent='';
   currentList.slice(0,visibleLimit).forEach(r=>{
     const tr=document.createElement('tr');
-    const c0=document.createElement('td');
-    const n=document.createElement('div'); n.textContent=r.name; c0.appendChild(n);
-    const m=document.createElement('div'); m.className='muted'; m.textContent='通用名：'+(r.generic_name||'—'); c0.appendChild(m);
-    tr.appendChild(c0);
+    tr.appendChild(drugNameCell(r));
     if (visibleCols.has('code')) {
       const codeCell = document.createElement('td');
       codeCell.className = 'code';
