@@ -30,4 +30,6 @@ td a:hover { text-decoration:underline; }
 .has-tip::after { content:attr(data-tip); display:none; position:absolute; left:0; top:100%; width:260px; padding:8px 10px; background:#1f2937; color:#fff; border-radius:6px; font-size:12px; line-height:1.5; white-space:normal; z-index:10; box-shadow:0 4px 12px rgba(0,0,0,.15); }
 .has-tip:hover::after, .has-tip:focus::after { display:block; }
 .loading { padding:24px; text-align:center; color:#6b7280; }
+.load-more { display:block; margin:14px auto 2px; padding:9px 18px; border:1px solid #b9cdf0; border-radius:8px; background:#f4f8ff; color:#17568f; font-size:13px; cursor:pointer; }
+.load-more:hover { background:#e8f1fb; }
 @media (max-width:760px){ .controls{grid-template-columns:1fr;} header h1{font-size:18px;} th,td{padding:7px 6px;font-size:12px;} }

@@ -9,6 +9,9 @@ const PRICE_TYPE_HELP = {
   '政府指导价': '政府制定的医疗服务项目价格标准，公立医疗机构按此执行；不同城市、医院等级可能不同。'
 };
 let rows = [];
+let currentList = [];
+let visibleLimit = 300;
+const PAGE_SIZE = 300;
 
 function $(id) { return document.getElementById(id); }
 function fillSelect(sel, vals) { vals.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=v; sel.appendChild(o); }); }
@@ -30,18 +33,24 @@ function renderProvinces() {
 }
 
 function renderTable() {
-  const tbody=$('tbody'); tbody.textContent='';
   const q=($('q').value||'').trim().toLowerCase();
   const pv=$('fProv').value, cv=$('fChannel').value, tv=$('fType').value;
-  const list=rows.filter(r=>{
+  currentList=rows.filter(r=>{
     if(pv && r.province!==pv && !String(r.province).includes(pv)) return false;
     if(cv && r.channel!==cv) return false;
     if(tv && r.price_type!==tv) return false;
     if(!q) return true;
     return [r.name,r.generic_name,r.spec,r.manufacturer,r.province,r.city,r.channel,r.price_type,r.note].join(' ').toLowerCase().includes(q);
   }).sort((a,b)=>a.price-b.price || String(a.name).localeCompare(String(b.name),'zh-CN'));
-  $('empty').style.display=list.length?'none':'block';
-  list.forEach(r=>{
+  visibleLimit=PAGE_SIZE;
+  $('empty').style.display=currentList.length?'none':'block';
+  $('count').textContent='当前匹配 '+currentList.length+' 条 / 共收录 '+rows.length+' 条';
+  paintRows();
+}
+
+function paintRows() {
+  const tbody=$('tbody'); tbody.textContent='';
+  currentList.slice(0,visibleLimit).forEach(r=>{
     const tr=document.createElement('tr');
     const c0=document.createElement('td');
     const n=document.createElement('div'); n.textContent=r.name; c0.appendChild(n);
@@ -70,7 +79,11 @@ function renderTable() {
     tr.appendChild(cell(r,'captured_at'));
     tr.appendChild(cell(r,'note')); tbody.appendChild(tr);
   });
-  $('count').textContent='当前显示 '+list.length+' 条 / 共收录 '+rows.length+' 条';
+  const btn=$('loadMore');
+  if (btn) {
+    btn.style.display = visibleLimit < currentList.length ? 'inline-block' : 'none';
+    btn.textContent = '加载更多（已显示 '+Math.min(visibleLimit,currentList.length)+' / '+currentList.length+'）';
+  }
 }
 
 fetch('data/prices.json')
@@ -79,6 +92,8 @@ fetch('data/prices.json')
     rows=d; $('loading').style.display='none';
     fillSelect($('fProv'),PROVINCES); fillSelect($('fChannel'),CHANNELS); fillSelect($('fType'),PTYPES);
     ['q','fProv','fChannel','fType'].forEach(id=>{ $(id).addEventListener('input',renderTable); $(id).addEventListener('change',renderTable); });
+    const btn=$('loadMore');
+    if (btn) btn.addEventListener('click',()=>{ visibleLimit+=PAGE_SIZE; paintRows(); });
     renderProvinces(); renderTable();
   })
   .catch(err => { $('loading').style.display='none'; showNotice('价格数据加载失败：'+err.message); });

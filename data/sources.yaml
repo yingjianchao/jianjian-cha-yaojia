@@ -1,51 +1,187 @@
 # 数据源清单：新增来源必须填写 URL、机构、许可/使用说明与采集规则
-- name: 即墨政务网·通济卫生院西药价格公示
-  url: http://www.jimo.gov.cn/zwzt/ggqsydw/wsjk/jcyljg/tjwsy/zzbs/jg/202507/t20250711_9829146.shtml
-  region: 山东
-  channel: 医院
-  note: 基层医疗机构价格公示
-- name: 平邑县人民政府·临涧镇中心卫生院药品价格及规格
-  url: http://www.pingyi.gov.cn/info/5349/172724.htm
-  region: 山东
-  channel: 医院
-  note: 带量采购价格公示
-- name: 滨州市沾化区人民政府·富国街道社区卫生服务中心价格表
-  url: http://www.zhanhua.gov.cn/art/2026/5/27/art_272540_10420144.html
-  region: 山东
-  channel: 医院
-  note: 药品及耗材价格公示
-- name: 洛阳市偃师人民医院常用药品价格公示
-  url: https://www.yssrmyy.com/4g.php?cid=19&id=1920&m=show
-  region: 河南
-  channel: 医院
-  note: 医院官网价格公示
-- name: 商丘市人民政府·商丘市立医院药品价格
-  url: https://shangqiu.gov.cn/qsygk/wsjkly/sqslyy/zzbs3/jg3/content_204354
-  region: 河南
-  channel: 医院
-  note: 政府信息公开价格目录
-- name: 山东鲁抗医药第十一批全国药品集中采购中选公告
-  url: https://www.cnfin.com/announ/detail/index.html?id=815848836896&code=600956&dannoun=lcdetail&announ=lc
-  region: 全国集采
-  channel: 国家集采
-  note: 上市公司公告披露的中选价与供应省区
-- name: 京东平台公开商品页
-  url: https://dir.jd.com/wiki/jd-geo-detail-a-tuo-fa-ta-ting-gai-pian-20mg-v1-eimm7z
-  region: 全国线上
-  channel: 互联网药店
-  note: 页面价随促销变化；处方药需凭方购买
-- name: 浙江省医疗保障局医疗服务价格项目
-  url: http://ybj.zj.gov.cn/module/download/downfile.jsp?id=0&filename=5f98aac71c9f4362a6c9a3453603b714.pdf
-  region: 浙江
-  channel: 公立医院
-  note: 政府指导价
-- name: 杭州市第一人民医院医疗价格查询
-  url: https://www.hz-hospital.com/service/price_search/id/1?page=116
-  region: 浙江
-  channel: 公立医院
-  note: 医院官网价格公示
-- name: 绍兴市医疗保障局放射检查类医疗服务价格项目通知
-  url: https://minyi.zjzwfw.gov.cn/dczjnewls/upload/attachment/bef3179891ad4a28a1330a3bb7e92766.pdf
-  region: 浙江
-  channel: 公立医院
-  note: 政府指导价，2025-06-01 起执行
+- name: "即墨政务网·通济卫生院西药价格公示"
+  url: "http://www.jimo.gov.cn/zwzt/ggqsydw/wsjk/jcyljg/tjwsy/zzbs/jg/202507/t20250711_9829146.shtml"
+  region: "山东"
+  channel: "医院"
+  count: 8
+  note: "基层医疗机构价格公示"
+- name: "平邑县人民政府·临涧镇中心卫生院药品价格及规格"
+  url: "http://www.pingyi.gov.cn/info/5349/172724.htm"
+  region: "山东"
+  channel: "医院"
+  count: 12
+  note: "带量采购价格公示"
+- name: "滨州市沾化区人民政府·富国街道社区卫生服务中心价格表"
+  url: "http://www.zhanhua.gov.cn/art/2026/5/27/art_272540_10420144.html"
+  region: "山东"
+  channel: "医院"
+  count: 6
+  note: "药品及耗材价格公示"
+- name: "洛阳市偃师人民医院常用药品价格公示"
+  url: "https://www.yssrmyy.com/4g.php?cid=19&id=1920&m=show"
+  region: "河南"
+  channel: "医院"
+  count: 7
+  note: "医院官网价格公示"
+- name: "商丘市人民政府·商丘市立医院药品价格"
+  url: "https://shangqiu.gov.cn/qsygk/wsjkly/sqslyy/zzbs3/jg3/content_204354"
+  region: "河南"
+  channel: "医院"
+  count: 6
+  note: "政府信息公开价格目录"
+- name: "山东鲁抗医药关于参与第十一批全国药品集中采购中选的公告"
+  url: "https://www.cnfin.com/announ/detail/index.html?id=815848836896&code=600956&dannoun=lcdetail&announ=lc"
+  region: "全国集采"
+  channel: "国家集采"
+  count: 3
+  note: "上市公司公告披露的中选价与供应省区"
+- name: "京东平台商品页/京东消费决策中心"
+  url: "https://dir.jd.com/wiki/jd-geo-detail-a-tuo-fa-ta-ting-gai-pian-20mg-v1-eimm7z"
+  region: "全国线上"
+  channel: "互联网药店"
+  count: 5
+  note: "页面价随促销变化；处方药需凭方购买"
+- name: "浙江省医疗保障局·医疗服务价格项目（医技诊疗类）"
+  url: "http://ybj.zj.gov.cn/module/download/downfile.jsp?id=0&filename=5f98aac71c9f4362a6c9a3453603b714.pdf"
+  region: "浙江"
+  channel: "公立医院"
+  count: 8
+  note: "政府指导价"
+- name: "杭州市第一人民医院医疗价格查询"
+  url: "https://www.hz-hospital.com/service/price_search/id/1?page=116"
+  region: "浙江"
+  channel: "公立医院"
+  count: 5
+  note: "医院官网价格公示"
+- name: "绍兴市医疗保障局·放射检查类医疗服务价格项目通知"
+  url: "https://minyi.zjzwfw.gov.cn/dczjnewls/upload/attachment/bef3179891ad4a28a1330a3bb7e92766.pdf"
+  region: "浙江"
+  channel: "公立医院"
+  count: 3
+  note: "政府指导价，2025-06-01 起执行"
+- name: "河北省医保局·国家/联盟(省)集采到期接续药品中选结果表"
+  url: "https://ylbzj.hebei.gov.cn/cms/upload/c6a1c6d8-6954-45dd-8e5e-0f26bba0a2fc.xlsx"
+  region: "河北"
+  channel: "公立医院"
+  count: 197
+  note: "2025-03-06 公布；申报价/中选价"
+- name: "河北省医保局·国家/联盟(省)集采到期接续药品部分中选结果表"
+  url: "https://ylbzj.hebei.gov.cn/cms/upload/8703932b-1b16-45dc-b7c0-7fa8f77e4b9c.xlsx"
+  region: "河北"
+  channel: "公立医院"
+  count: 62
+  note: "2025-03-06 公布；部分中选结果"
+- name: "河北省医保局·2025年京津冀赣化学药品集采中选结果"
+  url: "https://ylbzj.hebei.gov.cn/cms/upload/530a7784-c268-4cec-b204-fc2116ba9ae5.xlsx"
+  region: "河北"
+  channel: "公立医院"
+  count: 127
+  note: "2026-01-23 公布，2026-03-01 执行"
+- name: "河北省医保局·联盟(省)集采到期接续中选药品表(2026)"
+  url: "https://ylbzj.hebei.gov.cn/cms/upload/5c9dbb49-3856-4307-bffb-fa983d54141e.xlsx"
+  region: "河北"
+  channel: "公立医院"
+  count: 388
+  note: "2026-02-24 公布，2026-03-01 执行"
+- name: "陕西省医保局·第十批国采中选产品供应清单"
+  url: "https://ybj.shaanxi.gov.cn/zfxxgk/fdzdgknr/zcwj/202504/P020250415687574458225.xlsx"
+  region: "陕西"
+  channel: "公立医院"
+  count: 185
+  note: "2025-04-15 公布；主供与备供"
+- name: "赤壁市人民政府·第十批国采中选企业供应清单"
+  url: "http://www.chibi.gov.cn/xxgk/xxgkml/ggzypz/ypyxjzcg/202505/t20250513_3983376.shtml"
+  region: "湖北"
+  channel: "公立医院"
+  count: 88
+  note: "2025-05-13 公布；含医保支付标准"
+- name: "贵州省公共资源交易中心·第十批国采中选供应清单"
+  url: "https://ggzy.guizhou.gov.cn/xxfw/ypcg/ypjelym/202504/P020250418617636713701.xlsx"
+  region: "贵州"
+  channel: "公立医院"
+  count: 92
+  note: "2025-04 公布；主供、残缺规格、基药规格"
+- name: "贵州省公共资源交易中心·第十批国采备供供应清单"
+  url: "https://ggzy.guizhou.gov.cn/xxfw/ypcg/ypjelym/202504/P020250418617636752700.xlsx"
+  region: "贵州"
+  channel: "公立医院"
+  count: 87
+  note: "2025-04 公布；备供"
+- name: "青海省医保局·第十批国采中选结果表"
+  url: "https://ybj.qinghai.gov.cn/20250417/c74560b3922d4728a968c0e637f4de46/20250417c74560b3922d4728a968c0e637f4de46_44ac812a56bba84937989383b476c8b5fb.xlsx"
+  region: "青海"
+  channel: "公立医院"
+  count: 186
+  note: "2025-04-17 公布；中选、备供、第二备供、特殊规格"
+- name: "江西省医保局·第十批国采中选企业供应清单及医保支付标准"
+  url: "https://ybj.jiangxi.gov.cn/jxsylbzj/col28422/1904856288620105728/hHBmnWtL.xlsx"
+  region: "江西"
+  channel: "公立医院"
+  count: 83
+  note: "2025-03-26 公布"
+- name: "江西省医保局·第十批国采备供企业供应清单及医保支付标准"
+  url: "https://ybj.jiangxi.gov.cn/jxsylbzj/col28422/1904856288620105728/CrNcJfvx.xlsx"
+  region: "江西"
+  channel: "公立医院"
+  count: 77
+  note: "2025-03-26 公布"
+- name: "江西省医保局·第十批国采第二备供企业确认结果"
+  url: "https://ybj.jiangxi.gov.cn/jxsylbzj/col72391/1910221867388424192/SbPZZXf9.xlsx"
+  region: "江西"
+  channel: "公立医院"
+  count: 14
+  note: "2025-04-10 公布"
+- name: "江西省医保局·第十批国采残缺规格及基药规格供应企业确认结果"
+  url: "https://ybj.jiangxi.gov.cn/jxsylbzj/col72391/1910221867388424192/yNL69QJc.xlsx"
+  region: "江西"
+  channel: "公立医院"
+  count: 4
+  note: "2025-04-10 公布"
+- name: "山西省医保局·第十批国采中选药品供应清单"
+  url: "https://ybj.shanxi.gov.cn/xxfb/xxgkml/202504/P020250423366143622575.xls"
+  region: "山西"
+  channel: "公立医院"
+  count: 86
+  note: "2025-04-21 公布"
+- name: "湖北省医保局·第十批国采中选企业供应清单"
+  url: "https://ybj.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/tzgg_2022/202504/P020250428332097162768.pdf"
+  region: "湖北"
+  channel: "公立医院"
+  count: 88
+  note: "2025-04-28 公布"
+- name: "湖北省医保局·第十批国采备供企业供应清单"
+  url: "https://ybj.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/tzgg_2022/202504/P020250428332099855137.pdf"
+  region: "湖北"
+  channel: "公立医院"
+  count: 89
+  note: "2025-04-28 公布"
+- name: "湖北省医保局·全国中成药采购联盟中选企业供应清单"
+  url: "https://ybj.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/tzgg_2022/202504/P020250428332103802650.pdf"
+  region: "湖北"
+  channel: "公立医院"
+  count: 805
+  note: "2025-04-28 公布；多批次中成药"
+- name: "湖北省医保局·江苏联盟中选企业供应清单挂网结果"
+  url: "https://ybj.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/tzgg_2022/202503/P020250324370219385508.pdf"
+  region: "湖北"
+  channel: "公立医院"
+  count: 678
+  note: "2025-03-24 公示；湖北挂网执行价"
+- name: "湖北省医保局·广东联盟中选企业供应清单挂网结果"
+  url: "https://ybj.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/tzgg_2022/202503/P020250324370220932649.pdf"
+  region: "湖北"
+  channel: "公立医院"
+  count: 744
+  note: "2025-03-24 公示；湖北挂网执行价"
+- name: "湖北省医保局·重庆联盟中选企业供应清单挂网结果"
+  url: "https://ybj.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/tzgg_2022/202503/P020250324370222122015.pdf"
+  region: "湖北"
+  channel: "公立医院"
+  count: 321
+  note: "2025-03-24 公示；湖北挂网执行价"
+- name: "湖北省医保局·重庆常用药联盟中选企业供应清单挂网结果"
+  url: "https://ybj.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/tzgg_2022/202503/P020250324370223065385.pdf"
+  region: "湖北"
+  channel: "公立医院"
+  count: 77
+  note: "2025-03-24 公示；湖北挂网执行价"

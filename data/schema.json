@@ -67,6 +67,66 @@
       },
       "code": {
         "type": "string"
+      },
+      "dosage_form": {
+        "type": "string"
+      },
+      "bidder": {
+        "type": "string"
+      },
+      "packaging": {
+        "type": "string"
+      },
+      "quality_level": {
+        "type": "string"
+      },
+      "registration_no": {
+        "type": "string"
+      },
+      "payment_standard": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "purchase_ratio": {
+        "type": "string"
+      },
+      "supply_role": {
+        "type": "string"
+      },
+      "codes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "source_urls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "raw": {
+        "type": "object"
+      },
+      "raw_sources": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "dedupe_count": {
+        "type": "integer"
+      },
+      "record_id": {
+        "type": "string"
       }
     }
   }
