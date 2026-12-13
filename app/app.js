@@ -87,7 +87,7 @@
       state.map.focus(name);
       state.map.setHighlight(name);
       var d = state.indexData.provinces.filter(function (p) { return p.province === name; })[0];
-      if (d) showTip(d, window.innerWidth * 0.5, window.innerHeight * 0.42, true);
+      if (d && !$('drawer').classList.contains('open')) showTip(d, window.innerWidth * 0.5, window.innerHeight * 0.42, true);
     }
   });
 
@@ -152,6 +152,10 @@
     var years = state.years;
     i = Math.max(0, Math.min(years.length - 1, i));
     var y = years[i];
+    if (tipEl.dataset.pinned === '1') {
+      tipEl.classList.remove('show');
+      tipEl.dataset.pinned = '0';
+    }
     state.year = y.year;
     $('yearSlider').value = String(i);
     $('yearLabel').textContent = y.year;
@@ -336,6 +340,8 @@
   }
 
   function openDrawer() {
+    tipEl.classList.remove('show');
+    tipEl.dataset.pinned = '0';
     $('drawer').classList.add('open');
     $('drawer').setAttribute('aria-hidden', 'false');
     loadRows();
@@ -452,7 +458,7 @@
       if (pd) {
         state.map.focus(pv);
         state.map.setHighlight(pv);
-        showTip(pd, window.innerWidth * 0.62, window.innerHeight * 0.4, true);
+        if (params.get('view') !== 'table') showTip(pd, window.innerWidth * 0.62, window.innerHeight * 0.4, true);
       }
     }
     if (params.get('est') === '1') {
