@@ -29,10 +29,6 @@ python -m http.server 8000
 - `data/schema.json` — 字段校验规则
 - `data/sources.yaml` — 数据源清单
 - `data/summary.json` / `data/summary.md` — 总条数与各来源条数统计
-- `data/summary.json` / `data/summary.md` — 总条数与各来源条数统计
-- `data/summary.json` / `data/summary.md` — 总条数与各来源条数统计
-- `data/summary.json` / `data/summary.md` — 总条数与各来源条数统计
-- `data/summary.json` / `data/summary.md` — 总条数与各来源条数统计
 - `app/` — GitHub Pages 静态前端
 - `scripts/` — 校验、归一化与采集模板
 
