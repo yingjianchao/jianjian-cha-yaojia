@@ -47,8 +47,11 @@ UNIT_BY_FORM = [
 
 def norm(s):
     s = "" if s is None else str(s).strip()
-    s = s.translate(str.maketrans("：（）［］，、；／×＊　", ":()[].,;/x* "))
+    s = s.translate(str.maketrans("：（）［］，、；／　", ":()[].,;/ "))
+    s = s.replace("×", "*").replace("＊", "*")
+    s = re.sub(r"(?<=\d)x(?=\d)", "*", s)
     s = re.sub(r"\s+", "", s.lower())
+    s = s.replace("每[粒片支袋丸枚贴]装", "")
     return s.replace("毫克", "mg").replace("毫升", "ml").replace("克", "g")
 
 
@@ -68,6 +71,15 @@ def unit_of(form, unit_cell):
         if k in str(form or ""):
             return v
     return ""
+
+
+def pack_mult(spec):
+    """从「每粒装0.35克*60粒/盒」「20片/板×2板/盒」这类写法里取包装倍数。"""
+    s = str(spec or "")
+    m = re.search(r"(\d+)\s*[粒片支袋丸枚贴揿喷吸包瓶]", s)
+    if m:
+        return float(m.group(1))
+    return 1.0
 
 
 def find_header(ws):
@@ -90,6 +102,30 @@ def pick(cols, key, mapping):
     return None
 
 
+class XlsRows:
+    """把老的 .xls（BIFF）伪装成 openpyxl 的 iter_rows 接口。"""
+
+    def __init__(self, path, sheet=None):
+        import xlrd
+        book = xlrd.open_workbook(path)
+        self.sheet = book.sheet_by_name(sheet) if sheet else book.sheet_by_index(0)
+
+    def iter_rows(self, min_row=1, max_row=None, values_only=True):
+        last = self.sheet.nrows if max_row is None else min(max_row, self.sheet.nrows)
+        for i in range(min_row - 1, last):
+            yield tuple(None if v == "" else v for v in self.sheet.row_values(i))
+
+
+def load_sheet_rows(path, sheet=None):
+    if str(path).lower().endswith(".xls"):
+        ws = XlsRows(path, sheet)
+    else:
+        wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+        ws = wb[sheet] if sheet else wb.worksheets[0]
+    header_row, cols = find_header(ws)
+    return {"ws": ws, "header": header_row, "cols": cols}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--province", required=True)
@@ -102,6 +138,12 @@ def main():
     ap.add_argument("--captured", required=True)
     ap.add_argument("--sample", type=int, default=2800)
     ap.add_argument("--map", action="append", default=[], help="列映射，如 name=药品名称")
+    ap.add_argument("--divide", default=None,
+                    help="把价格除以该列（通常填「转换比」），用于把包装价换成本最小制剂单位价")
+    ap.add_argument("--mult-from-spec", action="store_true",
+                    help="没有转换比列时，从规格里的「*60粒/盒」这类写法提取包装倍数再除")
+    ap.add_argument("--mult-column", default=None,
+                    help="包装倍数写在单独一列时（如「包装规格」=20片/盒），填该列列名")
     args = ap.parse_args()
 
     mapping = {}
@@ -117,9 +159,8 @@ def main():
         for r in json.loads(f.read_text(encoding="utf-8")).get("items", []):
             keys.add((norm(r.get("generic_name") or r.get("name")), norm(r.get("spec"))))
 
-    wb = openpyxl.load_workbook(args.file, read_only=True, data_only=True)
-    ws = wb[args.sheet] if args.sheet else wb.worksheets[0]
-    header_row, cols = find_header(ws)
+    wb = load_sheet_rows(args.file, args.sheet)
+    header_row, cols = wb["header"], wb["cols"]
     idx_name = pick(cols, "name", mapping)
     idx_spec = pick(cols, "spec", mapping)
     idx_mfr = pick(cols, "mfr", mapping)
@@ -127,20 +168,35 @@ def main():
     idx_form = pick(cols, "form", mapping)
     idx_price = pick(cols, "price", mapping)
     idx_code = pick(cols, "code", mapping)
+    idx_div = cols.get(args.divide) if args.divide else None
+    idx_mult = cols.get(args.mult_column) if args.mult_column else None
+    if args.mult_column and idx_mult is None:
+        raise SystemExit("找不到包装列：%s（可选列：%s）" % (args.mult_column, list(cols)))
+    if args.divide and idx_div is None:
+        raise SystemExit("找不到换算列：%s（可选列：%s）" % (args.divide, list(cols)))
     if None in (idx_name, idx_spec, idx_price):
         raise SystemExit("缺列：name=%s spec=%s price=%s" % (idx_name, idx_spec, idx_price))
 
     hits, sampled, seen, total, priced = [], [], set(), 0, 0
-    for row in ws.iter_rows(min_row=header_row + 1, values_only=True):
+    for row in wb["ws"].iter_rows(min_row=header_row + 1, values_only=True):
         if not row or row[idx_name] in (None, ""):
             continue
         total += 1
         price = to_num(row[idx_price])
         if price is None:
             continue
+        if idx_div is not None:
+            div = to_num(row[idx_div])
+            if not div or div <= 0:
+                continue
+            price = price / div
         priced += 1
         name = str(row[idx_name]).strip()
         spec = str(row[idx_spec] or "").strip()
+        if args.mult_from_spec:
+            price = price / pack_mult(spec)
+        if idx_mult is not None:
+            price = price / pack_mult(row[idx_mult])
         form = str(row[idx_form] or "").strip() if idx_form is not None else ""
         unit_cell = row[idx_unit] if idx_unit is not None else ""
         item = {

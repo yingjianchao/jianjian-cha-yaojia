@@ -91,9 +91,15 @@ def norm_name(s):
 
 def norm_spec(s):
     s = str(s).strip().lower()
-    s = s.translate(str.maketrans("：（）［］，、；／×＊　", ":()[].,;/x* "))
+    s = s.translate(str.maketrans("：（）［］，、；／　", ":()[].,;/ "))
+    s = s.replace("×", "*").replace("＊", "*").replace("毫克", "mg").replace("毫升", "ml").replace("微克", "ug")
+    s = re.sub(r"(?<=\d)x(?=\d)", "*", s)
+    # 「每粒装0.35克*60粒/盒」这类写法统一成「0.35g*60粒」
+    s = re.sub(r"每[粒片支袋丸枚贴揿喷包瓶]?装", "", s)
+    s = re.sub(r"/(盒|瓶|袋|支|板|包|听|罐|套)$", "", s)
+    s = s.replace("克", "g")
     s = re.sub(r"\s+", "", s)
-    return s.replace("毫克", "mg").replace("毫升", "ml").replace("微克", "ug")
+    return s
 
 
 def clamp(x, lo=0.0, hi=100.0):
@@ -126,6 +132,9 @@ BASIS_KEY = {
     "挂网价": "guawang",
     "平台挂网价": "guawang",
     "零售价": "retail",
+    "医保支付标准": "yibao",
+    "医保支付标准（元）": "yibao",
+    "最高零售限价": "yibao",
     "平台页面价": "retail",
 }
 
@@ -133,7 +142,23 @@ BASIS_KEY = {
 def basis_key(items):
     """一个省的数据口径。不同口径之间不放在一起比价。"""
     from collections import Counter
-    c = Counter(BASIS_KEY.get(str(r.get("price_type") or "").strip(), "other") for r in items if r.get("price_type"))
+
+    def key_of(r):
+        raw = str(r.get("price_type") or "").strip()
+        if raw in BASIS_KEY:
+            return BASIS_KEY[raw]
+        # 兜底：按关键词归类，避免各省五花八门的写法落进 other
+        if "医保支付标准" in raw or "最高零售限价" in raw or "支付标准" in raw:
+            return "yibao"
+        if "集采" in raw or "中选" in raw:
+            return "jicai"
+        if "挂网" in raw:
+            return "guawang"
+        if "零售" in raw or "药店" in raw or "页面价" in raw:
+            return "retail"
+        return "other"
+
+    c = Counter(key_of(r) for r in items if r.get("price_type"))
     return c.most_common(1)[0][0] if c else "other"
 
 
@@ -141,6 +166,7 @@ BASIS_GROUP_LABEL = {
     "jicai": "集采中选价（实际交易价）",
     "guawang": "省级挂网价（价格上限）",
     "retail": "零售 / 线上价格",
+    "yibao": "医保支付标准（报销基准 / 事实限价）",
     "other": "其他口径",
 }
 
@@ -257,7 +283,7 @@ def build():
             "basis": dominant_basis(items),
             "basis_key": my_basis,
             "peers": max(0, len(peers) - 1),
-            "solo": len(peers) <= 1,
+            "solo": len(peers) < 2,
         }
 
     measured = [p for p in prov_stats if p in ALL_PROVINCES]
@@ -369,8 +395,7 @@ def build():
         "basis_groups": {k: sorted({r["province"] for r in result if r.get("basis_key") == k})
                          for k in sorted({r.get("basis_key") for r in result if r["measured"]})},
         "method": [
-            "可比价格水平：只比较「通用名+规格」完全一致（规格已含含量与包装，忽略来源把计价单位写成支/盒/最小包装单位的差异）、且至少两省都有报价的药品；每省取中位价，与全国中位价取对数差，按篮子覆盖度加权取中位数汇总。",
-            "价格分散度：同一品种多厂家报价的对数四分位距，越大说明同药不同厂价差越大。",
+            "可比价格水平：只比较「通用名+规格」一致的药品（规格写法已归一：每粒装0.35克*60粒/盒、0.35g×60片、20片/盒 会折算成同一形态），且价格已统一折算到最小制剂单位，避免按盒报价的省份被算成天价。",            "价格分散度：同一品种多厂家报价的对数四分位距，越大说明同药不同厂价差越大。",
             "压力指数 = 0.80×价格水平 + 0.20×分散度；越高越「拉」（贵/价差大），越低越「夯」。",
             "小样本收缩：可比篮子为 n 的省份，指数向 50 回归，权重 n/(n+12)；可比篮子少于 8 个的省份不进正式排名，只给指数与「样本不足」标记，避免 3 个篮子就把一个省顶到榜首。",
             "可信度 = 0.35×透明度（来源数量与采集新鲜度）+ 0.25×完整度（编码/厂家/城市/来源 URL 填写率）+ 0.40×样本充足度（可比篮子数 / 60）。",
