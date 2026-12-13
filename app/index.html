@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>健健查药价 · 全国药品与医疗服务价格地图</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>健健查药价</h1>
+  <p>输入药品或医疗服务项目，查看已收录的全国公开价格</p>
+</header>
+<main>
+  <div id="notice" class="notice" style="display:none"></div>
+  <section class="card">
+    <div class="controls">
+      <input id="q" type="search" placeholder="例如：阿托伐他汀、阿莫西林、CT平扫" aria-label="搜索">
+      <select id="fProv" aria-label="省份"><option value="">全部省份</option></select>
+      <select id="fChannel" aria-label="渠道"><option value="">全部渠道</option></select>
+      <select id="fType" aria-label="价格类型"><option value="">全部价格类型</option></select>
+    </div>
+    <div class="summary"><span class="badge" id="count">加载中…</span><span>数据来自公开公示，未收录项不会被编造</span></div>
+    <div id="loading" class="loading">正在读取价格数据…</div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>名称 / 通用名</th><th>规格</th><th>省份 · 城市</th><th>渠道</th><th>价格类型</th><th>价格</th><th>来源 · 日期</th><th>备注</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div id="empty" class="loading" style="display:none">没有匹配记录，试试更换关键词或放宽筛选。</div>
+  </section>
+  <section class="card">
+    <h2>31 省覆盖情况</h2>
+    <p class="foot">有标签表示该省已收录公开价格；灰色表示尚未收录到可核实数据，不代表当地没有价格。</p>
+    <div id="provGrid" class="prov-grid"></div>
+  </section>
+  <section class="card foot">
+    <p><b>口径说明：</b>医院价格多为公立机构零差率或集采中选价；线上价格为平台页面价，随促销变动，处方药需凭方购买；医疗服务价格为政府指导价或医院公示价。</p>
+    <p><b>比价前请对齐：</b>通用名、剂型、规格、生产企业、包装数量。本页非购药建议，实际价格以门店/医院为准。</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

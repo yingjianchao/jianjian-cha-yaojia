@@ -1,0 +1,13 @@
+name: 新增数据源
+description: 提交一个可公开访问的价格数据源
+title: "[新数据源] "
+labels: [new-source]
+body:
+  - type: input
+    id: url
+    attributes: { label: 数据源 URL, placeholder: https://... }
+    validations: { required: true }
+  - type: textarea
+    id: note
+    attributes: { label: 说明, description: 地区、渠道、许可说明 }
+    validations: { required: true }

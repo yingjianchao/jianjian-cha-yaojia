@@ -1,0 +1,13 @@
+name: 价格纠错
+description: 报告某条价格记录错误
+title: "[价格纠错] "
+labels: [bug]
+body:
+  - type: input
+    id: record
+    attributes: { label: 记录名称/ID, placeholder: 阿托伐他汀钙片 }
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes: { label: 证据与正确价格, description: 请附来源链接 }
+    validations: { required: true }

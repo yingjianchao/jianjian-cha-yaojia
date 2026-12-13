@@ -1,0 +1,61 @@
+const PROVINCES = ['北京','天津','河北','山西','内蒙古','辽宁','吉林','黑龙江','上海','江苏','浙江','安徽','福建','江西','山东','河南','湖北','湖南','广东','广西','海南','重庆','四川','贵州','云南','西藏','陕西','甘肃','青海','宁夏','新疆'];
+const CHANNELS = ['医院','定点药店','互联网药店','公立医院','国家集采'];
+const PTYPES = ['集采中选价','中选价','零售价','平台页面价','政府指导价'];
+let rows = [];
+
+function $(id) { return document.getElementById(id); }
+function fillSelect(sel, vals) { vals.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=v; sel.appendChild(o); }); }
+function showNotice(msg) { const n=$('notice'); n.textContent=msg; n.style.display='block'; }
+function cell(row, key, cls) { const td=document.createElement('td'); if(cls) td.className=cls; td.textContent=row[key] ?? ''; return td; }
+
+function renderProvinces() {
+  const host=$('provGrid'); host.textContent='';
+  PROVINCES.forEach(p => {
+    const box=document.createElement('div'); box.className='prov';
+    const b=document.createElement('b'); b.textContent=p; box.appendChild(b);
+    const chips=document.createElement('div'); chips.className='chips';
+    const hit=rows.filter(r => r.province===p);
+    const ch=[...new Set(hit.map(r=>r.channel))];
+    if(!ch.length){ const s=document.createElement('span'); s.className='chip empty'; s.textContent='暂无公开数据'; chips.appendChild(s); }
+    else ch.forEach(c=>{ const s=document.createElement('span'); s.className='chip'; s.textContent=c; chips.appendChild(s); });
+    box.appendChild(chips); host.appendChild(box);
+  });
+}
+
+function renderTable() {
+  const tbody=$('tbody'); tbody.textContent='';
+  const q=($('q').value||'').trim().toLowerCase();
+  const pv=$('fProv').value, cv=$('fChannel').value, tv=$('fType').value;
+  const list=rows.filter(r=>{
+    if(pv && r.province!==pv && !String(r.province).includes(pv)) return false;
+    if(cv && r.channel!==cv) return false;
+    if(tv && r.price_type!==tv) return false;
+    if(!q) return true;
+    return [r.name,r.generic_name,r.spec,r.manufacturer,r.province,r.city,r.channel,r.price_type,r.note].join(' ').toLowerCase().includes(q);
+  }).sort((a,b)=>a.price-b.price || String(a.name).localeCompare(String(b.name),'zh-CN'));
+  $('empty').style.display=list.length?'none':'block';
+  list.forEach(r=>{
+    const tr=document.createElement('tr');
+    const c0=document.createElement('td');
+    const n=document.createElement('div'); n.textContent=r.name; c0.appendChild(n);
+    const m=document.createElement('div'); m.className='muted'; m.textContent='通用名：'+(r.generic_name||'—'); c0.appendChild(m);
+    tr.appendChild(c0);
+    tr.appendChild(cell(r,'spec'));
+    const c2=document.createElement('td'); c2.textContent=(r.province||'')+' · '+(r.city||''); tr.appendChild(c2);
+    tr.appendChild(cell(r,'channel')); tr.appendChild(cell(r,'price_type'));
+    const pc=document.createElement('td'); pc.className='price'; pc.textContent='¥'+Number(r.price).toFixed(2)+' / '+(r.unit||''); tr.appendChild(pc);
+    const c6=document.createElement('td'); c6.textContent=(r.source||'')+' · '+(r.captured_at||''); tr.appendChild(c6);
+    tr.appendChild(cell(r,'note')); tbody.appendChild(tr);
+  });
+  $('count').textContent='当前显示 '+list.length+' 条 / 共收录 '+rows.length+' 条';
+}
+
+fetch('data/prices.json')
+  .then(r => { if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  .then(d => {
+    rows=d; $('loading').style.display='none';
+    fillSelect($('fProv'),PROVINCES); fillSelect($('fChannel'),CHANNELS); fillSelect($('fType'),PTYPES);
+    ['q','fProv','fChannel','fType'].forEach(id=>{ $(id).addEventListener('input',renderTable); $(id).addEventListener('change',renderTable); });
+    renderProvinces(); renderTable();
+  })
+  .catch(err => { $('loading').style.display='none'; showNotice('价格数据加载失败：'+err.message); });

@@ -1,0 +1,70 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "name",
+      "generic_name",
+      "province",
+      "channel",
+      "price_type",
+      "price",
+      "unit",
+      "source",
+      "source_url",
+      "captured_at"
+    ],
+    "properties": {
+      "name": {
+        "type": "string"
+      },
+      "generic_name": {
+        "type": "string"
+      },
+      "spec": {
+        "type": "string"
+      },
+      "manufacturer": {
+        "type": "string"
+      },
+      "province": {
+        "type": "string"
+      },
+      "city": {
+        "type": "string"
+      },
+      "channel": {
+        "type": "string",
+        "enum": [
+          "医院",
+          "定点药店",
+          "互联网药店",
+          "公立医院",
+          "国家集采"
+        ]
+      },
+      "price_type": {
+        "type": "string"
+      },
+      "price": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "unit": {
+        "type": "string"
+      },
+      "source": {
+        "type": "string"
+      },
+      "source_url": {
+        "type": "string"
+      },
+      "captured_at": {
+        "type": "string"
+      },
+      "note": {
+        "type": "string"
+      }
+    }
+  }
+}
