@@ -55,7 +55,14 @@ function renderTable() {
     if (help) { pt.className = 'has-tip'; pt.setAttribute('data-tip', help); pt.title = help; }
     tr.appendChild(pt);
     const pc=document.createElement('td'); pc.className='price'; pc.textContent='¥'+Number(r.price).toFixed(2)+' / '+(r.unit||''); tr.appendChild(pc);
-    const c6=document.createElement('td'); c6.textContent=(r.source||'')+' · '+(r.captured_at||''); tr.appendChild(c6);
+    const cs=document.createElement('td');
+    if (r.source_url) {
+      const a=document.createElement('a');
+      a.href=r.source_url; a.target='_blank'; a.rel='noopener noreferrer';
+      a.textContent=r.source||'来源链接'; cs.appendChild(a);
+    } else { cs.textContent=r.source||''; }
+    tr.appendChild(cs);
+    tr.appendChild(cell(r,'captured_at'));
     tr.appendChild(cell(r,'note')); tbody.appendChild(tr);
   });
   $('count').textContent='当前显示 '+list.length+' 条 / 共收录 '+rows.length+' 条';

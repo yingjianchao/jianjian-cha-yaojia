@@ -15,6 +15,8 @@ table { width:100%; border-collapse:collapse; font-size:13px; }
 th,td { text-align:left; padding:9px 10px; border-bottom:1px solid #eef1f5; vertical-align:top; }
 th { color:#52606d; font-weight:600; background:#f8fafc; }
 .price { color:#c53030; font-weight:600; white-space:nowrap; }
+td a { color:#2b6cb0; text-decoration:none; }
+td a:hover { text-decoration:underline; }
 .muted { color:#6b7280; font-size:12px; }
 .prov-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(168px,1fr)); gap:8px; margin-top:10px; }
 .prov { border:1px solid #e3e8ef; border-radius:8px; padding:9px 10px; font-size:13px; }
