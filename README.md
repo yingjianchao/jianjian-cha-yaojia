@@ -11,8 +11,8 @@
 3. **本地运行**：
 
 ```bash
-git clone https://github.com/yingjianchao/健健查药价.git
-cd 健健查药价
+git clone https://github.com/yingjianchao/jianjian-cha-yaojia.git
+cd jianjian-cha-yaojia
 python -m http.server 8000
 # 浏览器打开 http://localhost:8000/app/
 ```
