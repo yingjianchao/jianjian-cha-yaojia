@@ -19,9 +19,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
       - uses: actions/configure-pages@v5
+      - name: Build province price index
+        run: python scripts/build_index.py
       - name: Copy data into app
-        run: mkdir -p app/data && cp data/prices.json app/data/prices.json
+        run: |
+          mkdir -p app/data
+          cp data/prices.json app/data/prices.json
+          cp data/index.json app/data/index.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app

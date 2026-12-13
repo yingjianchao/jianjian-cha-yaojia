@@ -1,54 +1,138 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>健健查药价 · 全国药品与医疗服务价格地图</title>
-<link rel="stylesheet" href="styles.css?v=10">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>健健查药价 · 中国药价地形图</title>
+<meta name="description" content="用三维地形看全国各省药价压力：高度越低越「夯」（便宜），越高越「拉」（贵）；可拉动时间轴查看 1980—2026 的药价演变。" />
+<link rel="stylesheet" href="styles.css?v=map3d-1" />
 </head>
 <body>
-<header>
-  <h1>健健查药价</h1>
-  <p>输入药品或医疗服务项目，查看已收录的全国公开价格</p>
+<canvas id="gl" aria-label="中国药价三维地形图"></canvas>
+<div class="sky"></div>
+<div class="labels" id="labels"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">健</div>
+    <div class="brand-text">
+      <h1>中国药价地形图</h1>
+      <p>高度＝药价压力　绿＝夯（相对便宜）　红＝拉（相对贵）</p>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="btnRank" class="ghost" type="button">排名榜</button>
+    <button id="btnMethod" class="ghost" type="button">口径说明</button>
+    <button id="btnTable" class="primary" type="button">药品明细</button>
+  </div>
 </header>
-<main>
-  <div id="notice" class="notice" style="display:none"></div>
-  <section class="card">
-    <div class="controls">
-      <input id="q" type="search" placeholder="例如：阿托伐他汀、阿莫西林、CT平扫" aria-label="搜索">
-      <select id="fProv" aria-label="省份"><option value="">全部省份</option></select>
-      <select id="fChannel" aria-label="渠道"><option value="">全部渠道</option></select>
-      <select id="fType" aria-label="价格类型"><option value="">全部价格类型</option></select>
+
+<section class="clock" id="clock">
+  <div class="year" id="yearLabel">2026</div>
+  <div class="era" id="eraLabel">第十批国采落地</div>
+  <div class="badge" id="yearBadge">实测</div>
+</section>
+
+<aside class="panel rank-panel" id="rankPanel" aria-label="省份排名">
+  <div class="panel-head">
+    <div>
+      <h2>省份排名</h2>
+      <p class="sub" id="rankSub">共 9 个省份有可比报价</p>
     </div>
-    <div class="summary"><span class="badge" id="count">加载中…</span><span>数据来自公开公示，未收录项不会被编造</span></div>
-    <div id="loading" class="loading">正在读取价格数据…</div>
-    <div class="col-toggles" id="colToggles" aria-label="可选显示列">
-      <span>列显示：</span>
-      <button type="button" class="col-toggle" data-col="code" aria-pressed="false">医保编码</button>
-      <button type="button" class="col-toggle" data-col="city" aria-pressed="false">城市</button>
-      <button type="button" class="col-toggle" data-col="captured_at" aria-pressed="false">日期</button>
-      <button type="button" class="col-toggle" data-col="note" aria-pressed="false">备注</button>
+    <button class="icon" id="rankClose" type="button" aria-label="收起排名">×</button>
+  </div>
+  <ol class="rank-list" id="rankList"></ol>
+  <div class="panel-foot">
+    <label class="switch">
+      <input type="checkbox" id="toggleEstimate" />
+      <span>显示未采集省份的参考估算</span>
+    </label>
+    <p class="tiny">灰色为模型估算，不计入正式排名，可信度记为 0。</p>
+  </div>
+</aside>
+
+<div class="legend" id="legend">
+  <div class="legend-title">压力刻度</div>
+  <div class="legend-bar"><span>夯</span><i></i><span>拉</span></div>
+  <div class="legend-scale"><span>25</span><span>50</span><span>75</span></div>
+  <div class="legend-rows">
+    <span><b class="dot green"></b>柱高越低＝价格越低</span>
+    <span><b class="dot gray"></b>灰色＝无采集数据</span>
+  </div>
+</div>
+
+<footer class="timeline">
+  <button id="playBtn" class="play" type="button" aria-label="播放年代演变">▶</button>
+  <div class="track-wrap">
+    <input type="range" id="yearSlider" min="0" max="5" step="1" value="5" aria-label="选择年份" />
+    <div class="ticks" id="ticks"></div>
+    <div class="era-note" id="eraNote"></div>
+  </div>
+</footer>
+
+<div class="legend-lite"><i style="background:#0b8a4b"></i>夯·相对便宜<i style="background:#c4241a"></i>拉·相对贵<i style="background:#4e5a6c"></i>无数据</div>
+<div class="hintbar" id="hintbar">拖动旋转 · 滚轮或双指缩放 · 点击省份查看 · ← → 切换年代</div>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<section class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <h2>药品与医疗服务价格明细</h2>
+      <p class="sub" id="count">加载中…</p>
     </div>
-    <div style="overflow-x:auto">
-      <table>
-        <thead><tr><th data-col="name">名称 / 通用名</th><th data-col="code" class="col-hidden" title="药品为国家医保药品代码（品种层），医疗服务项目为15位医保项目编码；未收录显示 —">医保编码</th><th data-col="spec">规格</th><th data-col="province">省份</th><th data-col="city" class="col-hidden">城市</th><th data-col="channel">渠道</th><th data-col="price_type">价格类型</th><th data-col="price">价格</th><th data-col="source">来源</th><th data-col="captured_at" class="col-hidden">日期</th><th data-col="note" class="col-hidden">备注</th></tr></thead>
-        <tbody id="tbody"></tbody>
-      </table>
+    <button class="icon" id="drawerClose" type="button" aria-label="关闭明细">×</button>
+  </div>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="搜药名、通用名、规格、厂家…" autocomplete="off" />
+    <select id="fProv"><option value="">全部省份</option></select>
+    <select id="fChannel"><option value="">全部渠道</option></select>
+    <select id="fType"><option value="">全部价格类型</option></select>
+    <div class="col-toggles">
+      <button class="col-toggle" data-col="code" type="button">医保编码</button>
+      <button class="col-toggle" data-col="city" type="button">城市</button>
+      <button class="col-toggle" data-col="captured_at" type="button">日期</button>
+      <button class="col-toggle" data-col="note" type="button">备注</button>
     </div>
-    <div id="empty" class="loading" style="display:none">没有匹配记录，试试更换关键词或放宽筛选。</div>
-    <button id="loadMore" class="load-more" style="display:none">加载更多</button>
-  </section>
-  <section class="card">
-    <h2>31 省覆盖情况</h2>
-    <p class="foot">有标签表示该省已收录公开价格；灰色表示尚未收录到可核实数据，不代表当地没有价格。</p>
-    <div id="provGrid" class="prov-grid"></div>
-  </section>
-  <section class="card foot">
-    <p><b>口径说明：</b>鼠标悬停在表格中的「价格类型」上可查看含义。医院价格多为公立机构零差率或集采中选价；线上价格为平台页面价，随促销变动，处方药需凭方购买；医疗服务价格为政府指导价或医院公示价。</p>
-    <p><b>医保编码：</b>药品为国家医保药品代码（品种层），医疗服务为 15 位医保项目编码；"—" 表示该记录暂未收录可核实编码。</p>
-    <p><b>比价前请对齐：</b>通用名、剂型、规格、生产企业、包装数量。本页非购药建议，实际价格以门店/医院为准。</p>
-  </section>
-</main>
-<script src="app.js?v=10"></script>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th data-col="name">名称 / 通用名</th>
+          <th data-col="code" class="col-hidden">医保编码</th>
+          <th data-col="spec">规格</th>
+          <th data-col="province">省份</th>
+          <th data-col="city" class="col-hidden">城市</th>
+          <th data-col="channel">渠道</th>
+          <th data-col="price_type">价格类型</th>
+          <th data-col="price">价格</th>
+          <th data-col="source">价格来源</th>
+          <th data-col="captured_at" class="col-hidden">日期</th>
+          <th data-col="note" class="col-hidden">备注</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <div class="empty" id="empty">没有匹配的记录</div>
+  <div class="loading" id="loading">正在加载价格数据…</div>
+  <div class="more"><button id="loadMore" type="button">加载更多</button></div>
+  <p class="drawer-note">数据来自公开公示，未收录项不会被编造；医院价格多为公立机构零差率或集采中选价，线上价格为平台页面价，处方药需凭方购买。比价前请对齐通用名、剂型、规格、生产企业、包装数量。</p>
+</section>
+
+<div class="modal" id="methodModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>这套排名是怎么算的</h2>
+      <button class="icon" id="methodClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body" id="methodBody"></div>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="map3d.js?v=map3d-1"></script>
+<script src="app.js?v=map3d-1"></script>
 </body>
 </html>

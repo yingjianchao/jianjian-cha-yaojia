@@ -4,3 +4,5 @@ __pycache__/
 .idea/
 .vscode/
 *.log
+app/data/
+scripts/__pycache__/
