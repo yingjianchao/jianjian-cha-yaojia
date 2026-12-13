@@ -6,7 +6,7 @@
 
 ## 大家怎么查看
 
-1. **GitHub Pages 网页版**：打开本项目 Pages 链接，直接搜索药名。
+1. **GitHub Pages 网页版（直接点开）**：[https://yingjianchao.github.io/jianjian-cha-yaojia/](https://yingjianchao.github.io/jianjian-cha-yaojia/) — 打开后直接搜索药名。
 2. **GitHub 仓库**：查看 `data/prices.json`、数据源清单与采集脚本。
 3. **本地运行**：
 
