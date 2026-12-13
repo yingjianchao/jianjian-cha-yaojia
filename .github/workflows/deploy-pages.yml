@@ -30,6 +30,8 @@ jobs:
           cp data/prices.json app/data/prices.json
           cp data/index.json app/data/index.json
           cp data/extra_prices.json app/data/extra_prices.json
+          mkdir -p app/data/medical
+          cp data/medical_services/*.json app/data/medical/ 2>/dev/null || true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app

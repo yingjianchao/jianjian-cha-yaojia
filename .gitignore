@@ -7,3 +7,5 @@ __pycache__/
 app/data/
 scripts/__pycache__/
 idx.txt
+idx*.txt
+dl/
