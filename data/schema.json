@@ -64,6 +64,9 @@
       },
       "note": {
         "type": "string"
+      },
+      "code": {
+        "type": "string"
       }
     }
   }

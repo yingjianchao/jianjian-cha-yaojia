@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>健健查药价 · 全国药品与医疗服务价格地图</title>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <header>
@@ -24,7 +24,7 @@
     <div id="loading" class="loading">正在读取价格数据…</div>
     <div style="overflow-x:auto">
       <table>
-        <thead><tr><th>名称 / 通用名</th><th>规格</th><th>省份</th><th>城市</th><th>渠道</th><th>价格类型</th><th>价格</th><th>来源</th><th>日期</th><th>备注</th></tr></thead>
+        <thead><tr><th>名称 / 通用名</th><th title="药品为国家医保药品代码（品种层），医疗服务项目为15位医保项目编码；未收录显示 —">医保编码</th><th>规格</th><th>省份</th><th>城市</th><th>渠道</th><th>价格类型</th><th>价格</th><th>来源</th><th>日期</th><th>备注</th></tr></thead>
         <tbody id="tbody"></tbody>
       </table>
     </div>
@@ -37,9 +37,10 @@
   </section>
   <section class="card foot">
     <p><b>口径说明：</b>鼠标悬停在表格中的「价格类型」上可查看含义。医院价格多为公立机构零差率或集采中选价；线上价格为平台页面价，随促销变动，处方药需凭方购买；医疗服务价格为政府指导价或医院公示价。</p>
+    <p><b>医保编码：</b>药品为国家医保药品代码（品种层），医疗服务为 15 位医保项目编码；"—" 表示该记录暂未收录可核实编码。</p>
     <p><b>比价前请对齐：</b>通用名、剂型、规格、生产企业、包装数量。本页非购药建议，实际价格以门店/医院为准。</p>
   </section>
 </main>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

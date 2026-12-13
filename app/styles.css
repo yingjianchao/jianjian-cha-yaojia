@@ -15,6 +15,7 @@ table { width:100%; border-collapse:collapse; font-size:13px; }
 th,td { text-align:left; padding:9px 10px; border-bottom:1px solid #eef1f5; vertical-align:top; }
 th { color:#52606d; font-weight:600; background:#f8fafc; }
 .price { color:#c53030; font-weight:600; white-space:nowrap; }
+.code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; color:#4b5563; white-space:nowrap; }
 td a { color:#2b6cb0; text-decoration:none; }
 td a:hover { text-decoration:underline; }
 .muted { color:#6b7280; font-size:12px; }

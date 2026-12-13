@@ -47,6 +47,10 @@ function renderTable() {
     const n=document.createElement('div'); n.textContent=r.name; c0.appendChild(n);
     const m=document.createElement('div'); m.className='muted'; m.textContent='通用名：'+(r.generic_name||'—'); c0.appendChild(m);
     tr.appendChild(c0);
+    const codeCell = document.createElement('td');
+    codeCell.className = 'code';
+    codeCell.textContent = r.code || '—';
+    tr.appendChild(codeCell);
     tr.appendChild(cell(r,'spec'));
     tr.appendChild(cell(r,'province'));
     tr.appendChild(cell(r,'city'));
