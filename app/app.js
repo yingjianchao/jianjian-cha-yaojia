@@ -48,7 +48,8 @@ function renderTable() {
     const m=document.createElement('div'); m.className='muted'; m.textContent='通用名：'+(r.generic_name||'—'); c0.appendChild(m);
     tr.appendChild(c0);
     tr.appendChild(cell(r,'spec'));
-    const c2=document.createElement('td'); c2.textContent=(r.province||'')+' · '+(r.city||''); tr.appendChild(c2);
+    tr.appendChild(cell(r,'province'));
+    tr.appendChild(cell(r,'city'));
     tr.appendChild(cell(r,'channel'));
     const pt = cell(r,'price_type');
     const help = PRICE_TYPE_HELP[r.price_type];
