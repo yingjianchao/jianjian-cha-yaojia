@@ -119,6 +119,32 @@ def dominant_basis(items):
     return BASIS_LABEL.get(top, top)
 
 
+BASIS_KEY = {
+    "集采中选价": "jicai",
+    "中选价": "jicai",
+    "医保平台挂网价": "guawang",
+    "挂网价": "guawang",
+    "平台挂网价": "guawang",
+    "零售价": "retail",
+    "平台页面价": "retail",
+}
+
+
+def basis_key(items):
+    """一个省的数据口径。不同口径之间不放在一起比价。"""
+    from collections import Counter
+    c = Counter(BASIS_KEY.get(str(r.get("price_type") or "").strip(), "other") for r in items if r.get("price_type"))
+    return c.most_common(1)[0][0] if c else "other"
+
+
+BASIS_GROUP_LABEL = {
+    "jicai": "集采中选价（实际交易价）",
+    "guawang": "省级挂网价（价格上限）",
+    "retail": "零售 / 线上价格",
+    "other": "其他口径",
+}
+
+
 def load_rows():
     """主数据 + data/provinces/*.json 里的省级补充数据。"""
     rows = json.loads(SRC.read_text(encoding="utf-8"))
@@ -163,13 +189,22 @@ def build():
     comparable = {k: v for k, v in baskets.items() if len(v) >= 2}
 
     prov_stats = {}
+    prov_basis = {p: basis_key(items) for p, items in by_prov.items()}
     for prov, items in by_prov.items():
+        my_basis = prov_basis[prov]
         devs = []
+        peers = set()
         for k, prices in comparable.items():
-            if prov in prices:
-                med_nat = statistics.median(prices.values())
-                if med_nat > 0 and prices[prov] > 0:
-                    devs.append((math.log(prices[prov] / med_nat), 1.0 / len(prices)))
+            if prov not in prices:
+                continue
+            # 只在同一口径的省份之间比价：集采中选价不和挂网价混在一起算
+            same = {p: v for p, v in prices.items() if prov_basis.get(p) == my_basis}
+            if len(same) < 2 or same.get(prov, 0) <= 0:
+                continue
+            med_nat = statistics.median(same.values())
+            if med_nat > 0:
+                devs.append((math.log(same[prov] / med_nat), 1.0 / len(same)))
+                peers.update(same.keys())
         if devs:
             devs.sort(key=lambda x: x[0])
             total_w = sum(w for _, w in devs)
@@ -220,6 +255,9 @@ def build():
             "recency": recency,
             "comparable": len([k for k in comparable if prov in comparable[k]]),
             "basis": dominant_basis(items),
+            "basis_key": my_basis,
+            "peers": max(0, len(peers) - 1),
+            "solo": len(peers) <= 1,
         }
 
     measured = [p for p in prov_stats if p in ALL_PROVINCES]
@@ -267,6 +305,9 @@ def build():
                 "comparable_items": s["comparable"],
                 "sources": s["sources"],
                 "price_basis": s["basis"],
+                "basis_key": s["basis_key"],
+                "peers_in_basis": s["peers"],
+                "solo_basis": s["solo"],
             })
         else:
             result.append({
@@ -295,7 +336,8 @@ def build():
             r["estimate_basis"] = "全国实测均值"
         r["confidence"] = 0.0
 
-    ranked = sorted([r for r in result if r["measured"] and not r["low_sample"]], key=lambda x: x["index"])
+    ranked = sorted([r for r in result if r["measured"] and not r["low_sample"] and not r.get("solo_basis")],
+                    key=lambda x: x["index"])
     for i, r in enumerate(ranked, 1):
         r["rank"] = i
     for r in result:
@@ -324,13 +366,15 @@ def build():
         "comparable_baskets": len(comparable),
         "years": [{"year": e["year"], "label": e["label"], "note": e["note"], "measured": e["year"] == 2026} for e in ERAS],
         "weights": {"price_score": 0.80, "dispersion": 0.20},
+        "basis_groups": {k: sorted({r["province"] for r in result if r.get("basis_key") == k})
+                         for k in sorted({r.get("basis_key") for r in result if r["measured"]})},
         "method": [
             "可比价格水平：只比较「通用名+规格」完全一致（规格已含含量与包装，忽略来源把计价单位写成支/盒/最小包装单位的差异）、且至少两省都有报价的药品；每省取中位价，与全国中位价取对数差，按篮子覆盖度加权取中位数汇总。",
             "价格分散度：同一品种多厂家报价的对数四分位距，越大说明同药不同厂价差越大。",
             "压力指数 = 0.80×价格水平 + 0.20×分散度；越高越「拉」（贵/价差大），越低越「夯」。",
             "小样本收缩：可比篮子为 n 的省份，指数向 50 回归，权重 n/(n+12)；可比篮子少于 8 个的省份不进正式排名，只给指数与「样本不足」标记，避免 3 个篮子就把一个省顶到榜首。",
             "可信度 = 0.35×透明度（来源数量与采集新鲜度）+ 0.25×完整度（编码/厂家/城市/来源 URL 填写率）+ 0.40×样本充足度（可比篮子数 / 60）。",
-            "数据口径：各省主导价格类型不同——多数省份是集采中选价（实际交易价），湖南是省级挂网价（价格上限）。跨省比较时请注意差异，省份卡片里标注了口径。",
+            "数据口径：各省主导价格类型不同——多数省份是集采中选价（实际交易价），湖南是省级挂网价（价格上限）。跨省比价**只在同一口径内部进行**，不同口径不混算；某个口径只有本省一家时，价格水平按中位 50 处理并标「无同口径省份」，不参与排名。",
             "未采集省份不编造价格，仅在「参考估算」模式用相邻已采集省份均值推演，可信度记为 0。",
             "1980—2020 各年份为政策阶段模型推演（全国均值曲线 + 省别偏离随时间变化），不是实测价格，仅用于观察趋势。",
         ],

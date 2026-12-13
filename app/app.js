@@ -62,7 +62,9 @@
       var v = valueOf(p);
       var w = Math.max(6, Math.min(100, v));
       var no = p.rank ? p.rank : '·';
-      var tag = p.low_sample ? '<span class="tag">样本不足</span>' : '';
+      var tag = p.low_sample
+        ? '<span class="tag">样本不足</span>'
+        : (p.solo_basis ? '<span class="tag">无同口径省份</span>' : '');
       return '<li class="rank-item' + (p.low_sample ? ' est' : '') + '" data-name="' + p.province + '" data-measured="1">' +
         '<span class="no">' + no + '</span>' +
         '<span class="nm">' + p.province + tag + '</span>' +
@@ -121,9 +123,11 @@
       rows += '<div class="row">估算依据 <b>' + (d.estimate_basis || '—') + '</b></div>';
     }
     var hint = d.measured
-      ? (d.low_sample
-        ? '可比篮子只有 ' + d.comparable_items + ' 个，样本不足，未进正式排名（指数已向 50 收缩）'
-        : '压力指数 ' + fmt(d.index) + '；在 ' + state.indexData.ranked_count + ' 个已入排名省份中排第 ' + d.rank + '（越靠前越「夯」）')
+      ? (d.solo_basis
+        ? '该省数据口径（' + (d.price_basis || '') + '）暂无第二个省份，价格水平按中位 50 处理，不参与排名'
+        : (d.low_sample
+          ? '可比篮子只有 ' + d.comparable_items + ' 个，样本不足，未进正式排名（指数已向 50 收缩）'
+          : '压力指数 ' + fmt(d.index) + '；在 ' + state.indexData.ranked_count + ' 个已入排名省份中排第 ' + d.rank + '（越靠前越「夯」）'))
       : '未采集到该省可比报价，数值为参考估算，不计入排名';
 
     tipEl.innerHTML =

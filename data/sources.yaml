@@ -192,3 +192,10 @@
   channel: "公立医院"
   count: 3008
   note: "省级挂网价（价格上限）；原始表 122,323 条，入库为可比篮子全部行 + 按品种抽样，非全量；转换脚本 scripts/import_hunan.py"
+
+- name: "巴中市医疗保障局·国、省集采药品及部分挂网药品价格公告（附件1，数据源：四川省药械招采交易平台）"
+  url: "https://ylbzj.cnbz.gov.cn/xxgk/tzgg/24000639.html"
+  region: "四川"
+  channel: "公立医院"
+  count: 1853
+  note: "集采中选价；原始表 5,399 个品规，入库为可比篮子全部行 + 按品种抽样；转换脚本 scripts/import_province.py"
