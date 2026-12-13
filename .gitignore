@@ -6,3 +6,4 @@ __pycache__/
 *.log
 app/data/
 scripts/__pycache__/
+idx.txt
