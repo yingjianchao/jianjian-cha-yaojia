@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var DOMAIN = [30, 68];
+  var DOMAIN = [40, 72];
   var H_MIN = 0.55, H_MAX = 7.4;
   var K = 1.0;
   var LON0 = 104, LAT0 = 35.5;
@@ -51,6 +51,11 @@
     return H_MIN + t * (H_MAX - H_MIN);
   }
 
+  var PAL = {
+    dark: { base: 0x66748a, minor: 0x4e5a6c, outline: 0xbcd9ff, outlineOn: 0xffffff, sideMult: 0.42 },
+    light: { base: 0xc2cbd8, minor: 0xd3dbe5, outline: 0x76879d, outlineOn: 0x101820, sideMult: 0.74 }
+  };
+
   function create(opts) {
     var canvas = opts.canvas;
     var geojson = opts.geojson;
@@ -58,6 +63,8 @@
     var dataList = opts.data || [];
     var byName = {};
     dataList.forEach(function (d) { byName[d.province] = d; });
+    var theme = opts.theme === 'dark' ? 'dark' : 'light';
+    var minorMeshes = [];
 
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -127,9 +134,10 @@
       if (minorShapes.length) {
         var mg = new THREE.ExtrudeGeometry(minorShapes, { depth: 1, bevelEnabled: false, curveSegments: 1 });
         var minor = new THREE.Mesh(mg, new THREE.MeshBasicMaterial({
-          color: 0x4e5a6c, transparent: true, opacity: 0.75
+          color: PAL[theme].minor, transparent: true, opacity: 0.75
         }));
         minor.scale.z = 0.12;
+        minorMeshes.push(minor);
         root.add(minor);
       }
       if (!shapes.length) return;
@@ -139,7 +147,7 @@
 
       var data = byName[name] || { province: name, index: null, measured: false, estimate: true, records: 0 };
       var capMat = new THREE.MeshBasicMaterial({
-        color: 0x66748a, transparent: true, opacity: data.measured ? 1 : 0.9
+        color: PAL[theme].base, transparent: true, opacity: data.measured ? 1 : 0.9
       });
       var sideMat = new THREE.MeshBasicMaterial({
         color: 0x222831,
@@ -157,7 +165,7 @@
       if (outlinePts.length) {
         outline = new THREE.LineSegments(
           new THREE.BufferGeometry().setFromPoints(outlinePts),
-          new THREE.LineBasicMaterial({ color: 0xbcd9ff, transparent: true, opacity: data.measured ? 0.34 : 0.2 })
+          new THREE.LineBasicMaterial({ color: PAL[theme].outline, transparent: true, opacity: data.measured ? 0.34 : 0.2 })
         );
         group.add(outline);
       }
@@ -352,7 +360,7 @@
           p.tgtH = heightOf(d.index) * 0.5;
           p.tgtOpacity = 0.62;
         } else {
-          p.tgtColor = new THREE.Color(0x66748a);
+          p.tgtColor = new THREE.Color(PAL[theme].base);
           p.tgtH = 0.16;
           p.tgtOpacity = 0.9;
         }
@@ -368,11 +376,21 @@
       refreshColors();
     }
 
+    function setTheme(t) {
+      theme = t === 'dark' ? 'dark' : 'light';
+      var pal = PAL[theme];
+      minorMeshes.forEach(function (m) { m.material.color.setHex(pal.minor); });
+      provinces.forEach(function (p) {
+        if (p.outline && !(focusName && p.name === focusName)) p.outline.material.color.setHex(pal.outline);
+      });
+      refreshColors();
+    }
+
     function setHighlight(name) {
       provinces.forEach(function (p) {
         var on = p.name === name;
         if (p.outline) p.outline.material.opacity = on ? 0.9 : (p.data.measured ? 0.34 : 0.2);
-        if (p.outline) p.outline.material.color.setHex(on ? 0xffffff : 0xbcd9ff);
+        if (p.outline) p.outline.material.color.setHex(on ? PAL[theme].outlineOn : PAL[theme].outline);
         if (p.label) p.label.classList.toggle('active', on);
       });
     }
@@ -413,7 +431,7 @@
         p.group.scale.z = p.curH;
         p.curColor.lerp(p.tgtColor, 0.14);
         p.cap.color.copy(p.curColor);
-        p.side.color.copy(p.curColor).multiplyScalar(0.42);
+        p.side.color.copy(p.curColor).multiplyScalar(PAL[theme].sideMult);
         var o = p.cap.opacity + (p.tgtOpacity - p.cap.opacity) * 0.12;
         p.cap.opacity = o;
         p.side.opacity = o * 0.95;
@@ -439,6 +457,7 @@
       setYear: setYear,
       refresh: function () { refreshColors(); },
       setEstimate: function (v) { opts.showEstimate = !!v; refreshColors(); },
+      setTheme: setTheme,
       focus: focus,
       setHighlight: setHighlight,
       reset: function () { focus(null); },
@@ -448,6 +467,7 @@
 
   window.ChinaPriceMap = { create: create, rampColor: rampColor, shortName: shortName, DOMAIN: DOMAIN };
 })();
+
 
 
 

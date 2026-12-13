@@ -5,7 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>健健查药价 · 中国药价地形图</title>
 <meta name="description" content="用三维地形看全国各省药价压力：高度越低越「夯」（便宜），越高越「拉」（贵）；可拉动时间轴查看 1980—2026 的药价演变。" />
-<link rel="stylesheet" href="styles.css?v=map3d-1" />
+<meta name="theme-color" content="#eef3fa" />
+<link rel="stylesheet" href="styles.css?v=theme-2" />
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('jjcyj_theme'); } catch (e) {}
+    if (!t) {
+      var q = new URLSearchParams(location.search).get('theme');
+      t = q === 'dark' ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 </head>
 <body>
 <canvas id="gl" aria-label="中国药价三维地形图"></canvas>
@@ -21,6 +33,7 @@
     </div>
   </div>
   <div class="actions">
+    <button id="themeBtn" class="ghost" type="button" aria-label="切换明暗背景">🌙 暗色</button>
     <button id="btnRank" class="ghost" type="button">排名榜</button>
     <button id="btnMethod" class="ghost" type="button">口径说明</button>
     <button id="btnTable" class="primary" type="button">药品明细</button>
@@ -54,7 +67,7 @@
 <div class="legend" id="legend">
   <div class="legend-title">压力刻度</div>
   <div class="legend-bar"><span>夯</span><i></i><span>拉</span></div>
-  <div class="legend-scale"><span>25</span><span>50</span><span>75</span></div>
+  <div class="legend-scale"><span>40</span><span>56</span><span>72</span></div>
   <div class="legend-rows">
     <span><b class="dot green"></b>柱高越低＝价格越低</span>
     <span><b class="dot gray"></b>灰色＝无采集数据</span>

@@ -15,6 +15,7 @@
 """
 import json
 import math
+import re
 import statistics
 from collections import defaultdict
 from datetime import date
@@ -22,6 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "prices.json"
+EXTRA_DIR = ROOT / "data" / "provinces"
+EXTRA_OUT = ROOT / "data" / "extra_prices.json"
 OUT = ROOT / "data" / "index.json"
 
 SERVICE_UNITS = {"次", "人次", "部位", "部位·体位", "血管"}
@@ -68,21 +71,77 @@ def is_service(row):
 
 
 def basket_key(row):
+    """可比篮子键：通用名 + 规格（规格本身已含含量与包装，单位只用于展示）。
+
+    早期版本把 unit 也放进键里，导致「同一支药」因为来源写「支 / 盒 / 最小包装单位」
+    而无法跨省配对；改为只认通用名与规格后，跨来源（医院公示 / 集采清单 / 挂网表）
+    的同品种同规格才真正可比。
+    """
     name = (row.get("generic_name") or row.get("name") or "").strip()
     spec = str(row.get("spec") or "").strip()
-    unit = str(row.get("unit") or "").strip()
     if not name or not spec:
         return None
-    return f"{name}|{spec}|{unit}"
+    return f"{norm_name(name)}|{norm_spec(spec)}"
+
+
+def norm_name(s):
+    s = str(s).strip().lower()
+    return re.sub(r"\s+", "", s)
+
+
+def norm_spec(s):
+    s = str(s).strip().lower()
+    s = s.translate(str.maketrans("：（）［］，、；／×＊　", ":()[].,;/x* "))
+    s = re.sub(r"\s+", "", s)
+    return s.replace("毫克", "mg").replace("毫升", "ml").replace("微克", "ug")
 
 
 def clamp(x, lo=0.0, hi=100.0):
     return max(lo, min(hi, x))
 
 
-def build():
+BASIS_LABEL = {
+    "集采中选价": "集采中选价（实际交易价）",
+    "中选价": "集采中选价（实际交易价）",
+    "医保平台挂网价": "省级挂网价（价格上限）",
+    "零售价": "医院/药店公示零售价",
+    "平台页面价": "互联网药店页面价",
+    "政府指导价": "医疗服务政府指导价",
+}
+
+
+def dominant_basis(items):
+    from collections import Counter
+    c = Counter(str(r.get("price_type") or "").strip() for r in items if r.get("price_type"))
+    if not c:
+        return "未标注"
+    top = c.most_common(1)[0][0]
+    return BASIS_LABEL.get(top, top)
+
+
+def load_rows():
+    """主数据 + data/provinces/*.json 里的省级补充数据。"""
     rows = json.loads(SRC.read_text(encoding="utf-8"))
+    if isinstance(rows, dict):
+        rows = rows.get("items") or rows.get("records") or []
+    extra = []
+    if EXTRA_DIR.is_dir():
+        for f in sorted(EXTRA_DIR.glob("*.json")):
+            payload = json.loads(f.read_text(encoding="utf-8"))
+            items = payload.get("items") if isinstance(payload, dict) else payload
+            extra.extend(items or [])
+    return rows, extra
+
+
+def build():
+    rows, extra = load_rows()
     drugs = [r for r in rows if not is_service(r) and isinstance(r.get("price"), (int, float))]
+    drugs += [r for r in extra if isinstance(r.get("price"), (int, float))]
+    rows = rows + extra
+    if extra:
+        EXTRA_OUT.write_text(
+            json.dumps({"count": len(extra), "items": extra}, ensure_ascii=False), encoding="utf-8"
+        )
 
     by_prov = defaultdict(list)
     for r in drugs:
@@ -160,6 +219,7 @@ def build():
             "fill": filled / total,
             "recency": recency,
             "comparable": len([k for k in comparable if prov in comparable[k]]),
+            "basis": dominant_basis(items),
         }
 
     measured = [p for p in prov_stats if p in ALL_PROVINCES]
@@ -167,7 +227,6 @@ def build():
     def price_score(dev):
         return clamp(50.0 + dev / 0.55 * 50.0)
 
-    max_baskets = max(prov_stats[p]["baskets"] for p in measured)
     spreads = [prov_stats[p]["spread"] for p in measured]
     smin, smax = min(spreads), max(spreads)
     max_sources = max(prov_stats[p]["sources"] for p in measured)
@@ -177,11 +236,16 @@ def build():
         if prov in measured:
             s = prov_stats[prov]
             price = price_score(s["dev"])
-            coverage = 100.0 * math.log1p(s["baskets"]) / math.log1p(max_baskets)
             disp = 100.0 * (s["spread"] - smin) / (smax - smin) if smax > smin else 50.0
             transparency = 100.0 * (0.6 * math.log1p(s["sources"]) / math.log1p(max_sources) + 0.4 * s["recency"])
             completeness = 100.0 * s["fill"]
-            index = 0.70 * price + 0.15 * disp + 0.15 * (100.0 - coverage)
+            # 样本充足度：可比篮子数达到 60 个即视为充分
+            adequacy = 100.0 * clamp(s["comparable"] / 60.0, 0.0, 1.0)
+            coverage = 100.0 * s["comparable"] / (s["baskets"] or 1)
+            raw = 0.80 * price + 0.20 * disp
+            # 小样本收缩：可比篮子越少，越向 50 回归，避免 3 个篮子就把一个省顶到榜首
+            shrink = s["comparable"] / (s["comparable"] + 12.0)
+            index = 50.0 + (raw - 50.0) * shrink
             result.append({
                 "province": prov,
                 "measured": True,
@@ -193,13 +257,16 @@ def build():
                 "dispersion": round(disp, 1),
                 "transparency": round(transparency, 1),
                 "completeness": round(completeness, 1),
-                "confidence": round(0.5 * transparency + 0.5 * completeness, 1),
+                "adequacy": round(adequacy, 1),
+                "confidence": round(0.35 * transparency + 0.25 * completeness + 0.40 * adequacy, 1),
+                "low_sample": s["comparable"] < 8,
                 "dev": round(s["dev"], 4),
                 "vs_national_pct": round(s["prev"], 1),
                 "records": s["records"],
                 "baskets": s["baskets"],
                 "comparable_items": s["comparable"],
                 "sources": s["sources"],
+                "price_basis": s["basis"],
             })
         else:
             result.append({
@@ -228,7 +295,7 @@ def build():
             r["estimate_basis"] = "全国实测均值"
         r["confidence"] = 0.0
 
-    ranked = sorted([r for r in result if r["measured"]], key=lambda x: x["index"])
+    ranked = sorted([r for r in result if r["measured"] and not r["low_sample"]], key=lambda x: x["index"])
     for i, r in enumerate(ranked, 1):
         r["rank"] = i
     for r in result:
@@ -256,13 +323,14 @@ def build():
         "drug_records": len(drugs),
         "comparable_baskets": len(comparable),
         "years": [{"year": e["year"], "label": e["label"], "note": e["note"], "measured": e["year"] == 2026} for e in ERAS],
-        "weights": {"price_score": 0.70, "dispersion": 0.15, "coverage_gap": 0.15},
+        "weights": {"price_score": 0.80, "dispersion": 0.20},
         "method": [
-            "可比价格水平：只比较「通用名+规格+单位」完全一致、且至少两省都有报价的药品；每省取中位价，与全国中位价取对数差，按篮子覆盖度加权取中位数汇总。",
+            "可比价格水平：只比较「通用名+规格」完全一致（规格已含含量与包装，忽略来源把计价单位写成支/盒/最小包装单位的差异）、且至少两省都有报价的药品；每省取中位价，与全国中位价取对数差，按篮子覆盖度加权取中位数汇总。",
             "价格分散度：同一品种多厂家报价的对数四分位距，越大说明同药不同厂价差越大。",
-            "集采覆盖：该省收录的集采品种数做对数归一化，覆盖越广越有利于患者。",
-            "压力指数 = 0.70×价格水平 + 0.15×分散度 + 0.15×(100−集采覆盖)；越高越「拉」（贵/价差大/覆盖窄），越低越「夯」。",
-            "可信度 = 0.5×透明度（来源数量与采集新鲜度）+ 0.5×完整度（编码/厂家/城市/来源 URL 填写率）。",
+            "压力指数 = 0.80×价格水平 + 0.20×分散度；越高越「拉」（贵/价差大），越低越「夯」。",
+            "小样本收缩：可比篮子为 n 的省份，指数向 50 回归，权重 n/(n+12)；可比篮子少于 8 个的省份不进正式排名，只给指数与「样本不足」标记，避免 3 个篮子就把一个省顶到榜首。",
+            "可信度 = 0.35×透明度（来源数量与采集新鲜度）+ 0.25×完整度（编码/厂家/城市/来源 URL 填写率）+ 0.40×样本充足度（可比篮子数 / 60）。",
+            "数据口径：各省主导价格类型不同——多数省份是集采中选价（实际交易价），湖南是省级挂网价（价格上限）。跨省比较时请注意差异，省份卡片里标注了口径。",
             "未采集省份不编造价格，仅在「参考估算」模式用相邻已采集省份均值推演，可信度记为 0。",
             "1980—2020 各年份为政策阶段模型推演（全国均值曲线 + 省别偏离随时间变化），不是实测价格，仅用于观察趋势。",
         ],

@@ -8,6 +8,7 @@
     years: [],
     year: 2026,
     estimate: false,
+    theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
     rows: null,
     rowsLoading: false,
     list: [],
@@ -46,18 +47,25 @@
   function renderRank() {
     var data = state.indexData.provinces;
     var measured = data.filter(function (p) { return p.measured; }).slice()
-      .sort(function (a, b) { return valueOf(a) - valueOf(b); });
+      .sort(function (a, b) {
+        if (!!a.low_sample !== !!b.low_sample) return a.low_sample ? 1 : -1;
+        return valueOf(a) - valueOf(b);
+      });
     var est = data.filter(function (p) { return !p.measured && p.index != null; }).slice()
       .sort(function (a, b) { return valueOf(a) - valueOf(b); });
 
-    $('rankSub').textContent = '共 ' + measured.length + ' 个省份有可比报价' + (state.year === 2026 ? '' : ' · ' + state.year + ' 推演');
+    var rankedN = measured.filter(function (p) { return p.rank; }).length;
+    $('rankSub').textContent = '共 ' + measured.length + ' 个省份有可比报价 · ' + rankedN + ' 个进入排名'
+      + (state.year === 2026 ? '' : ' · ' + state.year + ' 推演');
 
     var html = measured.map(function (p, i) {
       var v = valueOf(p);
       var w = Math.max(6, Math.min(100, v));
-      return '<li class="rank-item" data-name="' + p.province + '" data-measured="1">' +
-        '<span class="no">' + (i + 1) + '</span>' +
-        '<span class="nm">' + p.province + '</span>' +
+      var no = p.rank ? p.rank : '·';
+      var tag = p.low_sample ? '<span class="tag">样本不足</span>' : '';
+      return '<li class="rank-item' + (p.low_sample ? ' est' : '') + '" data-name="' + p.province + '" data-measured="1">' +
+        '<span class="no">' + no + '</span>' +
+        '<span class="nm">' + p.province + tag + '</span>' +
         '<span class="val" style="color:' + colorOf(v) + '">' + fmt(v) + '</span>' +
         '<span class="bar"><i style="width:' + w + '%;background:' + colorOf(v) + '"></i></span>' +
         '</li>';
@@ -104,15 +112,18 @@
     var rows = '';
     if (d.measured) {
       rows += '<div class="row">对比全国均价 <b>' + (d.vs_national_pct > 0 ? '+' : '') + fmt(d.vs_national_pct) + '%</b></div>';
-      rows += '<div class="row">记录数 <b>' + d.records + '</b></div>';
       rows += '<div class="row">可比品种 <b>' + (d.comparable_items || 0) + '</b></div>';
+      rows += '<div class="row">记录数 <b>' + d.records + '</b></div>';
+      if (d.price_basis) rows += '<div class="row">数据口径 <b>' + d.price_basis + '</b></div>';
       rows += '<div class="row">数据可信度 <b>' + fmt(d.confidence) + '</b></div>';
     } else {
       rows += '<div class="row">采集记录 <b>0</b></div>';
       rows += '<div class="row">估算依据 <b>' + (d.estimate_basis || '—') + '</b></div>';
     }
     var hint = d.measured
-      ? '压力指数 ' + fmt(d.index) + '；在 ' + state.indexData.ranked_count + ' 个已采集省份中排第 ' + d.rank + '（越靠前越「夯」）'
+      ? (d.low_sample
+        ? '可比篮子只有 ' + d.comparable_items + ' 个，样本不足，未进正式排名（指数已向 50 收缩）'
+        : '压力指数 ' + fmt(d.index) + '；在 ' + state.indexData.ranked_count + ' 个已入排名省份中排第 ' + d.rank + '（越靠前越「夯」）')
       : '未采集到该省可比报价，数值为参考估算，不计入排名';
 
     tipEl.innerHTML =
@@ -322,9 +333,17 @@
     if (state.rows || state.rowsLoading) return;
     state.rowsLoading = true;
     $('loading').style.display = 'block';
-    fetch('data/prices.json')
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) {
+    Promise.all([
+      fetch('data/prices.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+      fetch('data/extra_prices.json')
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .catch(function () { return []; })
+    ])
+      .then(function (res) {
+        var d = res[0];
+        var extra = res[1];
+        var extraItems = (extra && (extra.items || extra)) || [];
+        if (extraItems.length) d = d.concat(extraItems);
         state.rows = d;
         state.rowsLoading = false;
         $('loading').style.display = 'none';
@@ -414,6 +433,26 @@
     if (e.key === 'ArrowLeft') { stopPlay(); setYearIndex(Number($('yearSlider').value) - 1, true); }
   });
 
+  /* ---------------- 明暗主题 ---------------- */
+  function reflectTheme() {
+    var dark = state.theme === 'dark';
+    $('themeBtn').textContent = dark ? '☀ 亮色' : '🌙 暗色';
+    $('themeBtn').setAttribute('aria-pressed', dark ? 'true' : 'false');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#070b12' : '#eef3fa');
+  }
+  function applyTheme(t, persist) {
+    state.theme = t === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    if (persist) { try { localStorage.setItem('jjcyj_theme', state.theme); } catch (e) {} }
+    reflectTheme();
+    if (state.map) state.map.setTheme(state.theme);
+  }
+  $('themeBtn').addEventListener('click', function () {
+    applyTheme(state.theme === 'dark' ? 'light' : 'dark', true);
+  });
+  reflectTheme();
+
   /* ---------------- 启动 ---------------- */
   try {
     state.visibleCols = new Set(JSON.parse(localStorage.getItem('jjcyj_cols') || '[]'));
@@ -433,6 +472,7 @@
       geojson: res[1],
       data: state.indexData.provinces,
       showEstimate: state.estimate,
+      theme: state.theme,
       onHover: function (d, name, x, y) { showTip(d, x, y, false); },
       onMove: function (x, y) { moveTip(x, y); },
       onLeave: function () { hideTip(); },

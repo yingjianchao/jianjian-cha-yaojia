@@ -29,6 +29,7 @@ jobs:
           mkdir -p app/data
           cp data/prices.json app/data/prices.json
           cp data/index.json app/data/index.json
+          cp data/extra_prices.json app/data/extra_prices.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app

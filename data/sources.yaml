@@ -185,3 +185,10 @@
   channel: "公立医院"
   count: 77
   note: "2025-03-24 公示；湖北挂网执行价"
+
+- name: "湖南省医疗保障局·2026年三季度药品挂网和不同销售渠道价差情况（附件1）"
+  url: "https://ybj.hunan.gov.cn/ybj/first113541/firstF/info1/202611/t20261120_34107436.html"
+  region: "湖南"
+  channel: "公立医院"
+  count: 3008
+  note: "省级挂网价（价格上限）；原始表 122,323 条，入库为可比篮子全部行 + 按品种抽样，非全量；转换脚本 scripts/import_hunan.py"
