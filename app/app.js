@@ -1,6 +1,13 @@
 const PROVINCES = ['北京','天津','河北','山西','内蒙古','辽宁','吉林','黑龙江','上海','江苏','浙江','安徽','福建','江西','山东','河南','湖北','湖南','广东','广西','海南','重庆','四川','贵州','云南','西藏','陕西','甘肃','青海','宁夏','新疆'];
 const CHANNELS = ['医院','定点药店','互联网药店','公立医院','国家集采'];
 const PTYPES = ['集采中选价','中选价','零售价','平台页面价','政府指导价'];
+const PRICE_TYPE_HELP = {
+  '集采中选价': '国家药品集中带量采购的中选价格。公立医院通常按此价零差率销售给患者；药店售价可能不同，不一定等于您在药店买到的价格。',
+  '中选价': '药品集中采购中选价格，含义同「集采中选价」。',
+  '零售价': '医疗机构或药店对外公示的实际销售价格，患者按此价购买。',
+  '平台页面价': '互联网药店平台商品页面展示的价格，会随促销、多盒装等变化；处方药需凭处方购买。',
+  '政府指导价': '政府制定的医疗服务项目价格标准，公立医疗机构按此执行；不同城市、医院等级可能不同。'
+};
 let rows = [];
 
 function $(id) { return document.getElementById(id); }
@@ -42,7 +49,11 @@ function renderTable() {
     tr.appendChild(c0);
     tr.appendChild(cell(r,'spec'));
     const c2=document.createElement('td'); c2.textContent=(r.province||'')+' · '+(r.city||''); tr.appendChild(c2);
-    tr.appendChild(cell(r,'channel')); tr.appendChild(cell(r,'price_type'));
+    tr.appendChild(cell(r,'channel'));
+    const pt = cell(r,'price_type');
+    const help = PRICE_TYPE_HELP[r.price_type];
+    if (help) { pt.className = 'has-tip'; pt.setAttribute('data-tip', help); pt.title = help; }
+    tr.appendChild(pt);
     const pc=document.createElement('td'); pc.className='price'; pc.textContent='¥'+Number(r.price).toFixed(2)+' / '+(r.unit||''); tr.appendChild(pc);
     const c6=document.createElement('td'); c6.textContent=(r.source||'')+' · '+(r.captured_at||''); tr.appendChild(c6);
     tr.appendChild(cell(r,'note')); tbody.appendChild(tr);

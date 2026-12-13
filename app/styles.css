@@ -23,5 +23,8 @@ th { color:#52606d; font-weight:600; background:#f8fafc; }
 .chip { font-size:11px; padding:1px 6px; border-radius:4px; background:#edf4ff; color:#1c5a98; }
 .chip.empty { background:#f3f4f6; color:#9ca3af; }
 .foot { font-size:12px; color:#6b7280; }
+.has-tip { cursor:help; border-bottom:1px dashed #94a3b8; position:relative; }
+.has-tip::after { content:attr(data-tip); display:none; position:absolute; left:0; top:100%; width:260px; padding:8px 10px; background:#1f2937; color:#fff; border-radius:6px; font-size:12px; line-height:1.5; white-space:normal; z-index:10; box-shadow:0 4px 12px rgba(0,0,0,.15); }
+.has-tip:hover::after, .has-tip:focus::after { display:block; }
 .loading { padding:24px; text-align:center; color:#6b7280; }
 @media (max-width:760px){ .controls{grid-template-columns:1fr;} header h1{font-size:18px;} th,td{padding:7px 6px;font-size:12px;} }
