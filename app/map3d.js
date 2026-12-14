@@ -201,7 +201,7 @@
       return clamp(62 * Math.pow(1.35 / Math.max(0.4, aspect), 0.8), 62, 150);
     }
 
-    var view = { yaw: -0.18, pitch: 0.90, dist: baseDist() };
+    var view = { yaw: -0.18, pitch: 0.72, dist: baseDist() };
     var target = new THREE.Vector3(-3.2, 1.6, 2.2);
     var goal = { yaw: view.yaw, pitch: view.pitch, dist: view.dist, tx: target.x, ty: target.y, tz: target.z };
     var focusName = null;
@@ -451,6 +451,14 @@
     window.addEventListener('resize', resize);
 
     applyCamera();
+    refreshColors();
+    provinces.forEach(function (p) {
+      p.curH = p.tgtH;
+      p.curColor.copy(p.tgtColor);
+      p.cap.color.copy(p.curColor);
+      p.cap.opacity = p.tgtOpacity;
+      p.side.opacity = p.tgtOpacity * 0.95;
+    });
     tick();
 
     return {

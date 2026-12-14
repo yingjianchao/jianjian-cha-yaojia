@@ -28,11 +28,14 @@ jobs:
         run: python scripts/build_medical_compare.py
       - name: Build drug caps (挂网价/支付标准)
         run: python scripts/build_drug_caps.py
+      - name: Build overall index (医疗服务 + 药品)
+        run: python scripts/build_overview.py
       - name: Copy data into app
         run: |
           mkdir -p app/data
           cp data/prices.json app/data/prices.json
           cp data/index.json app/data/index.json
+          cp data/overview.json app/data/overview.json 2>/dev/null || true
           cp data/extra_prices.json app/data/extra_prices.json
           cp data/medical_compare.json app/data/medical_compare.json 2>/dev/null || true
           cp data/drug_caps.json app/data/drug_caps.json 2>/dev/null || true

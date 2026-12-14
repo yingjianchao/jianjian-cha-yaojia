@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>健健查药价 · 中国药价地形图</title>
-<meta name="description" content="用三维地形看全国各省药价压力：高度越低越「夯」（便宜），越高越「拉」（贵）；可拉动时间轴查看 1980—2026 的药价演变。" />
+<title>健健查药价 · 中国医疗费用地形图</title>
+<meta name="description" content="用三维地形看全国各省「医疗服务 + 药品」总体价格水平：高度越低越「夯」（便宜），越高越「拉」（贵）；可切换综合 / 医疗服务 / 药品，并拉动时间轴查看 1980—2026 的演变。" />
 <meta name="theme-color" content="#eef3fa" />
 <link rel="stylesheet" href="styles.css?v=theme-2" />
 <script>
@@ -20,7 +20,7 @@
 </script>
 </head>
 <body>
-<canvas id="gl" aria-label="中国药价三维地形图"></canvas>
+<canvas id="gl" aria-label="中国医疗费用三维地形图"></canvas>
 <div class="sky"></div>
 <div class="labels" id="labels"></div>
 
@@ -28,11 +28,16 @@
   <div class="brand">
     <div class="logo">健</div>
     <div class="brand-text">
-      <h1>中国药价地形图</h1>
-      <p>高度＝药价压力　绿＝夯（相对便宜）　红＝拉（相对贵）</p>
+      <h1>中国医疗费用地形图</h1>
+      <p>高度＝价格水平（医疗服务＋药品）　绿＝夯（相对便宜）　红＝拉（相对贵）</p>
     </div>
   </div>
   <div class="actions">
+    <div class="modes" id="modes" role="group" aria-label="切换口径">
+      <button class="mode on" data-mode="all" type="button">综合</button>
+      <button class="mode" data-mode="med" type="button">医疗服务</button>
+      <button class="mode" data-mode="drug" type="button">药品</button>
+    </div>
     <button id="themeBtn" class="ghost" type="button" aria-label="切换明暗背景">🌙 暗色</button>
     <button id="btnRank" class="ghost" type="button">排名榜</button>
     <button id="btnMethod" class="ghost" type="button">口径说明</button>
@@ -59,16 +64,16 @@
   <div class="panel-foot">
     <label class="switch">
       <input type="checkbox" id="toggleEstimate" />
-      <span>显示未采集省份的参考估算</span>
+      <span>显示暂无数据省份（灰色）</span>
     </label>
-    <p class="tiny">灰色为模型估算，不计入正式排名，可信度记为 0。</p>
+    <p class="tiny">灰色代表该口径下没有公开数据，不插值、不编造。</p>
   </div>
 </aside>
 
 <div class="legend" id="legend">
-  <div class="legend-title">压力刻度</div>
+  <div class="legend-title">价格水平</div>
   <div class="legend-bar"><span>夯</span><i></i><span>拉</span></div>
-  <div class="legend-scale"><span>40</span><span>56</span><span>72</span></div>
+  <div class="legend-scale" id="legendScale"><span>80</span><span>100</span><span>120</span></div>
   <div class="legend-rows">
     <span><b class="dot green"></b>柱高越低＝价格越低</span>
     <span><b class="dot gray"></b>灰色＝无采集数据</span>

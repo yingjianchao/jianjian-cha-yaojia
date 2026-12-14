@@ -4,6 +4,9 @@
 
   var state = {
     indexData: null,
+    overview: null,
+    ovBy: null,
+    mode: 'all',
     map: null,
     years: [],
     year: 2026,
@@ -43,30 +46,66 @@
     return p.index;
   }
 
+  /* ---------------- 口径：综合 / 医疗服务 / 药品 ---------------- */
+  var MODE_NAME = { all: '综合（医疗＋药品）', med: '医疗服务项目', drug: '药品限价/挂网价' };
+
+  function ovOf(p) { return state.ovBy ? state.ovBy[p.province] : null; }
+
+  function applyMode(mode, silent) {
+    state.mode = mode;
+    var ov = state.overview;
+    if (ov && ov.meta && ov.meta.domain) {
+      window.ChinaPriceMap.DOMAIN[0] = ov.meta.domain[0];
+      window.ChinaPriceMap.DOMAIN[1] = ov.meta.domain[1];
+    }
+    state.indexData.provinces.forEach(function (p) {
+      var o = ovOf(p);
+      if (!o) return;
+      var v = o[mode];
+      p.index = v;
+      p.measured = v != null;
+      p.history = (o.history && o.history[mode]) || {};
+      p.vs_national_pct = v == null ? null : v - 100;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.modes .mode'), function (b) {
+      b.classList.toggle('on', b.dataset.mode === mode);
+    });
+    if (ov && ov.meta && ov.meta.domain) {
+      var d0 = ov.meta.domain[0], d1 = ov.meta.domain[1];
+      var sc = document.getElementById('legendScale');
+      if (sc) {
+        sc.innerHTML = '<span>' + Math.round(d0 + (d1 - d0) * 0.1) + '</span><span>' + Math.round((d0 + d1) / 2) +
+          '</span><span>' + Math.round(d0 + (d1 - d0) * 0.9) + '</span>';
+      }
+    }
+    if (state.map) { state.map.setYear(state.year); }
+    if (state.indexData) renderRank();
+    if (!silent) hideTip();
+  }
+
   /* ---------------- 排名榜 ---------------- */
   function renderRank() {
     var data = state.indexData.provinces;
     var measured = data.filter(function (p) { return p.measured; }).slice()
-      .sort(function (a, b) {
-        if (!!a.low_sample !== !!b.low_sample) return a.low_sample ? 1 : -1;
-        return valueOf(a) - valueOf(b);
-      });
-    var est = data.filter(function (p) { return !p.measured && p.index != null; }).slice()
+      .sort(function (a, b) { return valueOf(a) - valueOf(b); });
+    var est = data.filter(function (p) { return !p.measured && ovOf(p); }).slice()
       .sort(function (a, b) { return valueOf(a) - valueOf(b); });
 
-    var rankedN = measured.filter(function (p) { return p.rank; }).length;
-    $('rankSub').textContent = '共 ' + measured.length + ' 个省份有可比报价 · ' + rankedN + ' 个进入排名'
+    $('rankSub').textContent = MODE_NAME[state.mode] + ' · 共 ' + measured.length + ' 个省份有数据'
       + (state.year === 2026 ? '' : ' · ' + state.year + ' 推演');
 
     var html = measured.map(function (p, i) {
       var v = valueOf(p);
       var w = Math.max(6, Math.min(100, v));
-      var no = p.rank ? p.rank : '·';
-      var tag = p.low_sample
-        ? '<span class="tag">样本不足</span>'
-        : (p.solo_basis ? '<span class="tag">无同口径省份</span>' : '');
-      return '<li class="rank-item' + (p.low_sample ? ' est' : '') + '" data-name="' + p.province + '" data-measured="1">' +
-        '<span class="no">' + no + '</span>' +
+      var o = ovOf(p);
+      var tag = '';
+      if (o) {
+        if (state.mode === 'all' && o.med != null && o.drug == null) tag = '<span class="tag">仅医疗</span>';
+        else if (state.mode === 'all' && o.drug != null && o.med == null) tag = '<span class="tag">仅药品</span>';
+        else if (state.mode === 'drug' && o.drug_low_sample) tag = '<span class="tag">样本少</span>';
+      }
+      return '<li class="rank-item" data-name="' + p.province + '" data-measured="1">' +
+        '<span class="no">' + (i + 1) + '</span>' +
         '<span class="nm">' + p.province + tag + '</span>' +
         '<span class="val" style="color:' + colorOf(v) + '">' + fmt(v) + '</span>' +
         '<span class="bar"><i style="width:' + w + '%;background:' + colorOf(v) + '"></i></span>' +
@@ -75,11 +114,12 @@
 
     if (state.estimate) {
       html += est.map(function (p) {
+        var v = valueOf(p);
         return '<li class="rank-item est" data-name="' + p.province + '" data-measured="0">' +
           '<span class="no">·</span>' +
-          '<span class="nm">' + p.province + '<span class="tag">估算</span></span>' +
-          '<span class="val">' + fmt(p.index) + '</span>' +
-          '<span class="bar"><i style="width:' + Math.max(6, Math.min(100, p.index)) + '%;background:#7d8fa8"></i></span>' +
+          '<span class="nm">' + p.province + '<span class="tag">缺数据</span></span>' +
+          '<span class="val">' + fmt(v) + '</span>' +
+          '<span class="bar"><i style="width:' + Math.max(6, Math.min(100, v)) + '%;background:#7d8fa8"></i></span>' +
           '</li>';
       }).join('');
     }
@@ -107,28 +147,25 @@
     if (!d) return;
     var idx = d.index;
     if (d.measured && d.history && d.history[String(state.year)] != null) idx = d.history[String(state.year)];
-    var yearTag = d.measured
-      ? (state.year === 2026 ? '实测' : '推演')
-      : (state.year === 2026 ? '估算' : '推演·估算');
+    var yearTag = state.year === 2026 ? '实测' : '推演';
+    var o = ovOf(d);
 
     var rows = '';
-    if (d.measured) {
-      rows += '<div class="row">对比全国均价 <b>' + (d.vs_national_pct > 0 ? '+' : '') + fmt(d.vs_national_pct) + '%</b></div>';
-      rows += '<div class="row">可比品种 <b>' + (d.comparable_items || 0) + '</b></div>';
-      rows += '<div class="row">记录数 <b>' + d.records + '</b></div>';
-      if (d.price_basis) rows += '<div class="row">数据口径 <b>' + d.price_basis + '</b></div>';
-      rows += '<div class="row">数据可信度 <b>' + fmt(d.confidence) + '</b></div>';
+    if (o) {
+      rows += '<div class="row">综合水平 <b>' + fmt(o.all) + '</b>（100＝全国中位）</div>';
+      rows += '<div class="row">医疗服务 <b>' + (o.med == null ? '无数据' : fmt(o.med)) + '</b>' +
+        (o.med_baskets ? '（' + o.med_baskets + ' 个可比项目）' : '') + '</div>';
+      rows += '<div class="row">药品 <b>' + (o.drug == null ? '无公开价' : fmt(o.drug)) + '</b>' +
+        (o.drug_records ? '（' + o.drug_records + ' 条记录）' : '') + '</div>';
+      if (o.basis_note) rows += '<div class="row">本省口径 <b>' + o.basis_note + '</b></div>';
+      if (o.drug_basis) rows += '<div class="row">药品口径 <b>' + o.drug_basis + '</b></div>';
     } else {
-      rows += '<div class="row">采集记录 <b>0</b></div>';
-      rows += '<div class="row">估算依据 <b>' + (d.estimate_basis || '—') + '</b></div>';
+      rows += '<div class="row">记录数 <b>' + d.records + '</b></div>';
     }
-    var hint = d.measured
-      ? (d.solo_basis
-        ? '该省数据口径（' + (d.price_basis || '') + '）暂无第二个省份，价格水平按中位 50 处理，不参与排名'
-        : (d.low_sample
-          ? '可比篮子只有 ' + d.comparable_items + ' 个，样本不足，未进正式排名（指数已向 50 收缩）'
-          : '压力指数 ' + fmt(d.index) + '；在 ' + state.indexData.ranked_count + ' 个已入排名省份中排第 ' + d.rank + '（越靠前越「夯」）'))
-      : '未采集到该省可比报价，数值为参考估算，不计入排名';
+    var hint = '当前显示：' + MODE_NAME[state.mode] + '；' +
+      (state.year === 2026
+        ? '数值 100 表示与全国中位持平，越低越「夯」。'
+        : '历史年份除药品外为模型推演，不是历史价。');
 
     tipEl.innerHTML =
       '<h3><span>' + d.province + '</span><span style="color:' + colorOf(idx) + '">' + yearTag + '</span></h3>' +
@@ -409,18 +446,43 @@
     hideTip();
   });
 
+  /* ---------------- 口径切换 ---------------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.modes .mode'), function (b) {
+    b.addEventListener('click', function () {
+      if (!state.overview) return;
+      applyMode(b.dataset.mode);
+      var q = new URLSearchParams(location.search);
+      q.set('mode', b.dataset.mode);
+      try { history.replaceState(null, '', location.pathname + '?' + q.toString()); } catch (e) {}
+    });
+  });
+
   /* ---------------- 口径弹窗 ---------------- */
   $('btnMethod').addEventListener('click', function () {
     var d = state.indexData;
     if (!d) return;
-    var w = d.weights;
-    $('methodBody').innerHTML =
-      '<p>本页把全省药价压缩成一个 <b>0—100 的压力指数</b>：数值越低越「夯」（相对便宜、价差小、集采覆盖广），越高越「拉」。地图柱高与颜色都按这个指数映射，颜色从绿到红。</p>' +
-      '<h3>指数怎么来</h3><ol>' + d.method.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ol>' +
-      '<h3>当前权重</h3><p>价格水平 ' + Math.round(w.price_score * 100) + '% ＋ 价格分散度 ' + Math.round(w.dispersion * 100) + '% ＋ 集采覆盖缺口 ' + Math.round(w.coverage_gap * 100) + '%</p>' +
-      '<h3>数据规模</h3><p>收录 ' + d.total_records + ' 条记录，其中药品 ' + d.drug_records + ' 条；可用于跨省比较的品种组合 ' + d.comparable_baskets + ' 个；有实测排名的省份 ' + d.ranked_count + ' 个。</p>' +
-      '<h3>时间轴</h3><p>只有 <b>' + d.years[d.years.length - 1].year + '</b> 年有实测数据（且仅覆盖已采集省份）。1980—2020 为按政策阶段做的模型推演，用于观察趋势，不能当作历史价格引用。</p>' +
-      '<div class="warn">注意：跨省可比样本主要来自药品集采中选价，不等于你在药店或医院实际支付的零售价；未采集省份一律标记为估算，不参与正式排名。本页不构成购药建议。</div>';
+    var ov = state.overview;
+    if (ov && ov.meta) {
+      var m = ov.meta;
+      $('methodBody').innerHTML =
+        '<p>本页把全国各省的 <b>医疗费用</b>压缩成一个 <b>「100 ＝ 全国中位」的水平值</b>：医疗服务项目价 + 药品（挂网价/集采中选价/医保支付标准）。' +
+        '数值越低越「夯」（相对便宜），越高越「拉」。地图柱高与颜色都按这个数映射，绿→黄→红。当前口径：<b>' + MODE_NAME[state.mode] + '</b>。</p>' +
+        '<h3>两边各是什么</h3><ul>' +
+        '<li><b>医疗服务</b>（' + m.med_provinces + ' 省 / ' + (m.medical_items || 0).toLocaleString() + ' 条项目，' +
+        (m.medical_priced || 0).toLocaleString() + ' 条带价格）：挂号、诊查、护理、检查、手术等项目的省级最高限价，同码同名比价。</li>' +
+        '<li><b>药品</b>（' + m.drug_provinces + ' 省 / ' + (m.drug_records || 0).toLocaleString() + ' 条记录）：省级挂网价、集采中选价、医保支付标准，折算到最小制剂单位后跨省比价。</li>' +
+        '</ul>' +
+        '<h3>怎么合成</h3><p>医疗与药品各占一半，几何平均：<b>100 × √(医疗/100 × 药品/100)</b>。某省缺一侧数据时只显示有数据的那一侧（地图提示里标「仅医疗 / 仅药品」），不猜测、不插值。</p>' +
+        '<h3>口径细节</h3><ol>' + (m.method || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
+        '<h3>时间轴</h3><p>只有 <b>2026</b> 是实测。1980—2020 的药品部分是按政策阶段做的<b>模型推演</b>；医疗服务没有公开历史价，按现状水平代入，所以历史曲线只反映药品侧的相对变化，<b>不能当历史价格引用</b>。</p>' +
+        '<div class="warn">数据均来自省级医保局/招采平台公开页面，未公开的省份不做编造。跨省比较受各省公布口径（省属/三级/全省基准）影响，结论看量级不看小数点。本页不构成就医购药建议。</div>';
+    } else {
+      var w = d.weights;
+      $('methodBody').innerHTML =
+        '<p>本页把全省药价压缩成一个 <b>0—100 的压力指数</b>：数值越低越「夯」，越高越「拉」。</p>' +
+        '<h3>当前权重</h3><p>价格水平 ' + Math.round(w.price_score * 100) + '% ＋ 价格分散度 ' + Math.round(w.dispersion * 100) + '% ＋ 集采覆盖缺口 ' + Math.round(w.coverage_gap * 100) + '%</p>' +
+        '<h3>数据规模</h3><p>收录 ' + d.total_records + ' 条记录，其中药品 ' + d.drug_records + ' 条。</p>';
+    }
     $('methodModal').classList.add('open');
   });
   $('methodClose').addEventListener('click', function () { $('methodModal').classList.remove('open'); });
@@ -464,16 +526,23 @@
 
   Promise.all([
     fetch('data/index.json').then(function (r) { if (!r.ok) throw new Error('index.json ' + r.status); return r.json(); }),
+    fetch('data/overview.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
     fetch('china-provinces.json').then(function (r) { if (!r.ok) throw new Error('china-provinces.json ' + r.status); return r.json(); })
   ]).then(function (res) {
     state.indexData = res[0];
+    state.overview = res[1];
+    if (state.overview && state.overview.provinces) {
+      state.ovBy = {};
+      state.overview.provinces.forEach(function (p) { state.ovBy[p.province] = p; });
+    }
+    applyMode(state.mode, true);
     renderRank();
     renderTimeline();
     updateColumns();
     state.map = window.ChinaPriceMap.create({
       canvas: $('gl'),
       labels: $('labels'),
-      geojson: res[1],
+      geojson: res[2],
       data: state.indexData.provinces,
       showEstimate: state.estimate,
       theme: state.theme,
@@ -489,8 +558,11 @@
     });
     state.map.setYear(state.year);
 
-    // 支持 ?year=1990 直接定位年代、?view=table 直接展开明细
+    // 支持 ?year=1990 直接定位年代、?view=table 直接展开明细、?mode=med 切换口径
     var params = new URLSearchParams(location.search);
+    if (params.get('mode') && ['all', 'med', 'drug'].indexOf(params.get('mode')) >= 0) {
+      applyMode(params.get('mode'));
+    }
     if (params.get('year')) {
       var yi = state.years.findIndex(function (y) { return String(y.year) === params.get('year'); });
       if (yi >= 0) setYearIndex(yi, false);

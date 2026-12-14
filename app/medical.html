@@ -81,6 +81,15 @@
   .prov-rows .f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; }
   .stat { color: var(--dim); font-size: 12px; margin: 8px 0; }
   .tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); color: var(--dim); }
+  tr.sp { cursor: pointer; }
+  tr.sp:hover td { background: rgba(110, 168, 255, .08); }
+  tr.sp .caret { display: inline-block; width: 12px; color: var(--dim); }
+  tr.sp-detail td { background: rgba(120, 140, 170, .07); padding: 10px 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 9px 3px 4px;
+    border-radius: 8px; border: 1px solid var(--line); background: rgba(255, 255, 255, .5); white-space: nowrap; }
+  html[data-theme="dark"] .chip { background: rgba(20, 30, 46, .6); }
+  .chip b { display: inline-block; height: 8px; border-radius: 4px; min-width: 8px; }
 </style>
 </head>
 <body>
@@ -99,9 +108,10 @@
   <!-- ============ 全国对比 ============ -->
   <section id="viewA">
     <div class="notice">
-      <b>这一页是医疗服务项目价格，不是药价。</b>挂号、诊查、护理、检查、手术这些“动作”各省收多少钱，
+      <b>这一页是医疗服务项目价格明细。</b>挂号、诊查、护理、检查、手术这些“动作”各省收多少钱，
       数据来自 31 个省级医保局官网公开的医疗服务价格项目文件（共 5.4 万条，逐年更新中，31 省已全覆盖）。
-      <b>药品的挂网价 / 医保支付标准在“药品限价”页。</b><br>
+      <b>药品的挂网价 / 医保支付标准在“药品限价”页；把“医疗 + 药品”合成一张全国地形图，在地图页顶部的“综合”口径</b>
+      （31 省都有医疗服务，其中 9 省另有 ≥5 个可比值药品篮子，其余省在综合图里只按医疗服务计，地图上标“仅医疗”）。<br>
       <span class="mini">口径说明：多数省公布的是“省属/三级公立医院最高限价”，少数是省级基准价或二级机构价；
       广西用的是 2021 版目录（多年未调价），所以它在图里最便宜。单条价格可能受原文件排版影响，
       排在前面的结论看“可比值”数量——可比值越多越稳。</span>
@@ -137,9 +147,9 @@
 
     <div class="card">
       <h2>同一项目省际价差最大 TOP 20</h2>
-      <div class="stat">同一编码/同一项目，最贵省 ÷ 最便宜省的倍数。用来找“同样的项目哪里最贵”。</div>
+      <div class="stat">同一编码/同一项目，最贵省 ÷ 最便宜省的倍数。点任意一行，展开看<strong>所有有价的省份各收多少</strong>（按价格从低到高排，绿＝便宜、红＝贵）。</div>
       <table>
-        <thead><tr><th>项目</th><th style="width:110px">编码</th><th class="num" style="width:80px">最低</th><th class="num" style="width:80px">最高</th><th class="num" style="width:70px">倍数</th><th>最贵省</th></tr></thead>
+        <thead><tr><th>项目</th><th style="width:104px">编码</th><th style="width:150px">最便宜（省 · 元）</th><th style="width:150px">最贵（省 · 元）</th><th class="num" style="width:64px">倍数</th><th class="num" style="width:60px">省数</th></tr></thead>
         <tbody id="spreadBody"></tbody>
       </table>
     </div>
@@ -323,23 +333,53 @@
       ' 倍' + (b.u ? '｜括号里是该省计价单位，单位不一致时价格只作量级参考' : '');
   }
 
+  var SPREAD = [];
   function renderSpread() {
     var rows = [];
     CODE_B.concat(NAME_B).forEach(function (b) {
-      var vs = Object.keys(b.p).map(function (k) { return b.p[k]; }).filter(function (v) { return v > 0; });
-      if (vs.length < 5) return;
-      var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
+      var ks = Object.keys(b.p).filter(function (k) { return NAME[k] && b.p[k] > 0; });
+      if (ks.length < 5) return;
+      ks.sort(function (x, y) { return b.p[x] - b.p[y]; });
+      var lo = b.p[ks[0]], hi = b.p[ks[ks.length - 1]];
       if (!lo || hi / lo < 3 || hi / lo > 60) return;
-      var hiKey = Object.keys(b.p).filter(function (k) { return b.p[k] === hi; })[0];
-      rows.push({ name: b.name || b.code, code: b.code || '', lo: lo, hi: hi, r: hi / lo, k: hiKey });
+      rows.push({
+        name: b.name || b.code, code: b.code || '', lo: lo, hi: hi, r: hi / lo,
+        loKey: ks[0], hiKey: ks[ks.length - 1],
+        list: ks.map(function (k) { return { k: k, v: b.p[k] }; })
+      });
     });
     rows.sort(function (a, b) { return b.r - a.r; });
-    $('spreadBody').innerHTML = rows.slice(0, 20).map(function (x) {
-      return '<tr><td>' + esc(x.name) + '</td><td class="code">' + esc(x.code) + '</td><td class="num">' +
-        fmt(x.lo) + '</td><td class="num price">' + fmt(x.hi) + '</td><td class="num">×' + x.r.toFixed(1) +
-        '</td><td>' + esc(NAME[x.k] || '') + '</td></tr>';
+    SPREAD = rows.slice(0, 20);
+    $('spreadBody').innerHTML = SPREAD.map(function (x, i) {
+      var max = x.hi, min = x.lo;
+      var chips = x.list.map(function (e) {
+        var t = max > min ? (e.v - min) / (max - min) : 0;
+        var w = 40 + t * 60;
+        return '<span class="chip" title="' + esc(NAME[e.k]) + ' ' + fmt(e.v) + ' 元（相对本项最贵的 ' +
+          Math.round((e.v / max) * 100) + '%）"><b style="background:' + color(t * 0.9) + ';width:' + w.toFixed(0) +
+          'px"></b>' + esc(NAME[e.k]) + ' ' + fmt(e.v) + '</span>';
+      }).join('');
+      return '<tr class="sp" data-i="' + i + '">' +
+        '<td><span class="caret">▸</span> ' + esc(x.name) + '</td>' +
+        '<td class="code">' + esc(x.code) + '</td>' +
+        '<td>' + esc(NAME[x.loKey]) + ' <b class="price">' + fmt(x.lo) + '</b></td>' +
+        '<td>' + esc(NAME[x.hiKey]) + ' <b class="price">' + fmt(x.hi) + '</b></td>' +
+        '<td class="num">×' + x.r.toFixed(1) + '</td>' +
+        '<td class="num">' + x.list.length + '</td></tr>' +
+        '<tr class="sp-detail hidden" data-i="' + i + '"><td colspan="6"><div class="chips">' + chips + '</div></td></tr>';
     }).join('') || '<tr><td colspan="6" class="sub">暂无可比数据</td></tr>';
   }
+
+  $('spreadBody').addEventListener('click', function (e) {
+    var tr = e.target.closest('tr.sp');
+    if (!tr) return;
+    var i = tr.dataset.i;
+    var d = $('spreadBody').querySelector('tr.sp-detail[data-i="' + i + '"]');
+    if (!d) return;
+    d.classList.toggle('hidden');
+    var c = tr.querySelector('.caret');
+    if (c) c.textContent = d.classList.contains('hidden') ? '▸' : '▾';
+  });
 
   // ---------- 单省明细 ----------
   var cache = {}, CUR = '';

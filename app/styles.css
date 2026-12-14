@@ -105,6 +105,38 @@ button { font-family: inherit; }
 }
 .primary:hover { background: linear-gradient(145deg, #3a7bff, #2358e0); }
 
+/* ---------- 口径切换（综合 / 医疗服务 / 药品） ---------- */
+.modes {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: rgba(16, 26, 42, .62);
+  backdrop-filter: blur(10px);
+}
+.modes .mode {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  opacity: .62;
+  font-size: 12.5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .18s, opacity .18s;
+}
+.modes .mode:hover { opacity: .95; background: rgba(110, 168, 255, .14); }
+.modes .mode.on {
+  opacity: 1;
+  background: linear-gradient(145deg, #2b6df0, #1d4fd1);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(43, 109, 240, .28);
+}
+html[data-theme="light"] .modes { background: rgba(255, 255, 255, .9); border-color: var(--line); }
+html[data-theme="light"] .modes .mode { color: #22303f; }
+html[data-theme="light"] .modes .mode.on { color: #fff; }
+
 /* ---------- clock ---------- */
 .clock {
   position: fixed;
