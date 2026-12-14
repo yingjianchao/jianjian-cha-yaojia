@@ -24,12 +24,18 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Build province price index
         run: python scripts/build_index.py
+      - name: Build medical national comparison
+        run: python scripts/build_medical_compare.py
+      - name: Build drug caps (挂网价/支付标准)
+        run: python scripts/build_drug_caps.py
       - name: Copy data into app
         run: |
           mkdir -p app/data
           cp data/prices.json app/data/prices.json
           cp data/index.json app/data/index.json
           cp data/extra_prices.json app/data/extra_prices.json
+          cp data/medical_compare.json app/data/medical_compare.json 2>/dev/null || true
+          cp data/drug_caps.json app/data/drug_caps.json 2>/dev/null || true
           mkdir -p app/data/medical
           cp data/medical_services/*.json app/data/medical/ 2>/dev/null || true
       - uses: actions/upload-pages-artifact@v3

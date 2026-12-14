@@ -1,0 +1,10058 @@
+{
+"meta": {
+"province": "四川",
+"source": "四川医疗保障局 医疗服务价格项目公示",
+"url": "https://ylbzj.sc.gov.cn/scsybj/nc010104/2025/12/31/8229c9e421b04baea6d1b147eb0e8cf8.shtml",
+"scope": "医疗服务价格：诊疗/检查/手术/护理等项目收费，不是药品价格",
+"count": 1251,
+"priced": 720,
+"files": [
+{
+"file": "00_附件1_1.四川省眼科医疗服务价格项目省管公立医疗机构价格及医保支付类别表.pdf",
+"url": "https://ylbzj.sc.gov.cn/scsybj/nc010104/2025/12/31/8229c9e421b04baea6d1b147eb0e8cf8/files/附件1-1.四川省眼科医疗服务价格项目省管公立医疗机构价格及医保支付类别表.pdf",
+"rows": 233,
+"priced": 126
+},
+{
+"file": "02_附件2_1.四川省耳鼻喉科医疗服务价格项目省管公立医疗机构价格及医保支付类别表.pdf",
+"url": "https://ylbzj.sc.gov.cn/scsybj/nc010104/2025/12/31/8229c9e421b04baea6d1b147eb0e8cf8/files/附件2-1.四川省耳鼻喉科医疗服务价格项目省管公立医疗机构价格及医保支付类别表.pdf",
+"rows": 312,
+"priced": 173
+},
+{
+"file": "03_附件2_2.四川省修订耳鼻喉科医疗服务价格项目省管公立医疗机构价格表.pdf",
+"url": "https://ylbzj.sc.gov.cn/scsybj/nc010104/2025/12/31/8229c9e421b04baea6d1b147eb0e8cf8/files/附件2-2.四川省修订耳鼻喉科医疗服务价格项目省管公立医疗机构价格表.pdf",
+"rows": 2,
+"priced": 2
+},
+{
+"file": "05_附件3_1.四川省骨骼肌肉系统医疗服务价格项目省管公立医疗机构价格及医保支付类别表.pdf",
+"url": "https://ylbzj.sc.gov.cn/scsybj/nc010104/2025/12/31/8229c9e421b04baea6d1b147eb0e8cf8/files/附件3-1.四川省骨骼肌肉系统医疗服务价格项目省管公立医疗机构价格及医保支付类别表.pdf",
+"rows": 235,
+"priced": 116
+},
+{
+"file": "07_附件4_1.四川省神经系统医疗服务价格项目省管公立医疗机构价格及医保支付类别表.pdf",
+"url": "https://ylbzj.sc.gov.cn/scsybj/nc010104/2025/12/31/8229c9e421b04baea6d1b147eb0e8cf8/files/附件4-1.四川省神经系统医疗服务价格项目省管公立医疗机构价格及医保支付类别表.pdf",
+"rows": 175,
+"priced": 147
+},
+{
+"file": "09_附件5_1.四川省心血管系统医疗服务价格项目省管公立医疗机构价格及医保支付类别表.pdf",
+"url": "https://ylbzj.sc.gov.cn/scsybj/nc010104/2025/12/31/8229c9e421b04baea6d1b147eb0e8cf8/files/附件5-1.四川省心血管系统医疗服务价格项目省管公立医疗机构价格及医保支付类别表.pdf",
+"rows": 294,
+"priced": 156
+}
+]
+},
+"items": [
+{
+"code": "012403000010000",
+"name": "视力检查费 （普通）",
+"unit": "次",
+"price": 3.0,
+"note": "通过远视力、近视 力、光机能（包括 光感及光定位）、 伪盲检查等多种 方式对视力进行 检查。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000020000",
+"name": "视力检查费 （特殊）",
+"unit": "次",
+"price": 21.0,
+"note": "通过各种特殊方 式对视力进行检 查。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000030000",
+"name": "散瞳验光费",
+"unit": "次",
+"price": 11.0,
+"note": "通过散瞳、电脑、 检影等不同方式 测量眼睛的屈光 状态。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000030001",
+"name": "散瞳验光费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000040000",
+"name": "显然验光费",
+"unit": "次",
+"price": 13.0,
+"note": "通过反复插试镜 片，确定矫正视力 度数。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000040001",
+"name": "显然验光费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000050000",
+"name": "眼压检查费",
+"unit": "",
+"price": 8.0,
+"note": "通过接触或非接 触方式进行眼压 测量。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000060000",
+"name": "眼压检查费 （青光眼激 发）",
+"unit": "次",
+"price": 23.0,
+"note": "指通过各种方式 激发眼压升高后 进行眼压测量。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000060001",
+"name": "眼压检查费 （青光眼激 发）-饮水试验 （加收）",
+"unit": "次",
+"price": null,
+"note": "不得与眼压检查费同 时收取。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000070000",
+"name": "色觉检查费",
+"unit": "次",
+"price": 4.0,
+"note": "通过不同方式检 查色弱、色盲情 况。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000080000",
+"name": "视野检查费",
+"unit": "",
+"price": 40.0,
+"note": "通过各种方式对 视野进行评估。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000090000",
+"name": "泪液分泌功能 测定费",
+"unit": "",
+"price": 13.0,
+"note": "通过各种方式对 泪液分泌功能进 行测定。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000100000",
+"name": "泪膜分析测定 费",
+"unit": "",
+"price": 10.0,
+"note": "通过各种方式对 泪膜进行分析测 定。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000110000",
+"name": "复视检查费",
+"unit": "次",
+"price": 20.0,
+"note": "通过各种方式对 复视情况进行检 查。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000110001",
+"name": "复视检查费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000120000",
+"name": "斜视度测定费",
+"unit": "次",
+"price": 31.0,
+"note": "通过各种方式测 定斜视度数。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000120001",
+"name": "斜视度测定费 -儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000130000",
+"name": "角膜地形图检 查费",
+"unit": "",
+"price": 113.0,
+"note": "通过各种方式或 设备检测角膜形 态。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000140000",
+"name": "角膜曲率测量 费",
+"unit": "",
+"price": 8.0,
+"note": "通过各种方式或 设备测量角膜曲 率。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000150000",
+"name": "角膜/结膜取 样费",
+"unit": "",
+"price": 12.0,
+"note": "通过各种方式获 取角膜、结膜标 本。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000160000",
+"name": "眼活体细胞检 查费",
+"unit": "",
+"price": 75.0,
+"note": "通过各种设备观 察眼部细胞。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000170000",
+"name": "牵拉试验费",
+"unit": "",
+"price": 8.0,
+"note": "通过牵拉角膜缘 外结膜，判断眼球 运动、主动肌收缩 力量和复视情况。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000170001",
+"name": "牵拉试验费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000180000",
+"name": "上睑下垂检查 费",
+"unit": "",
+"price": 2.0,
+"note": "通过各种方式判 断上睑下垂情况。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000190000",
+"name": "双眼视觉功能 检查费",
+"unit": "次",
+"price": 36.0,
+"note": "通过人工或设备， 评估聚散功能、调 节功能和立体视 觉。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000190001",
+"name": "双眼视觉功能 检查费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000200000",
+"name": "眼部照相费",
+"unit": "",
+"price": 27.0,
+"note": "通过照相机对眼 部外观、眼位、眼 球运动、眼内结构 进行照相。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000200001",
+"name": "眼部照相费- 婴幼儿视网膜 病变检查（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000200100",
+"name": "眼部照相费- 视盘立体照相 （扩展）",
+"unit": "",
+"price": 27.0,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000200200",
+"name": "眼部照相费- 眼底自发荧光 检查（扩展）",
+"unit": "",
+"price": 27.0,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000210000",
+"name": "眼底镜检查费",
+"unit": "",
+"price": 28.0,
+"note": "通过眼底镜观察 眼底结构。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000220000",
+"name": "眼底血管造影 费",
+"unit": "次",
+"price": 192.0,
+"note": "通过设备获得造 影后的眼底血管 图像。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000220100",
+"name": "眼底血管造影 费-脉络膜血 管造影费（扩 展）",
+"unit": "次",
+"price": 192.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000230000",
+"name": "眼部电生理检 查费",
+"unit": "",
+"price": 40.0,
+"note": "通过电生理设备 检查视网膜和视 神经功能。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000240000",
+"name": "眼球突出度测 量费",
+"unit": "次",
+"price": 18.0,
+"note": "通过各种方式测 量眼球突出度。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000250000",
+"name": "眼外肌功能检 查费",
+"unit": "次",
+"price": 16.0,
+"note": "通过分析眼球运 动轨迹，评估眼外 肌功能。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000250001",
+"name": "眼外肌功能检 查费-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000260000",
+"name": "眼像差检查费",
+"unit": "",
+"price": 12.0,
+"note": "应用各种检查仪 器分析视觉质量。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000270000",
+"name": "眼轴测量费",
+"unit": "",
+"price": 16.0,
+"note": "应用各种检查仪 器测定眼轴。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000280000",
+"name": "眼震电图费",
+"unit": "次",
+"price": 100.0,
+"note": "通过各种方式评 估眼球运动功能 和平衡机制。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000290000",
+"name": "代偿头位测定 费",
+"unit": "次",
+"price": 8.0,
+"note": "通过各种方式检 查头部偏斜情况。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000290001",
+"name": "代偿头位测定 费-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000300000",
+"name": "房角镜检查费",
+"unit": "",
+"price": 10.0,
+"note": "利用房角镜进行 各类检查。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000310000",
+"name": "裂隙灯检查费",
+"unit": "次",
+"price": 4.0,
+"note": "通过应用裂隙灯 显微镜进行各类 检查。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000320000",
+"name": "眼部超声生物 显微镜检查费",
+"unit": "",
+"price": 60.0,
+"note": "利用超声生物显 微镜（UBM）检 查眼内结构。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012403000330000",
+"name": "眼部相干光断 层扫描费",
+"unit": "",
+"price": 45.0,
+"note": "通过相干光断层 扫描设备对眼部 进行扫描，辅助进 行眼部疾病的鉴 别和诊断。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000010000",
+"name": "注射费（结膜 下）",
+"unit": "",
+"price": 5.0,
+"note": "通过对结膜下注 射药物，达到治疗 目的。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000010001",
+"name": "注射费（结膜 下）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000020000",
+"name": "注射费（球后/ 球旁）",
+"unit": "",
+"price": 22.0,
+"note": "通过对球后、球旁 注射药物，达到治 疗目的。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000020001",
+"name": "注射费（球后/ 球旁）-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000030000",
+"name": "睑板腺治疗费",
+"unit": "",
+"price": 6.0,
+"note": "通过按摩睑板腺， 缓解睑板腺功能 障碍。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000040000",
+"name": "结膜磨擦挤压 费",
+"unit": "",
+"price": 18.0,
+"note": "通过摩擦挤压结 膜，治疗结膜炎。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000050000",
+"name": "泪道冲洗费",
+"unit": "",
+"price": 6.0,
+"note": "通过冲洗泪道进 行疏通。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000050001",
+"name": "泪道冲洗费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000050011",
+"name": "泪道冲洗费- 泪管扩张（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000060000",
+"name": "结膜囊冲洗费",
+"unit": "",
+"price": 5.0,
+"note": "通过冲洗结膜囊 进行清洁。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000060001",
+"name": "结膜囊冲洗费 -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000070000",
+"name": "角膜/结膜异 物取出费",
+"unit": "",
+"price": 18.0,
+"note": "通过各种方式剔 除或拨除角膜异 物、结膜结石等异 物。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000070001",
+"name": "角膜/结膜异 物取出费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单睑",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000070100",
+"name": "角膜/结膜异 物取出费-倒 睫拔除费（扩 展）",
+"unit": "",
+"price": 18.0,
+"note": "单睑",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000080000",
+"name": "电解倒睫费",
+"unit": "",
+"price": 6.0,
+"note": "通过电解方式拔 除倒睫。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000090000",
+"name": "眼内穿刺费",
+"unit": "",
+"price": 538.0,
+"note": "通过穿刺眼内进 行抽吸、引流、冲 洗或注射等。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000090001",
+"name": "眼内穿刺费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000100000",
+"name": "眼内能量精密 治疗费",
+"unit": "",
+"price": 380.0,
+"note": "通过各种能量设 备消融或治疗眼 球内病变。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000110000",
+"name": "视功能训练费",
+"unit": "次",
+"price": 11.0,
+"note": "通过各种方式对 弱视等视功能障 碍进行训练。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000120000",
+"name": "义眼片安装费",
+"unit": "",
+"price": 135.0,
+"note": "将义眼片、义眼放 置于患者眼窝。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000130000",
+"name": "人工泪管置管 费",
+"unit": "",
+"price": 282.0,
+"note": "通过放置人工泪 管，疏通泪道。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000130001",
+"name": "人工泪管置管 费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000140000",
+"name": "人工泪管取出 费",
+"unit": "",
+"price": 172.0,
+"note": "通过引导取出放 置的人工泪管。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000150000",
+"name": "泪小点封闭费",
+"unit": "",
+"price": 220.0,
+"note": "通过各种方式封 闭泪小点或泪小 管。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000160000",
+"name": "角膜/结膜拆 线费",
+"unit": "",
+"price": 106.0,
+"note": "通过各种方式拆 除角膜/结膜缝 线。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013103000160001",
+"name": "角膜/结膜拆 线费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000010000",
+"name": "晶状体摘除费",
+"unit": "",
+"price": 1550.0,
+"note": "通过超声乳化、娩 核、晶状体切除或 粉碎等各种方式 完成病变晶状体 摘除。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000010001",
+"name": "晶状体摘除费 -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000020000",
+"name": "人工晶状体取 出费",
+"unit": "",
+"price": 930.0,
+"note": "通过手术方式取 出人工晶状体。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000020001",
+"name": "人工晶状体取 出费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000030000",
+"name": "人工晶状体植 入费（常规）",
+"unit": "",
+"price": 1100.0,
+"note": "通过手术方式完 成人工晶状体植 入。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000030001",
+"name": "人工晶状体植 入费（常规）- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000040000",
+"name": "人工晶状体植 入费（复杂）",
+"unit": "",
+"price": 1650.0,
+"note": "通过手术方式完 成复杂情况下的 人工晶状体植入。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000040001",
+"name": "人工晶状体植 入费（复杂）- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000050000",
+"name": "人工晶状体调 位费（常规）",
+"unit": "",
+"price": 770.0,
+"note": "通过手术方式调 整已植入的人工 晶状体位置。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000050001",
+"name": "人工晶状体调 位费（常规）- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000060000",
+"name": "人工晶状体调 位费（复杂）",
+"unit": "",
+"price": 1865.0,
+"note": "通过手术方式从 玻璃体腔取出人 工晶状体并完成 复位。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000060001",
+"name": "人工晶状体调 位费（复杂）- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000070000",
+"name": "玻璃体切除费",
+"unit": "",
+"price": 2565.0,
+"note": "通过各种手术方 式切除玻璃体。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000070001",
+"name": "玻璃体切除费 -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000080000",
+"name": "玻璃体腔填充 费",
+"unit": "",
+"price": 929.0,
+"note": "通过在玻璃体腔 填充替代物，支撑 玻璃体腔。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000080001",
+"name": "玻璃体腔填充 费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000090000",
+"name": "玻璃体腔填充 物取出费",
+"unit": "",
+"price": 859.0,
+"note": "从玻璃体腔中取 出已置入的玻璃 体替代物。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000090001",
+"name": "玻璃体腔填充 物取出费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000100000",
+"name": "小梁切除费 （常规）",
+"unit": "",
+"price": 1029.0,
+"note": "通过去除小梁网 或深层角巩膜组 织，建立新的房水 引流通道。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000100001",
+"name": "小梁切除费 （常规）-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000110000",
+"name": "小梁切除费 （复杂）",
+"unit": "",
+"price": 1270.0,
+"note": "通过去除复杂情 况下的小梁网或 深层角巩膜组织， 建立新的房水引 流通道。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000110001",
+"name": "小梁切除费 （复杂）-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000120000",
+"name": "小梁切开费",
+"unit": "",
+"price": 941.0,
+"note": "通过切开房角或 小梁网，建立新的 房水引流通道。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000120001",
+"name": "小梁切开费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000130000",
+"name": "非穿透小梁手 术费",
+"unit": "",
+"price": 941.0,
+"note": "通过不穿透前房 手术，形成巩膜 池，建立巩膜内新 的房水引流通道。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000130001",
+"name": "非穿透小梁手 术费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000140000",
+"name": "施莱姆氏管成 形费",
+"unit": "",
+"price": 2989.0,
+"note": "通过扩张或切开 施莱姆氏管 （schlemm 管）重 建房水流出通道。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000140001",
+"name": "施莱姆氏管成 形费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000150000",
+"name": "结膜滤过泡修 补费",
+"unit": "",
+"price": 468.0,
+"note": "通过手术对结膜 滤过泡进行修补、 调整或切除。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000150001",
+"name": "结膜滤过泡修 补费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000160000",
+"name": "房水引流物植 入费",
+"unit": "",
+"price": 1299.0,
+"note": "通过手术植入引 流物，建立新的房 水引流通道。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000160001",
+"name": "房水引流物植 入费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000170000",
+"name": "房水引流物取 出费",
+"unit": "",
+"price": 710.0,
+"note": "通过手术取出房 水引流物。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000170001",
+"name": "房水引流物取 出费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000180000",
+"name": "房水引流物调 位费",
+"unit": "",
+"price": 710.0,
+"note": "通过手术对位置 不佳、功能不全的 引流物进行调整， 恢复引流功能。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000180001",
+"name": "房水引流物调 位费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000190000",
+"name": "视网膜脱离修 复费（常规）",
+"unit": "",
+"price": 3010.0,
+"note": "通过各种手术方 式促使视网膜复 位。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000190001",
+"name": "视网膜脱离修 复费（常规）- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000200000",
+"name": "视网膜脱离修 复费（复杂）",
+"unit": "",
+"price": 3612.0,
+"note": "通过各种手术方 式促使复杂情况 下的视网膜脱离 复位。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000200001",
+"name": "视网膜脱离修 复费（复杂）- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000210000",
+"name": "视网膜部分切 除费",
+"unit": "",
+"price": 1362.0,
+"note": "通过手术方式切 除部分视网膜，治 疗视网膜相关疾 病。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000210001",
+"name": "视网膜部分切 除费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000220000",
+"name": "视网膜组织移 植费",
+"unit": "",
+"price": 2030.0,
+"note": "在玻璃体切除基 础上，将视网膜色 素上皮细胞等组 织植入视网膜下。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000220001",
+"name": "视网膜组织移 植费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000230000",
+"name": "睫状体脉络膜 上腔穿刺费",
+"unit": "",
+"price": 569.0,
+"note": "通过各种方式穿 刺睫状体脉络膜 上腔，进行抽吸、 引流、冲洗或注射 等。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000230001",
+"name": "睫状体脉络膜 上腔穿刺费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000230011",
+"name": "睫状体脉络膜 上腔穿刺费- 视网膜下穿刺 费（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000240000",
+"name": "脉络膜病损切 除费",
+"unit": "",
+"price": 2177.0,
+"note": "通过手术方式切 除脉络膜病损部 分。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000240001",
+"name": "脉络膜病损切 除费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000250000",
+"name": "巩膜部分切除 费",
+"unit": "",
+"price": 1268.0,
+"note": "通过各种手术方 式切除部分巩膜。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000250001",
+"name": "巩膜部分切除 费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000250100",
+"name": "巩膜部分切除 费-巩膜开窗 费（扩展）",
+"unit": "",
+"price": 1268.0,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000260000",
+"name": "巩膜加压费",
+"unit": "",
+"price": 1359.0,
+"note": "通过各种手术方 式对巩膜进行加 压，使脱离的视网 膜复位。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000260001",
+"name": "巩膜加压费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000270000",
+"name": "巩膜加压物取 出费",
+"unit": "",
+"price": 781.0,
+"note": "通过各种手术方 式取出放置的巩 膜加压物。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000270001",
+"name": "巩膜加压物取 出费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000280000",
+"name": "巩膜移植费",
+"unit": "",
+"price": 1287.0,
+"note": "通过各种手术方 式实现患者原位 巩膜切除和供体 巩膜植入。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000280001",
+"name": "巩膜移植费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000280100",
+"name": "巩膜移植费- 异种组织（扩 展）",
+"unit": "",
+"price": 1287.0,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000290000",
+"name": "虹膜修复费",
+"unit": "",
+"price": 941.0,
+"note": "通过手术恢复虹 膜结构。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000290001",
+"name": "虹膜修复费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000300000",
+"name": "虹膜切除费",
+"unit": "",
+"price": 788.0,
+"note": "通过手术对虹膜 进行全切或部分 切除。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000300001",
+"name": "虹膜切除费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000310000",
+"name": "瞳孔成形费",
+"unit": "",
+"price": 1076.0,
+"note": "通过手术改变瞳 孔形态。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000310001",
+"name": "瞳孔成形费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000310100",
+"name": "瞳孔成形费- 前房成形费 （扩展）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000320000",
+"name": "睑成形费（常 规）",
+"unit": "",
+"price": 674.0,
+"note": "通过手术矫正、恢 复眼睑功能或结 构形态。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000320001",
+"name": "睑成形费（常 规）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000330000",
+"name": "睑成形费（复 杂）",
+"unit": "",
+"price": 1008.0,
+"note": "通过手术矫正、恢 复复杂情况下的 眼睑功能或结构 形态。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000330001",
+"name": "睑成形费（复 杂）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000340000",
+"name": "内外眦成形费",
+"unit": "",
+"price": 871.0,
+"note": "通过各种方式矫 正内眦、外眦畸 形。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000340001",
+"name": "内外眦成形费 -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000340100",
+"name": "内外眦成形费 -内外眦病损 切除费（扩展）",
+"unit": "",
+"price": 871.0,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000340200",
+"name": "内外眦成形费 -内外眦韧带 修复费（扩展）",
+"unit": "",
+"price": 871.0,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000350000",
+"name": "睑球粘连分离 费",
+"unit": "",
+"price": 890.0,
+"note": "通过手术分离睑 球粘连，改善眼球 运动。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000350001",
+"name": "睑球粘连分离 费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000350011",
+"name": "睑球粘连分离 费-睑缘粘连 分离费（减收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000360000",
+"name": "结膜囊成形费",
+"unit": "",
+"price": 783.0,
+"note": "通过手术恢复结 膜囊功能或结构。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000360001",
+"name": "结膜囊成形费 -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000360011",
+"name": "结膜囊成形费 -结膜部分切 除费（减收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000370000",
+"name": "眼睑裂伤缝合 费（常规）",
+"unit": "",
+"price": 217.0,
+"note": "通过手术对不累 及睑缘和睑板的 眼睑裂伤进行缝 合。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000370001",
+"name": "眼睑裂伤缝合 费（常规）- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单睑",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000380000",
+"name": "眼睑裂伤缝合 费（复杂）",
+"unit": "",
+"price": 362.0,
+"note": "通过手术对复杂 情况下的眼睑裂 伤进行缝合。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000380001",
+"name": "眼睑裂伤缝合 费（复杂）- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单睑",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000390000",
+"name": "眼睑病变切除 费",
+"unit": "",
+"price": 196.0,
+"note": "通过手术去除眼 睑肿物等病变。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000390001",
+"name": "眼睑病变切除 费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单睑",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000400000",
+"name": "眼表重建费",
+"unit": "",
+"price": 830.0,
+"note": "通过手术修复或 重建受损的眼表 结构。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000400001",
+"name": "眼表重建费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000410000",
+"name": "羊膜置入费",
+"unit": "",
+"price": 881.0,
+"note": "通过手术置入羊 膜组织来修复或 重建受损的眼表 结构",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000410001",
+"name": "羊膜置入费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000420000",
+"name": "角膜层间冲洗 费",
+"unit": "",
+"price": 260.0,
+"note": "通过各种方式对 角膜层间进行冲 洗。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000420001",
+"name": "角膜层间冲洗 费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000430000",
+"name": "浅层角膜损伤 修复费",
+"unit": "",
+"price": 41.0,
+"note": "通过各种方式修 复浅层角膜损伤。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000430001",
+"name": "浅层角膜损伤 修复费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000440000",
+"name": "角膜部分切除 费",
+"unit": "",
+"price": 881.0,
+"note": "通过手术切除部 分角膜。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000440001",
+"name": "角膜部分切除 费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000450000",
+"name": "角膜切削费",
+"unit": "",
+"price": null,
+"note": "通过手术对角膜 进行切削。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000450001",
+"name": "角膜切削费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000460000",
+"name": "角膜基质透镜 取出费",
+"unit": "",
+"price": null,
+"note": "通过手术制作角 膜基质透镜并取 出。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000460001",
+"name": "角膜基质透镜 取出费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000470000",
+"name": "角膜磨镶费",
+"unit": "",
+"price": null,
+"note": "通过手术对角膜 进行磨镶。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000470001",
+"name": "角膜磨镶费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000480000",
+"name": "自体角膜转位 费",
+"unit": "",
+"price": 2995.0,
+"note": "通过手术改变角 膜位置。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000480001",
+"name": "自体角膜转位 费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000490000",
+"name": "角膜加固费",
+"unit": "",
+"price": 278.0,
+"note": "通过交联反应等 各种方式，增加角 膜强度、韧度和硬 度。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000490001",
+"name": "角膜加固费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000500000",
+"name": "角膜深层异物 取出费",
+"unit": "",
+"price": 605.0,
+"note": "利用各种方式，取 出深层角膜异物。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000500001",
+"name": "角膜深层异物 取出费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000510000",
+"name": "睫状体断离复 位费",
+"unit": "",
+"price": 941.0,
+"note": "通过手术对断离 或脱离睫状体进 行复位。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000510001",
+"name": "睫状体断离复 位费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000520000",
+"name": "睫状体部分切 除费",
+"unit": "",
+"price": 2177.0,
+"note": "通过手术切除部 分睫状体。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000520001",
+"name": "睫状体部分切 除费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000530000",
+"name": "眶壁修复费",
+"unit": "",
+"price": 1002.0,
+"note": "通过手术修复损 伤的眼眶或眶壁。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000530001",
+"name": "眶壁修复费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000530011",
+"name": "眶壁修复费- 两眶壁及以上 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000540000",
+"name": "眶隔修复费",
+"unit": "",
+"price": 590.0,
+"note": "通过手术修复或 调整眶隔脂肪或 纤维组织。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000540001",
+"name": "眶隔修复费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000550000",
+"name": "眼内容物摘除 费",
+"unit": "",
+"price": 997.0,
+"note": "通过手术去除所 有眼内容物。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000550001",
+"name": "眼内容物摘除 费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000560000",
+"name": "眼球摘除费",
+"unit": "",
+"price": 812.0,
+"note": "通过手术摘除整 个眼球。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000560001",
+"name": "眼球摘除费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000560011",
+"name": "眼球摘除费- 眶内容物摘除 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000570000",
+"name": "眶内病变摘除 费（常规）",
+"unit": "",
+"price": 2300.0,
+"note": "通过手术方式摘 除眶内肿物等病 变。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000570001",
+"name": "眶内病变摘除 费（常规）- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000580000",
+"name": "眶内病变摘除 费（复杂）",
+"unit": "",
+"price": 3625.0,
+"note": "通过手术方式实 现复杂情况下的 眶内肿物等病变 摘除。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000580001",
+"name": "眶内病变摘除 费（复杂）- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000590000",
+"name": "眼眶减压费",
+"unit": "",
+"price": 1243.0,
+"note": "通过各种手术方 式调整眶部组织， 减轻压力。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000590001",
+"name": "眼眶减压费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000590011",
+"name": "眼眶减压费- 两眶壁及以上 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000600000",
+"name": "眶内异物取出 费",
+"unit": "",
+"price": 575.0,
+"note": "通过各种手术方 式取出眼球与眼 眶之间的异物。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000600001",
+"name": "眶内异物取出 费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000610000",
+"name": "球内异物取出 费",
+"unit": "",
+"price": 1184.0,
+"note": "通过各种手术方 式取出眼球内异 物。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000610001",
+"name": "球内异物取出 费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000620000",
+"name": "眼窝填充费",
+"unit": "",
+"price": 844.0,
+"note": "通过各种手术方 式填充义眼台等， 恢复塌陷的眼窝。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000620001",
+"name": "眼窝填充费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000630000",
+"name": "眼窝再造费",
+"unit": "",
+"price": 847.0,
+"note": "通过各种手术方 式重建眼窝的生 理结构及形态。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000630001",
+"name": "眼窝再造费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000640000",
+"name": "泪道成形费",
+"unit": "",
+"price": 536.0,
+"note": "通过各种手术方 式改善或重建泪 道结构。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000640001",
+"name": "泪道成形费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000640011",
+"name": "泪道成形费- 泪小点外翻矫 正术（减收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000650000",
+"name": "泪道病变切除 费",
+"unit": "",
+"price": 374.0,
+"note": "通过各种手术方 式切除泪道病变 或部分泪道。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000650001",
+"name": "泪道病变切除 费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000650100",
+"name": "泪道病变切除 费-泪囊摘除 费（扩展）",
+"unit": "",
+"price": 374.0,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000660000",
+"name": "泪腺脱垂复位 费",
+"unit": "",
+"price": 156.0,
+"note": "通过各种手术方 式复位脱垂的泪 腺。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000660001",
+"name": "泪腺脱垂复位 费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000670000",
+"name": "眼球裂伤缝合 费",
+"unit": "",
+"price": 627.0,
+"note": "通过各种手术方 式修复眼球裂伤。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000670001",
+"name": "眼球裂伤缝合 费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000670011",
+"name": "眼球裂伤缝合 费-裂伤累及 视网膜（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000680000",
+"name": "眼外肌调整矫 治费",
+"unit": "",
+"price": 811.0,
+"note": "通过各种手术方 式调整眼外肌位 置或张力。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000680001",
+"name": "眼外肌调整矫 治费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "每条 肌肉",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000690000",
+"name": "义眼台修复费",
+"unit": "",
+"price": 675.0,
+"note": "通过各种手术方 式修复义眼台。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000690001",
+"name": "义眼台修复费 -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000700000",
+"name": "眶内感染清创 /引流费",
+"unit": "",
+"price": 682.0,
+"note": "通过各种手术方 式清除眶内感染 性病变。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000700001",
+"name": "眶内感染清创 /引流费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000710000",
+"name": "球结膜切开冲 洗费",
+"unit": "",
+"price": 195.0,
+"note": "通过各种手术方 式切开并冲洗球 结膜，清除有害物 质或改善血运。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000710001",
+"name": "球结膜切开冲 洗费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000720000",
+"name": "眼袋整形费",
+"unit": "",
+"price": null,
+"note": "通过各种手术方 式去除眼睑脂肪、 皮肤、肌肉。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000730000",
+"name": "重睑成形费",
+"unit": "",
+"price": null,
+"note": "通过各种手术方 式实现重睑成形。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000740000",
+"name": "眶距矫正费",
+"unit": "",
+"price": null,
+"note": "通过各种手术方 式矫正眶距。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000750000",
+"name": "隆眉弓手术费",
+"unit": "",
+"price": null,
+"note": "通过各种手术方 式增加眉弓高度 和立体感，改善面 部轮廓。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "013304000760000",
+"name": "眉矫正手术费",
+"unit": "",
+"price": null,
+"note": "通过各种手术方 式调整眉毛位置 并改善其形态。",
+"category": "target=\"_blank\">附件1-"
+},
+{
+"code": "012404000010000",
+"name": "耳内镜检查费",
+"unit": "次",
+"price": 87.0,
+"note": "通过耳内镜检 查耳道、鼓膜及 鼓室内形态、组 织结构等。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000020000",
+"name": "电耳镜检查费",
+"unit": "次",
+"price": 18.0,
+"note": "通过电耳镜检 查耳道、鼓膜形 态、组织结构 等。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000020001",
+"name": "电耳镜检查费- 加压检查（加 收）",
+"unit": "次",
+"price": 5.0,
+"note": "",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000030000",
+"name": "耳显微镜检查 费",
+"unit": "",
+"price": 25.0,
+"note": "通过耳显微镜 检查耳道、鼓膜 形态、组织结构 等。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000040000",
+"name": "听阈检查费",
+"unit": "项",
+"price": 41.0,
+"note": "通过各种常规 方式对听力进 行检查。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000040001",
+"name": "听阈检查费-纯 音短增量敏感 指数试验（加 收）",
+"unit": "项",
+"price": 5.0,
+"note": "",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000040011",
+"name": "听阈检查费-双 耳交替响度平 衡试验（加收）",
+"unit": "项",
+"price": 5.0,
+"note": "",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000040021",
+"name": "听阈检查费-响 度不适与舒适 阈检测（加收）",
+"unit": "项",
+"price": 5.0,
+"note": "",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000050000",
+"name": "听觉检查费（电 生理）",
+"unit": "",
+"price": 43.0,
+"note": "通过电生理方 式检查耳蜗、听 神经和大脑皮 层的功能。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000060000",
+"name": "声导抗测听检 查费",
+"unit": "",
+"price": 29.0,
+"note": "通过各种方式 评估中耳对声 波的传导能力、 阻抗特性及共 振频率，判断中 耳功能。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000060100",
+"name": "声导抗测听检 查费-声导抗测 听检查（宽频） （扩展）",
+"unit": "",
+"price": 29.0,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000061100",
+"name": "声导抗测听检 查费-镫骨肌反 射衰减试验检 查（扩展）",
+"unit": "",
+"price": 29.0,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000070000",
+"name": "听骨链活动度 检查费",
+"unit": "",
+"price": 13.0,
+"note": "通过各种方式 对锤骨、砧骨、 镫骨活动度进 行检查。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000080000",
+"name": "咽鼓管压力测 定检查费",
+"unit": "",
+"price": 13.0,
+"note": "通过各种方式 测量耳道和中 耳腔的压力变 化，评估咽鼓管 的功能。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000090000",
+"name": "耳声发射检查 费",
+"unit": "",
+"price": 60.0,
+"note": "通过各种方式 检测耳蜗外毛 细胞对声刺激 的反应所产生 的微弱声波，评 估内耳功能。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000100000",
+"name": "耳鸣检查费",
+"unit": "",
+"price": 30.0,
+"note": "通过各种方式 引导患者对耳 鸣进行主观判 断，选择最接近 其耳鸣的音调 和音量。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000110000",
+"name": "前庭功能检查 费（常规）",
+"unit": "项",
+"price": 60.0,
+"note": "通过各种常规 方式检查前庭 功能。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012404000120000",
+"name": "前庭功能检查 费（特殊）",
+"unit": "项",
+"price": 80.0,
+"note": "通过各种特殊 方式检查前庭 功能。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010010000",
+"name": "助听装置适配 费",
+"unit": "",
+"price": 34.0,
+"note": "通过程序调试， 将助听装置频 率与患者听力 相匹配。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010020000",
+"name": "人工耳蜗适配 费",
+"unit": "",
+"price": 35.0,
+"note": "通过调整人工 耳蜗植入装置 的各项参数，优 化其功能。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010030000",
+"name": "婴幼儿耳形态 畸形矫正治疗 费",
+"unit": "",
+"price": 183.0,
+"note": "通过非手术方 法矫正婴幼儿 耳形态畸形。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010040000",
+"name": "无创外耳道异 物取出费",
+"unit": "",
+"price": 88.0,
+"note": "通过各种方式 取出外耳道异 物或置入物。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010040001",
+"name": "无创外耳道异 物取出费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000010000",
+"name": "外耳道异物取 出费",
+"unit": "",
+"price": 166.0,
+"note": "通过手术取出 外耳道内的异 物。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000010001",
+"name": "外耳道异物取 出费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010050000",
+"name": "耳部治疗费（常 规）",
+"unit": "",
+"price": 21.0,
+"note": "通过各种方式 对耳部进行上 药、囊性病变穿 刺、注射、止血、 贴补等常规治 疗。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010050001",
+"name": "耳部治疗费（常 规）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010060000",
+"name": "耳部治疗费（特 殊）",
+"unit": "",
+"price": 72.0,
+"note": "通过激光、射 频、微波等各种 方式对耳部进 行特殊治疗。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010060001",
+"name": "耳部治疗费（特 殊）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010070000",
+"name": "穿刺费（鼓膜）",
+"unit": "",
+"price": 30.0,
+"note": "通过对鼓膜实 施穿刺，达到诊 断和治疗疾病 的目的。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010070001",
+"name": "穿刺费（鼓膜） -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010080000",
+"name": "耳道冲洗费",
+"unit": "",
+"price": 10.0,
+"note": "对耳道进行清 洁冲洗。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010090000",
+"name": "中耳冲洗费",
+"unit": "",
+"price": 20.0,
+"note": "对中耳区域进 行清洗治疗。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010100000",
+"name": "咽鼓管吹张治 疗费",
+"unit": "",
+"price": 14.0,
+"note": "通过不同方法 （如波氏法和 导管法）进行咽 鼓管吹张。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010110000",
+"name": "耳石复位治疗 费",
+"unit": "",
+"price": 200.0,
+"note": "通过体位变换 对脱落的耳石 进行治疗。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104010120000",
+"name": "耳鸣声治疗费",
+"unit": "次",
+"price": 50.0,
+"note": "通过各种声治 疗方式治疗耳 鸣。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000020000",
+"name": "耳部囊性病变 切开引流费",
+"unit": "",
+"price": 267.0,
+"note": "通过手术切开 引流耳部囊性 病变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000020001",
+"name": "耳部囊性病变 切开引流费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000030000",
+"name": "耳廓部分切除 费",
+"unit": "",
+"price": 548.0,
+"note": "通过手术切除 部分耳廓。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000030001",
+"name": "耳廓部分切除 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000040000",
+"name": "耳廓再造费",
+"unit": "",
+"price": 1888.0,
+"note": "通过手术再造 缺失的耳廓。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000040001",
+"name": "耳廓再造费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000050000",
+"name": "耳屏成形费",
+"unit": "",
+"price": 1033.0,
+"note": "通过手术成形 耳屏。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000050001",
+"name": "耳屏成形费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000060000",
+"name": "断耳再植费（部 分）",
+"unit": "",
+"price": 1693.0,
+"note": "通过手术实现 部分离断的耳 廓再植。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000060001",
+"name": "断耳再植费（部 分）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000070000",
+"name": "断耳再植费（完 全）",
+"unit": "",
+"price": 2041.0,
+"note": "通过手术实现 完全离断（或仅 有少许皮肤相 连）耳廓再植。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000070001",
+"name": "断耳再植费（完 全）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000080000",
+"name": "耳廓畸形矫正 费",
+"unit": "",
+"price": 1875.0,
+"note": "通过手术矫正 招风耳、隐匿 耳、巨耳、扁平 耳等畸形耳廓。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000080001",
+"name": "耳廓畸形矫正 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000090000",
+"name": "耳周瘘管切除 费",
+"unit": "",
+"price": 444.0,
+"note": "通过手术切除 耳周瘘管及相 关组织。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000090001",
+"name": "耳周瘘管切除 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "瘘 管· 次",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000100000",
+"name": "腮裂病变切除 费",
+"unit": "",
+"price": 941.0,
+"note": "通过手术切除 腮裂瘘管、囊 肿、窦道等病 变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000100001",
+"name": "腮裂病变切除 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000110000",
+"name": "耳颞部病变切 除费",
+"unit": "",
+"price": 635.0,
+"note": "通过手术切除 耳颞部肿物、瘢 痕、赘生物等病 变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000110001",
+"name": "耳颞部病变切 除费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000120000",
+"name": "外耳道成形费",
+"unit": "",
+"price": 2347.0,
+"note": "通过手术重建 或修复外耳道。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000120001",
+"name": "外耳道成形费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000130000",
+"name": "耳甲腔成形费",
+"unit": "",
+"price": 1357.0,
+"note": "通过手术成形 耳甲腔。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000130001",
+"name": "耳甲腔成形费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000140000",
+"name": "鼓膜切开费",
+"unit": "",
+"price": 215.0,
+"note": "通过手术切开 鼓膜。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000140001",
+"name": "鼓膜切开费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000150000",
+"name": "鼓膜修补费",
+"unit": "",
+"price": 1741.0,
+"note": "通过手术修补 鼓膜。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000150001",
+"name": "鼓膜修补费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000160000",
+"name": "鼓膜通气管置 入费",
+"unit": "",
+"price": 276.0,
+"note": "通过手术切开 鼓膜，置入通气 管。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000160001",
+"name": "鼓膜通气管置 入费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000170000",
+"name": "鼓膜通气管取 出费",
+"unit": "",
+"price": 246.0,
+"note": "通过手术取出 鼓膜通气管。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000170001",
+"name": "鼓膜通气管取 出费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000180000",
+"name": "鼓室探查费",
+"unit": "",
+"price": 1080.0,
+"note": "通过手术探查 鼓室。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000180001",
+"name": "鼓室探查费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000190000",
+"name": "中耳病变切除 费",
+"unit": "",
+"price": 1773.0,
+"note": "通过手术切除 中耳肿物、增生 等病变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000190001",
+"name": "中耳病变切除 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000200000",
+"name": "中耳肌切断费",
+"unit": "",
+"price": 1303.0,
+"note": "通过手术切断 中镫骨肌或鼓 膜张肌。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000200001",
+"name": "中耳肌切断费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000210000",
+"name": "鼓室神经丛切 除费",
+"unit": "",
+"price": 1227.0,
+"note": "通过手术切除 鼓室神经丛。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000210001",
+"name": "鼓室神经丛切 除费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000220000",
+"name": "听骨链重建费",
+"unit": "",
+"price": 2765.0,
+"note": "通过手术重建 或替代受损的 听骨。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000220001",
+"name": "听骨链重建费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000230000",
+"name": "镫骨部分切除 费",
+"unit": "",
+"price": 2156.0,
+"note": "通过手术切除 或移除部分镫 骨。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000230001",
+"name": "镫骨部分切除 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000240000",
+"name": "听骨链松解费",
+"unit": "",
+"price": 1741.0,
+"note": "通过手术松解 包绕听骨链粘 连组织。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000240001",
+"name": "听骨链松解费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000240011",
+"name": "听骨链松解费- 听骨取出（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000250000",
+"name": "咽鼓管扩张费",
+"unit": "",
+"price": 463.0,
+"note": "通过手术扩张 咽鼓管。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000250001",
+"name": "咽鼓管扩张费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000260000",
+"name": "咽鼓管再造费",
+"unit": "",
+"price": 904.0,
+"note": "通过手术再造 咽鼓管。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000260001",
+"name": "咽鼓管再造费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000270000",
+"name": "咽鼓管黏膜下 筋膜脂肪注射 费",
+"unit": "",
+"price": 783.0,
+"note": "通过手术治疗 咽鼓管异常开 放症。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000270001",
+"name": "咽鼓管黏膜下 筋膜脂肪注射 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000280000",
+"name": "上鼓室鼓窦开 放费",
+"unit": "",
+"price": 2156.0,
+"note": "通过手术开放 上鼓室及鼓窦， 清理病变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000280001",
+"name": "上鼓室鼓窦开 放费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000290000",
+"name": "乳突切开费",
+"unit": "",
+"price": 1109.0,
+"note": "通过手术切开 乳突。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000290001",
+"name": "乳突切开费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000300000",
+"name": "乳突切除费",
+"unit": "",
+"price": 1697.0,
+"note": "通过手术切除 乳突，根据条件 保留部分中耳 乳突结构。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000300001",
+"name": "乳突切除费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000310000",
+"name": "骨导式助听装 置植入费",
+"unit": "",
+"price": 1200.0,
+"note": "通过手术植入 骨导式助听装 置。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000310001",
+"name": "骨导式助听装 置植入费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000320000",
+"name": "中耳助听装置 植入费",
+"unit": "",
+"price": 1733.0,
+"note": "通过手术植入 中耳助听装置。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000320001",
+"name": "中耳助听装置 植入费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000330000",
+"name": "助听植入装置 取出费",
+"unit": "",
+"price": 1680.0,
+"note": "通过手术取出 助听装置。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000330001",
+"name": "助听植入装置 取出费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000340000",
+"name": "人工耳蜗植入 费",
+"unit": "",
+"price": 2903.0,
+"note": "通过手术植入 人工耳蜗。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000340001",
+"name": "人工耳蜗植入 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000340011",
+"name": "人工耳蜗植入 费-耳蜗畸形 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000350000",
+"name": "人工耳蜗取出 费",
+"unit": "",
+"price": 1685.0,
+"note": "通过手术取出 人工耳蜗植入 装置。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000350001",
+"name": "人工耳蜗取出 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000360000",
+"name": "脑脊液耳漏修 补费",
+"unit": "",
+"price": 2555.0,
+"note": "通过手术修补 脑脊液耳漏。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000360001",
+"name": "脑脊液耳漏修 补费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000370000",
+"name": "内耳窗修补费",
+"unit": "",
+"price": 2145.0,
+"note": "通过手术修补 损坏的内耳窗。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000370001",
+"name": "内耳窗修补费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000380000",
+"name": "内淋巴囊减压 费",
+"unit": "",
+"price": 1436.0,
+"note": "通过手术对内 淋巴囊进行减 压。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000380001",
+"name": "内淋巴囊减压 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000390000",
+"name": "半规管填塞费",
+"unit": "",
+"price": 1980.0,
+"note": "通过手术填塞 半规管。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000390001",
+"name": "半规管填塞费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000400000",
+"name": "内耳开窗费",
+"unit": "",
+"price": 2145.0,
+"note": "通过手术对内 耳结构进行开 窗。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000400001",
+"name": "内耳开窗费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000410000",
+"name": "半规管缺损修 补费",
+"unit": "",
+"price": 2048.0,
+"note": "通过手术修补 受损的半规管。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000410001",
+"name": "半规管缺损修 补费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000420000",
+"name": "迷路切除费",
+"unit": "",
+"price": 2113.0,
+"note": "通过手术切除 迷路。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000420001",
+"name": "迷路切除费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000430000",
+"name": "内听道病变切 除费",
+"unit": "",
+"price": 2799.0,
+"note": "通过手术切除 内听道肿物、瘢 痕等病变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000430001",
+"name": "内听道病变切 除费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000440000",
+"name": "乙状窦憩室封 闭费",
+"unit": "",
+"price": 1316.0,
+"note": "通过手术封闭 乙状窦憩室。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000440001",
+"name": "乙状窦憩室封 闭费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000450000",
+"name": "颞骨切除费（部 分切除）",
+"unit": "",
+"price": 1434.0,
+"note": "通过手术切除 部分颞骨。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000450001",
+"name": "颞骨切除费（部 分切除）-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000450011",
+"name": "颞骨切除费（部 分切除）-岩骨 部分切除（加 收）",
+"unit": "",
+"price": 466.0,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000460000",
+"name": "颞骨切除费（次 全切除）",
+"unit": "",
+"price": 1544.0,
+"note": "通过手术切除 部分颞骨及受 累结构。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000460001",
+"name": "颞骨切除费（次 全切除）-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000470000",
+"name": "颞骨切除费（全 部切除）",
+"unit": "",
+"price": 2085.0,
+"note": "通过手术切除 全部颞骨及受 累结构。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000470001",
+"name": "颞骨切除费（全 部切除）-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000480000",
+"name": "岩骨病变切除 费",
+"unit": "",
+"price": 2313.0,
+"note": "通过手术切除 岩骨肿物、瘢痕 等病变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000480001",
+"name": "岩骨病变切除 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000490000",
+"name": "颈静脉孔区病 变切除费",
+"unit": "次",
+"price": 3495.0,
+"note": "通过手术切除 颈静脉孔区域 肿物、血栓等病 变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013305000490001",
+"name": "颈静脉孔区病 变切除费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000010000",
+"name": "前鼻镜检查费",
+"unit": "次",
+"price": 2.0,
+"note": "通过前鼻镜检 查鼻腔形态、组 织结构等。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000020000",
+"name": "鼻内镜检查费",
+"unit": "次",
+"price": 39.0,
+"note": "通过鼻内镜检 查鼻腔深部形 态、组织结构 等。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000030000",
+"name": "鼻阻力检查费",
+"unit": "次",
+"price": 15.0,
+"note": "通过各种方式 测定鼻呼吸阻 力。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000040000",
+"name": "鼻声反射检查 费",
+"unit": "次",
+"price": 15.0,
+"note": "通过各种方式 进行鼻腔不同 位置横断面面 积测定。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000050000",
+"name": "主观嗅觉功能 检查费",
+"unit": "次",
+"price": 20.0,
+"note": "通过标准嗅素 进行嗅觉功能 检测。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000060000",
+"name": "糖精试验费",
+"unit": "次",
+"price": 30.0,
+"note": "通过糖精颗粒 到达口腔时间 反映鼻黏膜纤 毛运动情况。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000070000",
+"name": "鼻黏膜激发试 验费",
+"unit": "次",
+"price": 24.0,
+"note": "通过比较变应 原激发前后的 体征、主客观指 标变化判断患 者是否对该变 应原存在过敏 反应。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020010000",
+"name": "鼻腔异物取出 费",
+"unit": "",
+"price": 117.0,
+"note": "通过各种方式 取出鼻腔异物 或填塞物。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020010001",
+"name": "鼻腔异物取出 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010010000",
+"name": "鼻窦异物取出 费",
+"unit": "",
+"price": 1388.0,
+"note": "通过手术实现 鼻窦异物取出。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010010001",
+"name": "鼻窦异物取出 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020020000",
+"name": "鼻腔清理费",
+"unit": "",
+"price": 38.0,
+"note": "通过各种方式 对鼻腔、鼻窦感 染进行清理。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020030000",
+"name": "鼻负压置换治 疗费",
+"unit": "",
+"price": 20.0,
+"note": "通过各种方式 清除鼻腔、鼻 咽、鼻窦内分泌 物，利用负压将 药物置换入鼻 窦，达到治疗目 的。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020040000",
+"name": "穿刺费（上颌 窦）",
+"unit": "",
+"price": 35.0,
+"note": "通过对上颌窦 部位实施穿刺， 达到诊断和治 疗疾病的目的。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020040001",
+"name": "穿刺费（上颌 窦）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020050000",
+"name": "鼻部治疗费（常 规）",
+"unit": "次",
+"price": 43.0,
+"note": "通过各种方式 对鼻部进行囊 性病变穿刺、注 射、鼻腔止血等 常规治疗。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020050001",
+"name": "鼻部治疗费（常 规）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020050011",
+"name": "鼻部治疗费（常 规）-后鼻腔止 血（加收）",
+"unit": "次",
+"price": 10.0,
+"note": "",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020060000",
+"name": "鼻部治疗费（特 殊）",
+"unit": "次",
+"price": 67.0,
+"note": "通过等离子、激 光、射频、微波 等各种方式对 鼻部部进行特 殊治疗。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020060001",
+"name": "鼻部治疗费（特 殊）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010020000",
+"name": "鼻部神经切断 费",
+"unit": "",
+"price": 1710.0,
+"note": "通过手术对鼻 部神经分离和 切断。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010020001",
+"name": "鼻部神经切断 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每根 神经",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010030000",
+"name": "鼻部分缺损修 复费",
+"unit": "次",
+"price": 339.0,
+"note": "通过手术修复 鼻部缺损。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010030001",
+"name": "鼻部分缺损修 复费-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010040000",
+"name": "断鼻再接费",
+"unit": "次",
+"price": 1549.0,
+"note": "通过手术连接 断鼻。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010040001",
+"name": "断鼻再接费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010050000",
+"name": "前鼻孔成形费",
+"unit": "",
+"price": 659.0,
+"note": "通过手术对前 鼻孔狭窄或闭 锁进行修复。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010050001",
+"name": "前鼻孔成形费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010050011",
+"name": "前鼻孔成形费- 鼻孔完全闭锁 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010060000",
+"name": "后鼻孔成形费",
+"unit": "",
+"price": 2298.0,
+"note": "通过手术对后 鼻孔狭窄或闭 锁进行修复。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010060001",
+"name": "后鼻孔成形费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010060011",
+"name": "后鼻孔成形费- 鼻孔完全闭锁 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010070000",
+"name": "外鼻病变切除 费",
+"unit": "次",
+"price": 390.0,
+"note": "通过手术切除 外鼻（鼻背、鼻 翼、鼻小柱等部 位）的囊肿、血 肿、脓肿等病 变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010070001",
+"name": "外鼻病变切除 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010080000",
+"name": "外鼻肿瘤切除 费",
+"unit": "次",
+"price": 997.0,
+"note": "通过手术切除 外鼻（包括鼻 背、鼻翼、鼻小 柱等部位）的肿 瘤。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010080001",
+"name": "外鼻肿瘤切除 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010080011",
+"name": "外鼻肿瘤切除 费-恶性肿瘤 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010090000",
+"name": "鼻中隔血/脓肿 切开引流费",
+"unit": "次",
+"price": 359.0,
+"note": "通过手术切开 引流鼻中隔血/ 脓肿。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010090001",
+"name": "鼻中隔血/脓肿 切开引流费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010100000",
+"name": "鼻中隔修补费",
+"unit": "次",
+"price": 1409.0,
+"note": "通过手术对鼻 中隔穿孔处进 行修补。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010100001",
+"name": "鼻中隔修补费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010110000",
+"name": "鼻甲部分切除 费",
+"unit": "部位",
+"price": 295.0,
+"note": "通过手术对鼻 甲黏膜或骨质 的部分进行切 除。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010110001",
+"name": "鼻甲部分切除 费-儿童（加收）",
+"unit": "部位",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010120000",
+"name": "鼻矫形费",
+"unit": "次",
+"price": 1671.0,
+"note": "通过手术对外 鼻畸形进行矫 治。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010120001",
+"name": "鼻矫形费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010130000",
+"name": "鼻腔病变切除 费",
+"unit": "",
+"price": 414.0,
+"note": "通过手术切除 鼻腔（鼻前庭、 鼻中隔、鼻甲等 部位）的囊肿、 血肿、脓肿、息 肉等病变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010130001",
+"name": "鼻腔病变切除 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010140000",
+"name": "鼻腔肿瘤切除 费",
+"unit": "",
+"price": 2105.0,
+"note": "通过手术切除 鼻腔（鼻前庭、 鼻中隔、鼻甲等 部位）的肿瘤。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010140001",
+"name": "鼻腔肿瘤切除 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010140011",
+"name": "鼻腔肿瘤切除 费-恶性肿瘤 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010150000",
+"name": "鼻窦病变切除 费",
+"unit": "次",
+"price": 414.0,
+"note": "通过手术切除 鼻窦（同时累及 鼻腔鼻窦）的囊 肿、血肿、脓肿、 息肉等病变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010150001",
+"name": "鼻窦病变切除 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010160000",
+"name": "鼻窦肿瘤切除 费（常规）",
+"unit": "次",
+"price": 1799.0,
+"note": "通过手术切除 鼻窦（同时累及 鼻腔鼻窦）的肿 瘤。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010160001",
+"name": "鼻窦肿瘤切除 费（常规）-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010160011",
+"name": "鼻窦肿瘤切除 费（常规）-恶 性肿瘤（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010170000",
+"name": "鼻窦肿瘤切除 费（复杂）",
+"unit": "次",
+"price": 2339.0,
+"note": "通过手术切除 鼻窦（同时累及 鼻腔鼻窦）的复 杂肿瘤。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010170001",
+"name": "鼻窦肿瘤切除 费（复杂）-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010170011",
+"name": "鼻窦肿瘤切除 费（复杂）-恶 性肿瘤（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010180000",
+"name": "鼻咽部病变切 除费",
+"unit": "次",
+"price": 1564.0,
+"note": "通过手术切除 鼻咽部的囊肿、 血肿、脓肿、息 肉等病变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010180001",
+"name": "鼻咽部病变切 除费-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010190000",
+"name": "鼻咽部肿瘤切 除费（常规）",
+"unit": "次",
+"price": 2298.0,
+"note": "通过手术切除 鼻咽部的肿瘤。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010190001",
+"name": "鼻咽部肿瘤切 除费（常规）- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010190011",
+"name": "鼻咽部肿瘤切 除费（常规）- 恶性肿瘤（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010200000",
+"name": "鼻咽部肿瘤切 除费（复杂）",
+"unit": "次",
+"price": 2987.0,
+"note": "通过手术切除 鼻咽部的复杂 肿瘤。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010200001",
+"name": "鼻咽部肿瘤切 除费（复杂）- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010200011",
+"name": "鼻咽部肿瘤切 除费（复杂）- 恶性肿瘤（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010210000",
+"name": "鼻窦开放费（常 规）",
+"unit": "",
+"price": 953.0,
+"note": "通过手术实现 患者鼻窦开放。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010210001",
+"name": "鼻窦开放费（常 规）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "鼻窦",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010220000",
+"name": "鼻窦开放费（复 杂）",
+"unit": "",
+"price": 1096.0,
+"note": "通过手术实现 患者复杂鼻窦 开放。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010220001",
+"name": "鼻窦开放费（复 杂）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "鼻窦",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010230000",
+"name": "鼻骨骨折复位 费（切开）",
+"unit": "次",
+"price": 359.0,
+"note": "通过手术实现 鼻骨骨折复位。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010230001",
+"name": "鼻骨骨折复位 费（切开）-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010240000",
+"name": "鼻骨骨折复位 费（闭合）",
+"unit": "次",
+"price": 239.0,
+"note": "通过手术实现 鼻骨骨折闭合 复位。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010240001",
+"name": "鼻骨骨折复位 费（闭合）-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010250000",
+"name": "鼻部血管结扎 费",
+"unit": "",
+"price": 1294.0,
+"note": "通过手术对鼻 部血管结扎或 切断。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010250001",
+"name": "鼻部血管结扎 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010260000",
+"name": "鼻中隔偏曲矫 正费",
+"unit": "次",
+"price": 904.0,
+"note": "通过手术对正 鼻中隔偏曲进 行矫正。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010260001",
+"name": "鼻中隔偏曲矫 正费-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010270000",
+"name": "鼻甲移位费",
+"unit": "部位",
+"price": 575.0,
+"note": "通过手术对鼻 甲位置进行调 整。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010270001",
+"name": "鼻甲移位费-儿 童（加收）",
+"unit": "部位",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010280000",
+"name": "鼻腔缩窄费",
+"unit": "",
+"price": 886.0,
+"note": "通过手术对鼻 腔进行缩窄。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010280001",
+"name": "鼻腔缩窄费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010290000",
+"name": "鼻部支架植入 费",
+"unit": "",
+"price": 952.0,
+"note": "通过手术植入 支架支撑鼻腔 或鼻部结构。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010290001",
+"name": "鼻部支架植入 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010300000",
+"name": "鼻部球囊扩张 费",
+"unit": "",
+"price": 719.0,
+"note": "通过手术利用 球囊对鼻腔、鼻 窦进行扩张。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010300001",
+"name": "鼻部球囊扩张 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010310000",
+"name": "口鼻腔前庭瘘 修补费",
+"unit": "",
+"price": 759.0,
+"note": "通过手术对口 鼻瘘进行修补。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010310001",
+"name": "口鼻腔前庭瘘 修补费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010320000",
+"name": "鼻窦瘘修补费",
+"unit": "",
+"price": 930.0,
+"note": "通过手术对鼻 窦瘘进行修补。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010320001",
+"name": "鼻窦瘘修补费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010330000",
+"name": "鼻腔粘连分离 费",
+"unit": "",
+"price": 69.0,
+"note": "通过手术分离 鼻腔粘连。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010330001",
+"name": "鼻腔粘连分离 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000080000",
+"name": "间接鼻咽喉镜 检查费",
+"unit": "次",
+"price": 16.0,
+"note": "通过间接鼻咽 喉镜检查鼻咽 喉部形态、组织 结构等。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000090000",
+"name": "硬性鼻咽喉镜 检查费",
+"unit": "次",
+"price": 36.0,
+"note": "通过硬性鼻咽 喉镜检查鼻咽 喉部形态、组织 结构等。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000100000",
+"name": "软性鼻咽喉镜 检查费",
+"unit": "次",
+"price": 270.0,
+"note": "通过纤维/电子 鼻咽喉镜检查 鼻咽喉部形态、 组织结构等。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000110000",
+"name": "频闪喉镜检查 费",
+"unit": "次",
+"price": 100.0,
+"note": "通过频闪喉镜 检查动态观察 喉部形态、声带 振动特性和组 织结构等。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000120000",
+"name": "支撑喉镜检查 费",
+"unit": "次",
+"price": 100.0,
+"note": "通过支撑喉镜 检查喉部形态、 组织结构等。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000120100",
+"name": "支撑喉镜检查 费-直达喉镜检 查（扩展）",
+"unit": "次",
+"price": 100.0,
+"note": "甲类",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000130000",
+"name": "喉声门图检查 费",
+"unit": "次",
+"price": 80.0,
+"note": "通过各种方式 评估喉部发声 功能。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000140000",
+"name": "嗓音分析费",
+"unit": "次",
+"price": 40.0,
+"note": "通过各种方式 评估嗓音质量 及相关声学特 性。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012405000150000",
+"name": "咽喉肌电生理 检查费",
+"unit": "次",
+"price": 40.0,
+"note": "通过电生理设 备检查喉部肌 肉神经功能状 态。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020070000",
+"name": "异物取出费（口 咽部）",
+"unit": "次",
+"price": 110.0,
+"note": "通过各种方式 取出会厌以上 的异物。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020070001",
+"name": "异物取出费（口 咽部）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010340000",
+"name": "异物取出费（喉 /下咽）",
+"unit": "次",
+"price": 482.0,
+"note": "通过手术取出 会厌以下异物。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010340001",
+"name": "异物取出费（喉 /下咽）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020080000",
+"name": "咽喉部治疗费 （常规）",
+"unit": "次",
+"price": 25.0,
+"note": "通过各种方式 对咽喉部进行 上药、穿刺、注 射、止血等常规 治疗。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020080001",
+"name": "咽喉部治疗费 （常规）-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020090000",
+"name": "咽喉部治疗费 （特殊）",
+"unit": "次",
+"price": 93.0,
+"note": "通过激光、射 频、微波等各种 方式对咽喉部 进行特殊治疗。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020090001",
+"name": "咽喉部治疗费 （特殊）-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020100000",
+"name": "环咽肌扩张费",
+"unit": "次",
+"price": 100.0,
+"note": "通过各种方式 扩张环咽肌。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013104020100001",
+"name": "环咽肌扩张费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010350000",
+"name": "口咽部病变切 除费",
+"unit": "次",
+"price": 723.0,
+"note": "通过手术切除 口咽部肿物、瘢 痕等病变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010350001",
+"name": "口咽部病变切 除费-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010360000",
+"name": "口咽部分切除 费",
+"unit": "次",
+"price": 736.0,
+"note": "通过手术切除 口咽部部分组 织。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010360001",
+"name": "口咽部分切除 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010370000",
+"name": "咽旁间隙病变 切除费",
+"unit": "次",
+"price": 2617.0,
+"note": "通过手术切除 咽旁间隙肿物、 瘢痕等病变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010370001",
+"name": "咽旁间隙病变 切除费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010380000",
+"name": "咽旁间隙肿瘤 切除费",
+"unit": "次",
+"price": 2463.0,
+"note": "通过手术切除 咽旁间隙肿瘤。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010380001",
+"name": "咽旁间隙肿瘤 切除费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010380011",
+"name": "咽旁间隙肿瘤 切除费-恶性肿 瘤（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010390000",
+"name": "下咽部病变切 除费",
+"unit": "次",
+"price": 1680.0,
+"note": "通过手术切除 下咽部肿物、瘢 痕等病变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010390001",
+"name": "下咽部病变切 除费-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010400000",
+"name": "下咽部分切除 费",
+"unit": "次",
+"price": 2240.0,
+"note": "通过手术切除 下咽部部分组 织。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010400001",
+"name": "下咽部分切除 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010410000",
+"name": "下咽全切除费",
+"unit": "次",
+"price": 2800.0,
+"note": "通过手术切除 全部下咽（梨状 窝、下咽后壁、 环后区）。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010410001",
+"name": "下咽全切除费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010420000",
+"name": "咽功能重建费",
+"unit": "次",
+"price": 2617.0,
+"note": "通过手术修复 大面积缺损，重 建咽部功能。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010420001",
+"name": "咽功能重建费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010430000",
+"name": "悬雍垂缩短费",
+"unit": "次",
+"price": 656.0,
+"note": "通过手术缩短 悬雍垂。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010430001",
+"name": "悬雍垂缩短费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010440000",
+"name": "腭咽成形费",
+"unit": "次",
+"price": 871.0,
+"note": "通过手术成形 重塑软腭、咽部 及其周围结构。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010440001",
+"name": "腭咽成形费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010450000",
+"name": "腭帆缩短费",
+"unit": "次",
+"price": 793.0,
+"note": "通过手术缩短 腭帆长度。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010450001",
+"name": "腭帆缩短费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010460000",
+"name": "腭扁桃体切除 费",
+"unit": "",
+"price": 749.0,
+"note": "通过手术切除 腭扁桃体。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010460001",
+"name": "腭扁桃体切除 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010470000",
+"name": "腺样体切除费",
+"unit": "次",
+"price": 552.0,
+"note": "通过手术切除 腺样体。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010470001",
+"name": "腺样体切除费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010480000",
+"name": "舌扁桃体切除 费",
+"unit": "次",
+"price": 552.0,
+"note": "通过手术切除 舌扁桃体。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010480001",
+"name": "舌扁桃体切除 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010490000",
+"name": "会厌病变切除 费",
+"unit": "次",
+"price": 1259.0,
+"note": "通过手术切除 会厌部肿物、瘢 痕等病变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010490001",
+"name": "会厌病变切除 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010500000",
+"name": "喉部病变切除 费",
+"unit": "次",
+"price": 1795.0,
+"note": "通过手术切除 喉部肿物、瘢痕 等病变。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010500001",
+"name": "喉部病变切除 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010510000",
+"name": "喉部分切除费",
+"unit": "次",
+"price": 1901.0,
+"note": "通过手术切除 喉部部分组织。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010510001",
+"name": "喉部分切除费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010520000",
+"name": "喉全切除费",
+"unit": "次",
+"price": 2460.0,
+"note": "通过手术切除 整个喉部。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010520001",
+"name": "喉全切除费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010530000",
+"name": "喉功能重建费 （常规）",
+"unit": "次",
+"price": 2754.0,
+"note": "通过手术重建 喉功能。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010530001",
+"name": "喉功能重建费 （常规）-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010540000",
+"name": "喉功能重建费 （复杂）",
+"unit": "次",
+"price": 3580.0,
+"note": "通过手术重建 复杂情况喉功 能。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010540001",
+"name": "喉功能重建费 （复杂）-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010550000",
+"name": "淋巴结清扫费 （颈部）",
+"unit": "次",
+"price": 1685.0,
+"note": "通过手术清扫 颈部淋巴结。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010550001",
+"name": "淋巴结清扫费 （颈部）-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010560000",
+"name": "喉狭窄扩张费",
+"unit": "次",
+"price": 1876.0,
+"note": "通过手术扩张 狭窄的喉腔。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010560001",
+"name": "喉狭窄扩张费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010570000",
+"name": "喉气道支撑物 置入费",
+"unit": "次",
+"price": 2036.0,
+"note": "通过手术置入 支撑物支撑气 道。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010570001",
+"name": "喉气道支撑物 置入费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010580000",
+"name": "喉气道支撑物 取出费",
+"unit": "次",
+"price": 813.0,
+"note": "通过手术取出 气道支撑物。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010580001",
+"name": "喉气道支撑物 取出费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010590000",
+"name": "梨状窝瘘内瘘 口封闭费",
+"unit": "次",
+"price": 1704.0,
+"note": "通过手术修复 梨状窝区域的 瘘口。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010590001",
+"name": "梨状窝瘘内瘘 口封闭费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010600000",
+"name": "颈部气管瘘闭 合费",
+"unit": "次",
+"price": 867.0,
+"note": "通过手术关闭 颈部气管瘘口。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010600001",
+"name": "颈部气管瘘闭 合费-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010610000",
+"name": "咽瘘修复费",
+"unit": "次",
+"price": 1387.0,
+"note": "通过手术修复 咽瘘。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010610001",
+"name": "咽瘘修复费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010620000",
+"name": "咽喉部血/脓肿 切开引流费",
+"unit": "次",
+"price": 474.0,
+"note": "通过手术切开 引流咽喉部血/ 脓肿。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010620001",
+"name": "咽喉部血/脓肿 切开引流费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010620011",
+"name": "咽喉部血/脓肿 切开引流费-2 个及以上区域 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010630000",
+"name": "环甲膜切开费",
+"unit": "次",
+"price": 295.0,
+"note": "通过手术切开 环甲膜。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010630001",
+"name": "环甲膜切开费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010640000",
+"name": "气管切开费",
+"unit": "次",
+"price": 548.0,
+"note": "通过手术切开 气管。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010640001",
+"name": "气管切开费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010650000",
+"name": "发音装置安装 费",
+"unit": "次",
+"price": 2722.0,
+"note": "通过手术置入 发音装置。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010650001",
+"name": "发音装置安装 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010660000",
+"name": "发音装置取出/ 更换费",
+"unit": "次",
+"price": 833.0,
+"note": "通过手术取出/ 更换发音装置。",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "013306010660001",
+"name": "发音装置取出/ 更换费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "003305010010000",
+"name": "耳廓软骨膜炎 清创术",
+"unit": "次",
+"price": 408.0,
+"note": "",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "330501001",
+"name": "408 372 336 300",
+"unit": "",
+"price": 270.0,
+"note": "",
+"category": "target=\"_blank\">附件2-"
+},
+{
+"code": "012415000010000",
+"name": "骨密度测定费",
+"unit": "次",
+"price": 169.0,
+"note": "通过各种方法测量骨骼 中的矿物质含量。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000010000",
+"name": "骨伤制动外固定费 （小）",
+"unit": "",
+"price": 113.0,
+"note": "通过石膏、支具、固定 板等进行塑形、制动、 固定。固定范围不跨越 大关节。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000010001",
+"name": "骨伤制动外固定费 （小）-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "个",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000020000",
+"name": "骨伤制动外固定费 （中）",
+"unit": "",
+"price": 190.0,
+"note": "通过石膏、支具、固定 板等进行塑形、制动、 固定。固定范围跨越一 个大关节。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000020001",
+"name": "骨伤制动外固定费 （中）-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "个",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000030000",
+"name": "骨伤制动外固定费 （大）",
+"unit": "",
+"price": 289.0,
+"note": "通过石膏、支具、固定 板等进行塑形、制动、 固定。固定范围跨越两 个及以上大关节。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000030001",
+"name": "骨伤制动外固定费 （大）-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "个",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000040000",
+"name": "骨伤制动外固定费 （特大）",
+"unit": "",
+"price": 388.0,
+"note": "通过石膏、支具、固定 板等进行塑形、制动、 固定。固定范围包括躯 干。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000040001",
+"name": "骨伤制动外固定费 （特大）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "个",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013113000010000",
+"name": "管型石膏固定拆除 费",
+"unit": "",
+"price": 22.0,
+"note": "通过操作拆除管型石 膏。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000050000",
+"name": "骨牵引安装费",
+"unit": "部位",
+"price": 177.0,
+"note": "安装穿透骨质的器具直 接牵引骨骼关节。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000050001",
+"name": "骨牵引安装费-儿童 （加收）",
+"unit": "部位",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013113000020000",
+"name": "皮牵引安装费",
+"unit": "部位",
+"price": 114.0,
+"note": "安装外部包裹的器具牵 拉骨骼关节。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013113000030000",
+"name": "持续牵引费",
+"unit": "日",
+"price": 3.0,
+"note": "通过各种牵引装置持续 维持骨关节的复位和稳 定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000060000",
+"name": "颅颈交界区减压重 建费（常规）",
+"unit": "次",
+"price": 4818.0,
+"note": "通过手术对颅颈交界区 的畸形、压迫、骨折进 行减压、矫形、复位并 植骨融合固定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000060001",
+"name": "颅颈交界区减压重 建费（常规）-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000070000",
+"name": "颅颈交界区减压重 建费（复杂）",
+"unit": "次",
+"price": 7226.0,
+"note": "通过手术对复杂情形下 颅颈交界区的畸形、压 迫、骨折进行减压、矫 形、复位并植骨融合固 定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000070001",
+"name": "颅颈交界区减压重 建费（复杂）-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000080000",
+"name": "颈椎椎管减压费（常 规）",
+"unit": "次",
+"price": 3893.0,
+"note": "通过手术解除颈椎周围 组织对脊髓、神经、血 管、食管等的压迫。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000080001",
+"name": "颈椎椎管减压费（常 规）-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000090000",
+"name": "颈椎椎管减压费（复 杂）",
+"unit": "次",
+"price": 5840.0,
+"note": "通过手术解除复杂情形 下颈椎周围组织对脊 髓、神经、血管、食管 等的压迫。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000090001",
+"name": "颈椎椎管减压费（复 杂）-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000100000",
+"name": "颈椎椎管减压融合 内固定费（常规）",
+"unit": "次",
+"price": 4811.0,
+"note": "通过手术解除颈椎周围 组织对脊髓、神经、血 管、食管等的压迫，重 建稳定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000100001",
+"name": "颈椎椎管减压融合 内固定费（常规）- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000110000",
+"name": "颈椎椎管减压融合 内固定费（复杂）",
+"unit": "次",
+"price": 7217.0,
+"note": "通过手术解除复杂情形 下颈椎周围组织对脊 髓、神经、血管、食管 等的压迫，重建稳定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000110001",
+"name": "颈椎椎管减压融合 内固定费（复杂）- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000120000",
+"name": "胸椎椎管减压费（常 规）",
+"unit": "次",
+"price": 3851.0,
+"note": "通过手术解除胸椎周围 组织对脊髓、神经、血 管等的压迫。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000120001",
+"name": "胸椎椎管减压费（常 规）-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000130000",
+"name": "胸椎椎管减压费（复 杂）",
+"unit": "次",
+"price": 5776.0,
+"note": "通过手术解除复杂情形 下胸椎周围组织对脊 髓、神经、血管等的压 迫。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000130001",
+"name": "胸椎椎管减压费（复 杂）-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000140000",
+"name": "胸椎椎管减压融合 内固定费（常规）",
+"unit": "次",
+"price": 4366.0,
+"note": "通过手术解除胸椎周围 组织对脊髓、神经、血 管的压迫，重建稳定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000140001",
+"name": "胸椎椎管减压融合 内固定费（常规）- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000150000",
+"name": "胸椎椎管减压融合 内固定费（复杂）",
+"unit": "次",
+"price": 6549.0,
+"note": "通过手术解除复杂情形 下胸椎周围组织对脊 髓、神经、血管等的压 迫，重建稳定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000150001",
+"name": "胸椎椎管减压融合 内固定费（复杂）- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000160000",
+"name": "腰椎椎管减压费（常 规）",
+"unit": "次",
+"price": 3794.0,
+"note": "通过手术解除腰椎周围 组织对脊髓、神经、血 管等的压迫。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000160001",
+"name": "腰椎椎管减压费（常 规）-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000170000",
+"name": "腰椎椎管减压费（复 杂）",
+"unit": "次",
+"price": 5691.0,
+"note": "通过手术解除腰椎周围 组织对脊髓、神经、血 管等的压迫。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000170001",
+"name": "腰椎椎管减压费（复 杂）-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000180000",
+"name": "腰椎椎管减压融合 内固定费（常规）",
+"unit": "次",
+"price": 4578.0,
+"note": "通过手术解除腰椎周围 组织对脊髓、神经、血 管等的压迫，重建稳定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000180001",
+"name": "腰椎椎管减压融合 内固定费（常规）- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000190000",
+"name": "腰椎椎管减压融合 内固定费（复杂）",
+"unit": "次",
+"price": 6866.0,
+"note": "通过手术解除复杂情形 下腰椎周围组织对脊 髓、神经、血管等的压 迫，重建稳定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000190001",
+"name": "腰椎椎管减压融合 内固定费（复杂）- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000200000",
+"name": "椎间盘切除费",
+"unit": "",
+"price": 2332.0,
+"note": "通过手术切除椎间盘。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000200001",
+"name": "椎间盘切除费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "每椎间 盘",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000210000",
+"name": "椎体成形费",
+"unit": "",
+"price": 2599.0,
+"note": "通过手术向椎体注入各 种成形材料。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000210001",
+"name": "椎体成形费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "每椎体",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000210100",
+"name": "椎体成形费-后凸成 形（扩展）",
+"unit": "",
+"price": 2599.0,
+"note": "每椎体",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000220000",
+"name": "椎体重建费",
+"unit": "",
+"price": 4763.0,
+"note": "通过手术切除病损椎体 并置入内植物。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000220001",
+"name": "椎体重建费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "每椎体",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000230000",
+"name": "脊柱肿物切除费（常 规）",
+"unit": "次",
+"price": 3108.0,
+"note": "通过手术切除脊柱肿 物。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000230001",
+"name": "脊柱肿物切除费（常 规）-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000240000",
+"name": "脊柱肿物切除费（复 杂）",
+"unit": "次",
+"price": 4663.0,
+"note": "通过手术切除复杂情形 下脊柱肿物。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000240001",
+"name": "脊柱肿物切除费（复 杂）-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000250000",
+"name": "骶髂骨盆肿物切除 费（常规）",
+"unit": "次",
+"price": 3297.0,
+"note": "通过手术切除骶髂骨盆 肿物。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000250001",
+"name": "骶髂骨盆肿物切除 费（常规）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000260000",
+"name": "骶髂骨盆肿物切除 费（复杂）",
+"unit": "次",
+"price": 4945.0,
+"note": "通过手术切除复杂情形 下骶髂骨盆肿物。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000260001",
+"name": "骶髂骨盆肿物切除 费（复杂）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000270000",
+"name": "肩胛骨肿物切除费",
+"unit": "",
+"price": 1617.0,
+"note": "通过手术切除肩胛骨肿 物。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000270001",
+"name": "肩胛骨肿物切除费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000270011",
+"name": "肩胛骨肿物切除费- 功能形态重建（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000280000",
+"name": "锁骨肿物切除费",
+"unit": "",
+"price": 1853.0,
+"note": "通过手术切除锁骨肿 物。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000280001",
+"name": "锁骨肿物切除费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000280011",
+"name": "锁骨肿物切除费-功 能形态重建（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000290000",
+"name": "肋骨肿物切除费",
+"unit": "次",
+"price": 2184.0,
+"note": "通过手术切除肋骨肿 物。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000290001",
+"name": "肋骨肿物切除费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000290011",
+"name": "肋骨肿物切除费-功 能形态重建（加收）",
+"unit": "次",
+"price": null,
+"note": "30%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000290021",
+"name": "肋骨肿物切除费-肿 物累及三根及以上 肋骨（加收）",
+"unit": "次",
+"price": null,
+"note": "15%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000300000",
+"name": "肱骨肿物切除费",
+"unit": "",
+"price": 2134.0,
+"note": "通过手术切除肱骨肿 物。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000300001",
+"name": "肱骨肿物切除费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000300011",
+"name": "肱骨肿物切除费-功 能形态重建（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000310000",
+"name": "尺桡骨肿物切除费",
+"unit": "",
+"price": 2102.0,
+"note": "通过手术切除尺桡骨肿 物。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000310001",
+"name": "尺桡骨肿物切除费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000310011",
+"name": "尺桡骨肿物切除费- 功能形态重建（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000320000",
+"name": "股骨肿物切除费",
+"unit": "",
+"price": 2030.0,
+"note": "通过手术切除股骨肿 物。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000320001",
+"name": "股骨肿物切除费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000320011",
+"name": "股骨肿物切除费-功 能形态重建（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000330000",
+"name": "髌骨肿物切除费",
+"unit": "",
+"price": 1814.0,
+"note": "通过手术切除髌骨肿 物。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000330001",
+"name": "髌骨肿物切除费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000330011",
+"name": "髌骨肿物切除费-功 能形态重建（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000340000",
+"name": "胫腓骨肿物切除费",
+"unit": "",
+"price": 1593.0,
+"note": "通过手术切除胫腓骨肿 物。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000340001",
+"name": "胫腓骨肿物切除费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000340011",
+"name": "胫腓骨肿物切除费- 功能形态重建（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000350000",
+"name": "手/足骨肿物切除费",
+"unit": "",
+"price": 1084.0,
+"note": "通过手术切除手/足部位 骨关节肿物。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000350001",
+"name": "手/足骨肿物切除费 -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000350011",
+"name": "手/足骨肿物切除费 -功能形态重建（加 收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000360000",
+"name": "脊柱感染病灶清除 费（常规）",
+"unit": "次",
+"price": 2176.0,
+"note": "通过手术清除脊柱感染 病灶。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000360001",
+"name": "脊柱感染病灶清除 费（常规）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000370000",
+"name": "脊柱感染病灶清除 费（复杂）",
+"unit": "次",
+"price": 3264.0,
+"note": "通过手术清除复杂情形 下脊柱感染病灶。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000370001",
+"name": "脊柱感染病灶清除 费（复杂）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000380000",
+"name": "关节感染病灶清除 费（常规）",
+"unit": "",
+"price": 1957.0,
+"note": "通过手术清除关节感染 病灶。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000380001",
+"name": "关节感染病灶清除 费（常规）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000390000",
+"name": "关节感染病灶清除 费（复杂）",
+"unit": "",
+"price": 2348.0,
+"note": "通过手术清除复杂情形 下关节感染病灶。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000390001",
+"name": "关节感染病灶清除 费（复杂）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000400000",
+"name": "骨感染病灶清除费 （常规）",
+"unit": "部位",
+"price": 1872.0,
+"note": "通过手术清除骨感染病 灶。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000400001",
+"name": "骨感染病灶清除费 （常规）-儿童（加 收）",
+"unit": "部位",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000410000",
+"name": "骨感染病灶清除费 （复杂）",
+"unit": "部位",
+"price": 2433.0,
+"note": "通过手术清除复杂情形 下骨感染病灶。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000410001",
+"name": "骨感染病灶清除费 （复杂）-儿童（加 收）",
+"unit": "部位",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000420000",
+"name": "脊柱骨折内固定费 （常规）",
+"unit": "",
+"price": 2955.0,
+"note": "通过手术对脊柱骨折进 行复位和内固定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000420001",
+"name": "脊柱骨折内固定费 （常规）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "每骨折 节段",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000430000",
+"name": "脊柱骨折内固定费 （复杂）",
+"unit": "",
+"price": 3842.0,
+"note": "通过手术对复杂情形下 脊柱骨折进行复位和内 固定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000430001",
+"name": "脊柱骨折内固定费 （复杂）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "每骨折 节段",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000440000",
+"name": "髋臼骨折内固定费 （常规）",
+"unit": "次",
+"price": 3920.0,
+"note": "通过手术对髋臼骨折进 行复位和内固定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000440001",
+"name": "髋臼骨折内固定费 （常规）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000450000",
+"name": "髋臼骨折内固定费 （复杂）",
+"unit": "次",
+"price": 5096.0,
+"note": "通过手术对复杂情形下 髋臼骨折进行复位和内 固定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000450001",
+"name": "髋臼骨折内固定费 （复杂）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000460000",
+"name": "骨盆骨折内固定费 （常规）",
+"unit": "次",
+"price": 3795.0,
+"note": "通过手术对骨盆骨折进 行复位和内固定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000460001",
+"name": "骨盆骨折内固定费 （常规）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000470000",
+"name": "骨盆骨折内固定费 （复杂）",
+"unit": "次",
+"price": 4933.0,
+"note": "通过手术对复杂情形下 骨盆骨折进行复位和内 固定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000470001",
+"name": "骨盆骨折内固定费 （复杂）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000480000",
+"name": "四肢骨折内固定费 （常规）",
+"unit": "部位",
+"price": 1798.0,
+"note": "通过手术对四肢骨折进 行复位和内固定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000480001",
+"name": "四肢骨折内固定费 （常规）-儿童（加 收）",
+"unit": "部位",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000480011",
+"name": "四肢骨折内固定费 （常规）-肱骨、股 骨、胫骨（加收）",
+"unit": "部位",
+"price": null,
+"note": "32%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000480021",
+"name": "四肢骨折内固定费 （常规）-腕骨、跗 骨（加收）",
+"unit": "部位",
+"price": 155.0,
+"note": "",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000490000",
+"name": "四肢骨折内固定费 （复杂）",
+"unit": "部位",
+"price": 2337.0,
+"note": "通过手术对复杂情形下 四肢骨折进行复位和内 固定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000490001",
+"name": "四肢骨折内固定费 （复杂）-儿童（加 收）",
+"unit": "部位",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000490011",
+"name": "四肢骨折内固定费 （复杂）-肱骨、股 骨、胫骨（加收）",
+"unit": "部位",
+"price": null,
+"note": "32%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000490021",
+"name": "四肢骨折内固定费 （复杂）-腕骨、跗 骨（加收）",
+"unit": "部位",
+"price": 211.0,
+"note": "",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000500000",
+"name": "肋骨骨折内固定费",
+"unit": "",
+"price": 1053.0,
+"note": "通过手术对肋骨骨折进 行复位和内固定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000500001",
+"name": "肋骨骨折内固定费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "根",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000500100",
+"name": "肋骨骨折内固定费- 肋骨切除（扩展）",
+"unit": "",
+"price": 1053.0,
+"note": "根",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000510000",
+"name": "脊柱矫正内固定费 （常规）",
+"unit": "次",
+"price": 4428.0,
+"note": "通过手术对脊柱畸形进 行矫正。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000510001",
+"name": "脊柱矫正内固定费 （常规）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000520000",
+"name": "脊柱矫正内固定费 （复杂）",
+"unit": "次",
+"price": 6642.0,
+"note": "通过手术对复杂情形下 脊柱畸形进行矫正。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000520001",
+"name": "脊柱矫正内固定费 （复杂）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000530000",
+"name": "高肩胛症矫形费",
+"unit": "",
+"price": 2102.0,
+"note": "通过手术矫正调整肩胛 骨。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000530001",
+"name": "高肩胛症矫形费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000540000",
+"name": "截骨矫形费（骨盆）",
+"unit": "",
+"price": 3038.0,
+"note": "通过手术对骨盆截骨， 矫正骨盆形态。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000540001",
+"name": "截骨矫形费（骨盆） -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000550000",
+"name": "截骨矫形费（肢体）",
+"unit": "",
+"price": 1758.0,
+"note": "通过手术截断肢体骨组 织并矫正畸形。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000550001",
+"name": "截骨矫形费（肢体） -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每肢体",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000560000",
+"name": "截骨矫形费（手/足）",
+"unit": "",
+"price": 1414.0,
+"note": "通过手术截断手/足骨组 织并矫正畸形。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000560001",
+"name": "截骨矫形费（手/足） -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "单侧",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000570000",
+"name": "指/趾畸形矫正费",
+"unit": "",
+"price": 843.0,
+"note": "通过手术矫正手指或脚 趾的畸形。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000570001",
+"name": "指/趾畸形矫正费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每指 （趾）",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000580000",
+"name": "手/足畸形矫正费",
+"unit": "",
+"price": 1670.0,
+"note": "通过手术对手/足畸形给 予松解、复位矫正。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000580001",
+"name": "手/足畸形矫正费- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每肢体",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000590000",
+"name": "骨延长费",
+"unit": "",
+"price": 1934.0,
+"note": "通过手术牵拉延长骨 骼。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000590001",
+"name": "骨延长费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "每肢体",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000600000",
+"name": "外固定架固定费",
+"unit": "部位",
+"price": 984.0,
+"note": "通过手术置入外固定 架。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000600001",
+"name": "外固定架固定费-儿 童（加收）",
+"unit": "部位",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000610000",
+"name": "固定装置调整费",
+"unit": "",
+"price": 103.0,
+"note": "调整内外固定装置或假 体组件。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000610001",
+"name": "固定装置调整费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "部位·次",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000610100",
+"name": "固定装置调整费-外 固定架拆除（扩展）",
+"unit": "",
+"price": 103.0,
+"note": "部位·次",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000620000",
+"name": "内固定装置取出费",
+"unit": "次",
+"price": 1291.0,
+"note": "通过手术取出内固定装 置。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000620001",
+"name": "内固定装置取出费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000630000",
+"name": "骨坏死减压费",
+"unit": "部位",
+"price": 1413.0,
+"note": "通过手术清除坏死骨组 织或减压，必要时植入 新鲜骨组织。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000630001",
+"name": "骨坏死减压费-儿童 （加收）",
+"unit": "部位",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000640000",
+"name": "取骨费",
+"unit": "次",
+"price": 1288.0,
+"note": "通过手术切取骨/软骨组 织。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000640001",
+"name": "取骨费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000650000",
+"name": "手/足移植费",
+"unit": "",
+"price": 3537.0,
+"note": "通过手术实现同种异体 手/足的移植。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000650001",
+"name": "手/足移植费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "每肢体",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000650100",
+"name": "手/足移植费-异种 肢体（扩展）",
+"unit": "",
+"price": 3537.0,
+"note": "每肢体",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000660000",
+"name": "断肢再植费",
+"unit": "",
+"price": 3537.0,
+"note": "通过手术再植离断的肢 体。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000660001",
+"name": "断肢再植费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "每肢",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000670000",
+"name": "指/趾再造费（拇指）",
+"unit": "",
+"price": 3447.0,
+"note": "通过手术再造缺损的拇 指。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000670001",
+"name": "指/趾再造费（拇指） -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每指",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000680000",
+"name": "指/趾再造费（其他）",
+"unit": "",
+"price": 1845.0,
+"note": "通过手术再造缺损的手 指/足趾。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000680001",
+"name": "指/趾再造费（其他） -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每指 （趾）",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000690000",
+"name": "断指/趾再植费",
+"unit": "",
+"price": 3730.0,
+"note": "通过手术再植离断的手 指/脚趾。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000690001",
+"name": "断指/趾再植费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "每指 （趾）",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000700000",
+"name": "断指/趾寄生移植费",
+"unit": "",
+"price": 3737.0,
+"note": "通过手术将断指/趾移位 寄生至人体其他部位。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000700001",
+"name": "断指/趾寄生移植费 -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每指 （趾）",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000710000",
+"name": "截肢费（常规）",
+"unit": "",
+"price": 1397.0,
+"note": "通过手术切除病损肢 体。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000710001",
+"name": "截肢费（常规）-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "每肢",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000720000",
+"name": "截肢费（复杂）",
+"unit": "",
+"price": 1801.0,
+"note": "通过手术切除复杂情形 下病损肢体。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000720001",
+"name": "截肢费（复杂）-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "每肢",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000730000",
+"name": "截指/趾费",
+"unit": "",
+"price": 588.0,
+"note": "通过手术切除病损手指/ 脚趾。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000730001",
+"name": "截指/趾费-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "每指 （趾）",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000740000",
+"name": "关节清理费（小关 节）",
+"unit": "",
+"price": 1965.0,
+"note": "通过手术清理小关节。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000740001",
+"name": "关节清理费（小关 节）-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000750000",
+"name": "关节清理费（大关 节）",
+"unit": "",
+"price": 2784.0,
+"note": "通过手术清理大关节。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000750001",
+"name": "关节清理费（大关 节）-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000760000",
+"name": "关节修复重建费（小 关节）",
+"unit": "",
+"price": 1331.0,
+"note": "通过手术清理、修复、 重建小关节结构。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000760001",
+"name": "关节修复重建费（小 关节）-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000770000",
+"name": "关节修复重建费（大 关节）",
+"unit": "",
+"price": 3997.0,
+"note": "通过手术清理、修复、 重建大关节结构。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000770001",
+"name": "关节修复重建费（大 关节）-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000780000",
+"name": "腕关节三角软骨复 合体重建费",
+"unit": "",
+"price": 2086.0,
+"note": "通过手术修复、重建或 切除损伤的三角纤维软 骨复合体或周围韧带等 结构。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000780001",
+"name": "腕关节三角软骨复 合体重建费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000790000",
+"name": "腕/踝屈伸功能重建 费",
+"unit": "",
+"price": 1845.0,
+"note": "通过手术修复腕、踝肌 肉结构，恢复屈伸功能。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000790001",
+"name": "腕/踝屈伸功能重建 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000800000",
+"name": "指/趾屈伸功能重建 费",
+"unit": "",
+"price": 1013.0,
+"note": "通过手术修复指、趾肌 肉结构，恢复屈伸功能。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000800001",
+"name": "指/趾屈伸功能重建 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每指 （趾）",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000810000",
+"name": "关节脱位内固定费 （小关节）",
+"unit": "",
+"price": 1025.0,
+"note": "通过手术对于小关节脱 位进行切开复位和内固 定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000810001",
+"name": "关节脱位内固定费 （小关节）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000820000",
+"name": "关节脱位内固定费 （大关节）",
+"unit": "",
+"price": 1910.0,
+"note": "通过手术对于大关节脱 位进行切开复位和内固 定。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000820001",
+"name": "关节脱位内固定费 （大关节）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000830000",
+"name": "关节松解费（小关 节）",
+"unit": "",
+"price": 1074.0,
+"note": "通过手术松解小关节。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000830001",
+"name": "关节松解费（小关 节）-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000840000",
+"name": "关节松解费（大关 节）",
+"unit": "",
+"price": 1616.0,
+"note": "通过手术松解大关节。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000840001",
+"name": "关节松解费（大关 节）-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000850000",
+"name": "关节融合费（小关 节）",
+"unit": "",
+"price": 1435.0,
+"note": "通过手术对无法进行重 建的小关节进行融合。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000850001",
+"name": "关节融合费（小关 节）-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000860000",
+"name": "关节融合费（大关 节）",
+"unit": "",
+"price": 2067.0,
+"note": "通过手术对无法进行重 建的大关节进行融合。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000860001",
+"name": "关节融合费（大关 节）-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000870000",
+"name": "人工关节置换费（小 关节）",
+"unit": "",
+"price": 2118.0,
+"note": "通过手术将人工关节假 体置入相应位置。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000870001",
+"name": "人工关节置换费（小 关节）-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000870011",
+"name": "人工关节置换费（小 关节）-关节翻修（加 收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000880000",
+"name": "人工关节置换费（大 关节）",
+"unit": "",
+"price": 3743.0,
+"note": "通过手术将人工关节假 体置入相应位置。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000880001",
+"name": "人工关节置换费（大 关节）-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000880011",
+"name": "人工关节置换费（大 关节）-关节翻修（加 收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000890000",
+"name": "人工关节取出费",
+"unit": "",
+"price": 1516.0,
+"note": "通过手术移除人工关 节。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000890001",
+"name": "人工关节取出费-儿 童（加收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000900000",
+"name": "半月板移植费",
+"unit": "",
+"price": 2900.0,
+"note": "通过手术将人工/同种异 体/异种半月板植入膝关 节。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000900001",
+"name": "半月板移植费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "每半月 板",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000910000",
+"name": "骨骺移植费",
+"unit": "次",
+"price": 1905.0,
+"note": "通过手术移植骨骺。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000910001",
+"name": "骨骺移植费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000920000",
+"name": "骨骺固定费",
+"unit": "",
+"price": 1516.0,
+"note": "通过手术固定病损骨 骺。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000920001",
+"name": "骨骺固定费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000920100",
+"name": "骨骺固定费-先天性 巨指骺闭合（扩展）",
+"unit": "",
+"price": 1516.0,
+"note": "每关节",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000930000",
+"name": "肢体神经松解费",
+"unit": "每根",
+"price": 1618.0,
+"note": "通过手术松解肢体神经 组织。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000930001",
+"name": "肢体神经松解费-儿 童（加收）",
+"unit": "每根",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000940000",
+"name": "肢体神经修复费",
+"unit": "每根",
+"price": 1897.0,
+"note": "通过手术修复吻合肢体 神经组织。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000940001",
+"name": "肢体神经修复费-儿 童（加收）",
+"unit": "每根",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000950000",
+"name": "肢体血管吻合费",
+"unit": "每根",
+"price": 1845.0,
+"note": "通过手术吻合肢体血 管。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000950001",
+"name": "肢体血管吻合费-儿 童（加收）",
+"unit": "每根",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000960000",
+"name": "肌腱滑脱修复费",
+"unit": "每根",
+"price": 1295.0,
+"note": "通过手术将滑脱的肌腱 复位。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000960001",
+"name": "肌腱滑脱修复费-儿 童（加收）",
+"unit": "每根",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000970000",
+"name": "肌腱/肌肉切取费",
+"unit": "每根",
+"price": 1242.0,
+"note": "通过手术切取肌腱/肌 肉。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000970001",
+"name": "肌腱/肌肉切取费- 儿童（加收）",
+"unit": "每根",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000980000",
+"name": "肌腱/肌肉松解费",
+"unit": "每根",
+"price": 1114.0,
+"note": "通过手术松解粘连的肌 腱/肌肉。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000980001",
+"name": "肌腱/肌肉松解费- 儿童（加收）",
+"unit": "每根",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000990000",
+"name": "肢体肌腱修复费",
+"unit": "每根",
+"price": 1339.0,
+"note": "通过手术修复吻合肢体 肌腱韧带。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315000990001",
+"name": "肢体肌腱修复费-儿 童（加收）",
+"unit": "每根",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315001000000",
+"name": "肌腱/肌肉移位成形 费",
+"unit": "每根",
+"price": 1731.0,
+"note": "通过手术进行肌肉/肌腱 移位或成形。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315001000001",
+"name": "肌腱/肌肉移位成形 费-儿童（加收）",
+"unit": "每根",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315001010000",
+"name": "肌腱移植费",
+"unit": "每根",
+"price": 2724.0,
+"note": "通过手术移植自体/同种 异体/异种/人工肌腱组 织。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315001010001",
+"name": "肌腱移植费-儿童 （加收）",
+"unit": "每根",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315001020000",
+"name": "深层软组织病灶切 除费（常规）",
+"unit": "次",
+"price": 1366.0,
+"note": "通过手术切除深层软组 织肿瘤、炎性病变、血 肿、脓肿、囊肿等病灶。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315001020001",
+"name": "深层软组织病灶切 除费（常规）-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315001030000",
+"name": "深层软组织病灶切 除费（复杂）",
+"unit": "次",
+"price": 2203.0,
+"note": "通过手术切除复杂情形 下深层软组织肿瘤、炎 性病变、血肿、脓肿、 囊肿等病灶。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315001030001",
+"name": "深层软组织病灶切 除费（复杂）-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315001040000",
+"name": "筋膜间室综合征切 开减压费",
+"unit": "部位",
+"price": 1204.0,
+"note": "通过手术切开皮肤及筋 膜间室。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315001040001",
+"name": "筋膜间室综合征切 开减压费-儿童（加 收）",
+"unit": "部位",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315001050000",
+"name": "胸廓出口综合征手 术费",
+"unit": "次",
+"price": 2465.0,
+"note": "通过手术松解颈部及胸 部神经压迫。",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "013315001050001",
+"name": "胸廓出口综合征手 术费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件3-"
+},
+{
+"code": "012401000010000",
+"name": "脑电图检查费",
+"unit": "次",
+"price": 99.0,
+"note": "通过脑电图仪器采 集分析脑电活动。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000010001",
+"name": "脑电图检查费-床 旁（加收）",
+"unit": "次",
+"price": 30.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000010011",
+"name": "脑电图检查费-特 殊电极脑电图检查 （加收）",
+"unit": "次",
+"price": 15.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000010021",
+"name": "脑电图检查费-特 殊诱发脑电图检查 （加收）",
+"unit": "次",
+"price": 15.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000010031",
+"name": "脑电图检查费-高 密度脑电图检查 （加收）",
+"unit": "次",
+"price": 150.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000020000",
+"name": "脑磁图检查费",
+"unit": "次",
+"price": 2400.0,
+"note": "通过仪器采集分析 脑磁图电波。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000030000",
+"name": "针极肌电图检查费",
+"unit": "次",
+"price": 30.0,
+"note": "通过仪器采集分析 静息状态或特定运 动中各组肌群数据。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000030001",
+"name": "针极肌电图检查费 -床旁（加收）",
+"unit": "次",
+"price": 30.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000030011",
+"name": "针极肌电图检查费 -单纤维检查（加 收）",
+"unit": "次",
+"price": 66.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000030021",
+"name": "针极肌电图检查费 -震颤分析（加收）",
+"unit": "",
+"price": 143.0,
+"note": "单侧",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000040000",
+"name": "神经传导速度测定 费",
+"unit": "",
+"price": 20.0,
+"note": "通过仪器对感觉神 经或混合神经进行 测量。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000040001",
+"name": "神经传导速度测定 费-床旁（加收）",
+"unit": "",
+"price": 30.0,
+"note": "每根 神经",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000040011",
+"name": "神经传导速度测定 费-长时程运动诱 发试验（加收）",
+"unit": "次",
+"price": 100.0,
+"note": "长时程运动诱发试验按次收 费。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000040021",
+"name": "神经传导速度测定 费-寸移运动神经 传导测定（加收）",
+"unit": "",
+"price": 50.0,
+"note": "每根 神经",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000050000",
+"name": "神经电图费",
+"unit": "次",
+"price": 160.0,
+"note": "通过仪器刺激周围 神经，评定H反射、 F 波、瞬目反射以及 重复神经电刺激等 周围神经功能。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000050001",
+"name": "神经电图费-床旁 （加收）",
+"unit": "次",
+"price": 30.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000060000",
+"name": "皮肤交感反应检查 费",
+"unit": "次",
+"price": 70.0,
+"note": "通过仪器刺激对四 肢交感神经功能进 行检查。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000070000",
+"name": "事件相关电位费",
+"unit": "项",
+"price": 72.0,
+"note": "通过采集脑诱发电 位，对患者注意力、 记忆力等认知功能 进行评估。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000080000",
+"name": "脑干听觉诱发电位 费",
+"unit": "次",
+"price": 24.0,
+"note": "通过仪器测定主观 听阈和双侧听觉诱 发电位，评定听觉传 导通路功能。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000080001",
+"name": "脑干听觉诱发电位 费-床旁（加收）",
+"unit": "次",
+"price": 30.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000090000",
+"name": "体感诱发电位费",
+"unit": "",
+"price": 51.0,
+"note": "通过刺激体感通路 采集分析诱发电位。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000090001",
+"name": "体感诱发电位费- 床旁（加收）",
+"unit": "",
+"price": 30.0,
+"note": "单肢",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000100000",
+"name": "运动诱发电位费",
+"unit": "",
+"price": 45.0,
+"note": "通过刺激运动通路 采集分析诱发电位。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000110000",
+"name": "睡眠神经多导监测 费",
+"unit": "次",
+"price": 560.0,
+"note": "重点对睡眠状态下 患者脑电、肌电、心 电等电生理指标进 行监测，同步监测患 者体动、呼吸行为和 功能。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000110001",
+"name": "睡眠神经多导监测 费-便携睡眠神经 多导监测（减收）",
+"unit": "次",
+"price": 227.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000120000",
+"name": "颅内压监测费（有 创）",
+"unit": "小时",
+"price": 22.0,
+"note": "通过有创方式监测 颅内压变化。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000130000",
+"name": "颅内压监测费（无 创）",
+"unit": "小时",
+"price": 6.0,
+"note": "通过无创方式监测 颅内压变化。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000140000",
+"name": "脑血管造影费",
+"unit": "次",
+"price": 2310.0,
+"note": "通过介入方式对脑 血管进行造影检查。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000150000",
+"name": "脊髓血管造影费",
+"unit": "次",
+"price": 2800.0,
+"note": "通过介入方式对脊 髓血管进行造影检 查。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013101000020000",
+"name": "无创神经刺激治疗 费",
+"unit": "次",
+"price": 188.0,
+"note": "通过仪器经颅电/磁 刺激神经系统的相 关部位。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000030000",
+"name": "脑血管球囊扩张费 （介入）",
+"unit": "",
+"price": 2533.0,
+"note": "通过球囊扩张脑血 管。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000030011",
+"name": "血管",
+"unit": "",
+"price": 21.0,
+"note": "（介入）-颅内血管",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000030001",
+"name": "血管",
+"unit": "",
+"price": 20.0,
+"note": "（介入）-儿童（加",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000040000",
+"name": "脑血管支架置入费 （介入）",
+"unit": "",
+"price": 3459.0,
+"note": "通过支架扩张脑血 管。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000040011",
+"name": "血管",
+"unit": "",
+"price": 22.0,
+"note": "（介入）-颅内血管",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000040001",
+"name": "脑血管支架置入费 （介入）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "血管",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000050000",
+"name": "慢性闭塞脑血管逆 向再通费（介入）",
+"unit": "",
+"price": 3678.0,
+"note": "通过血管闭塞端近 段及远端两端操作 开通血管。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000050011",
+"name": "慢性闭塞脑血管逆 向再通费（介入）- 颅内血管（加收）",
+"unit": "",
+"price": null,
+"note": "血管",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000050001",
+"name": "慢性闭塞脑血管逆 向再通费（介入）- 儿童（加收）",
+"unit": "",
+"price": null,
+"note": "血管",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000060000",
+"name": "脑血管腔内减容费 （介入）",
+"unit": "",
+"price": 2940.0,
+"note": "通过激光、旋切、旋 磨、振波、血栓抽吸 等各种物理或机械 方式消除脑血管腔 内斑块或血栓。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000060001",
+"name": "脑血管腔内减容费 （介入）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "血管",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000070000",
+"name": "脑血管腔内溶栓费 （介入）",
+"unit": "次",
+"price": 2301.0,
+"note": "通过介入方式对脑 部栓塞的血管进行 药物溶栓、疏通治 疗。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000070100",
+"name": "脑血管腔内溶栓费 （介入）-脑血管腔 内化疗费（扩展）",
+"unit": "次",
+"price": 2301.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000070001",
+"name": "脑血管腔内溶栓费 （介入）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000080000",
+"name": "脑血管栓塞费（介 入）",
+"unit": "",
+"price": 2900.0,
+"note": "通过介入方式将栓 塞物质导入脑血管。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000080011",
+"name": "脑血管栓塞费（介 入）-脑血管畸形栓 塞（加收）",
+"unit": "",
+"price": null,
+"note": "血管",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000080001",
+"name": "脑血管栓塞费（介 入）-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "血管",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000090000",
+"name": "颅内动脉瘤栓塞费 （介入）",
+"unit": "",
+"price": 4779.0,
+"note": "通过介入方式将栓 塞物质导入颅内动 脉瘤。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000090001",
+"name": "颅内动脉瘤栓塞费 （介入）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "血管",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000100000",
+"name": "脊髓血管栓塞费 （介入）",
+"unit": "",
+"price": 3307.0,
+"note": "通过介入方式将栓 塞物质导入脊髓血 管。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000100011",
+"name": "脊髓血管栓塞费 （介入）-脊髓血管 畸形栓塞（加收）",
+"unit": "",
+"price": null,
+"note": "血管",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000100001",
+"name": "脊髓血管栓塞费 （介入）-儿童（加 收）",
+"unit": "",
+"price": null,
+"note": "血管",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000110000",
+"name": "颅内电极置入费 （表面电极）",
+"unit": "次",
+"price": 1637.0,
+"note": "将电极和（或）电刺 激器等各类信号传 导装置临时或永久 置入患者颅内。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000110001",
+"name": "% 20% 20% 20% 20%",
+"unit": "次",
+"price": 20.0,
+"note": "（表面电极）-儿童",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000120000",
+"name": "颅内电极置入费 （深部电极）",
+"unit": "次",
+"price": 2172.0,
+"note": "将电极和（或）电刺 激器等各类信号传 导装置临时或永久 置入患者颅内。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000120001",
+"name": "% 20% 20% 20% 20%",
+"unit": "次",
+"price": 20.0,
+"note": "（深部电极）-儿童",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000130000",
+"name": "颅内电极取出费",
+"unit": "次",
+"price": 1447.0,
+"note": "通过各种方式将置 入脑内的电极/电刺 激器取出。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000130001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000010000",
+"name": "侵入式脑机接口置 入费",
+"unit": "次",
+"price": 6583.0,
+"note": "通过将脑机接口系 统置入大脑皮层或 特定神经区域，实时 采集神经信号，实现 大脑与外部设备的 信息交互。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000010001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000020000",
+"name": "侵入式脑机接口取 出费",
+"unit": "次",
+"price": 3173.0,
+"note": "通过手术方式将已 置入大脑皮层或特 定神经区域的脑机 接口系统取出。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000020001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013101000010000",
+"name": "非侵入式脑机接口 适配费",
+"unit": "次",
+"price": 965.0,
+"note": "通过外部放置的电 极采集脑电信号，进 行脑机接口系统的 调试和功能监测。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000140000",
+"name": "脊髓电极置入费",
+"unit": "次",
+"price": 2171.0,
+"note": "将电极和（或）电刺 激器等各类信号传 导装置临时或永久 置入患者脊髓。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000140001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000150000",
+"name": "脊髓电极取出费",
+"unit": "次",
+"price": 912.0,
+"note": "通过各种方式将置 入脊髓的电极电刺 激器取出。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000150001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000160000",
+"name": "周围神经电极置入 费",
+"unit": "次",
+"price": 1900.0,
+"note": "将电极和（或）电刺 激器等各类信号传 导装置临时或永久 置入患者周围神经。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000160100",
+"name": "周围神经电极置入 费-迷走神经刺激 器置入（扩展）",
+"unit": "次",
+"price": 1900.0,
+"note": "丙类",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000161100",
+"name": "周围神经电极置入 费-骶神经刺激装 置永久置入（扩展）",
+"unit": "次",
+"price": 1900.0,
+"note": "丙类",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000160001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000170000",
+"name": "周围神经电极取出 费",
+"unit": "次",
+"price": 767.0,
+"note": "通过各种方式将置 入周围神经的电极/ 电刺激器取出。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000170001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012401000160000",
+"name": "神经电生理定位监 测费",
+"unit": "小时",
+"price": 96.0,
+"note": "通过已置入和（或） 贴附的电极等监测 装置，实时定位和 （或）监测术中神经 功能状态。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000180000",
+"name": "颅内探查费",
+"unit": "次",
+"price": 1032.0,
+"note": "通过手术探查颅内 情况。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000180001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000190000",
+"name": "颅脑穿刺引流费",
+"unit": "次",
+"price": 1976.0,
+"note": "通过对硬膜外/硬膜 下/脊膜外穿刺、置 管引流。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000190011",
+"name": "脑内穿刺引流（加",
+"unit": "次",
+"price": 14.0,
+"note": "% 14% 14% 14% 14%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000190100",
+"name": "颅脑穿刺引流费- 腰大池穿刺引流 （扩展）",
+"unit": "次",
+"price": 1976.0,
+"note": "丙类",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000190001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000200000",
+"name": "脑脊液置换费",
+"unit": "次",
+"price": 480.0,
+"note": "通过引流脑脊液，并 注射无菌生理盐水、 人工脑脊液等，对脑 脊液进行置换。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000200001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000210000",
+"name": "颅内储液装置置入 费",
+"unit": "次",
+"price": 2182.0,
+"note": "通过各种方式在颅 内或椎管内置入储 液装置及管路，并于 皮下置入储液囊。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000210001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000220000",
+"name": "颅内储液装置取出 费",
+"unit": "次",
+"price": 789.0,
+"note": "通过各种方式将置 入的储液装置及管 路取出。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000220001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000230000",
+"name": "颅内储液装置换管 费",
+"unit": "次",
+"price": 1282.0,
+"note": "通过各种方式更换 置入的储液装置及 管路。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000230001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000240000",
+"name": "开颅颅内减压费",
+"unit": "次",
+"price": 3036.0,
+"note": "通过手术去除部分 颅骨、脑组织或其他 病变部位，降低颅内 压。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000240001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000250000",
+"name": "颅内病变切除费 （常规）",
+"unit": "次",
+"price": 4667.0,
+"note": "通过去除、离断、毁 损等手术方式治疗 颅内病变。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000250001",
+"name": "颅内病变切除费 （常规）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000260000",
+"name": "颅内病变切除费 （复杂）",
+"unit": "次",
+"price": 5128.0,
+"note": "通过去除、离断、毁 损等手术方式治疗 复杂颅内病变。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000260001",
+"name": "颅内病变切除费 （复杂）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000270000",
+"name": "颅底病变切除费 （常规）",
+"unit": "次",
+"price": 5973.0,
+"note": "通过手术切除或清 除颅底病变。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000270001",
+"name": "颅底病变切除费 （常规）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000280000",
+"name": "颅底病变切除费 （复杂）",
+"unit": "次",
+"price": 7145.0,
+"note": "通过手术切除或清 除颅底的复杂病变。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000280001",
+"name": "颅底病变切除费 （复杂）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000290000",
+"name": "颅骨病变切除费",
+"unit": "次",
+"price": 1584.0,
+"note": "通过手术切除异常 增殖的颅骨组织，修 复颅骨结构。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000290001",
+"name": "颅骨病变切除费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000300000",
+"name": "颅骨修复费",
+"unit": "次",
+"price": 2144.0,
+"note": "通过手术修复外伤、 畸形、感染等多种情 况导致的颅骨缺损。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000300001",
+"name": "颅骨修复费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000310000",
+"name": "颅骨重建费",
+"unit": "次",
+"price": 2162.0,
+"note": "通过手术重建颅骨 形态。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000310001",
+"name": "颅骨重建费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000320000",
+"name": "颅底重建费",
+"unit": "次",
+"price": 4295.0,
+"note": "通过手术借助自体 组织或人工支撑结 构修补破损硬膜替 代缺损骨质，重建颅 底结构。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000320100",
+"name": "颅底重建费-脑脊 液漏修补（扩展）",
+"unit": "次",
+"price": 4295.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000320001",
+"name": "颅底重建费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000330000",
+"name": "脑室造瘘费",
+"unit": "",
+"price": 3236.0,
+"note": "通过手术对脑室的 梗阻、积液、出血等 情形进行开窗造瘘。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000330100",
+"name": "脑室造瘘费-终板 造瘘（扩展）",
+"unit": "",
+"price": 3236.0,
+"note": "造瘘 口",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000331100",
+"name": "脑室造瘘费-透明 隔造瘘（扩展）",
+"unit": "",
+"price": 3236.0,
+"note": "造瘘 口",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000330001",
+"name": "脑室造瘘费-儿童 （加收）",
+"unit": "",
+"price": null,
+"note": "造瘘 口",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000340000",
+"name": "脑脊膜膨出修补费",
+"unit": "次",
+"price": 2794.0,
+"note": "通过手术修补脑脊 膜膨出、脑组织膨 出、脊髓组织膨出及 周围神经根膨出等 各种类型的脑脊膜 膨出症。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000340001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000350000",
+"name": "颅内动脉瘤夹闭成 形费",
+"unit": "次",
+"price": 5090.0,
+"note": "通过手术夹闭、包裹 动脉瘤，并成形或孤 立。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000350011",
+"name": "形费-大型动脉瘤",
+"unit": "次",
+"price": 8.0,
+"note": "% 8% 8% 8% 8%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000350021",
+"name": "形费-破裂动脉瘤",
+"unit": "次",
+"price": 11.0,
+"note": "% 11% 11% 11% 11%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000350001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000360000",
+"name": "颅内外动脉搭桥费",
+"unit": "次",
+"price": 5243.0,
+"note": "通过颅内外血管建 立通路。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000360011",
+"name": "-移植血管搭桥（加",
+"unit": "次",
+"price": 50.0,
+"note": "% 50% 50% 50% 50%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000360001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000370000",
+"name": "颅内血管重建费",
+"unit": "次",
+"price": 5323.0,
+"note": "通过自体血管或人 工血管重建颅内血 管。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000370001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013101000030000",
+"name": "脑脊液分流调控费",
+"unit": "次",
+"price": 50.0,
+"note": "通过体外控制装置 调整分流管阀门压 力参数。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000380000",
+"name": "脑脊液分流装置置 入费",
+"unit": "次",
+"price": 2742.0,
+"note": "通过各种方式置入 脑脊液分流装置。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000380100",
+"name": "脑脊液分流装置置 入费-腰大池腹腔 分流（扩展）",
+"unit": "次",
+"price": 2742.0,
+"note": "丙类",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000380001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000390000",
+"name": "脑脊液分流装置取 出费",
+"unit": "次",
+"price": 1120.0,
+"note": "通过各种方式将置 入的分流装置取出。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000390001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000400000",
+"name": "颅内压监测探头置 入费",
+"unit": "次",
+"price": 505.0,
+"note": "通过各种方式置入 颅内压监测探头。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000400001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000410000",
+"name": "颅内压监测探头取 出费",
+"unit": "次",
+"price": 505.0,
+"note": "通过各种方式将置 入的颅内压监测探 头取出。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000410001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013101000040000",
+"name": "神经刺激器适配费",
+"unit": "次",
+"price": 137.0,
+"note": "对已置入的神经刺 激器进行程控测试。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000420000",
+"name": "椎管内切开引流费",
+"unit": "次",
+"price": 2358.0,
+"note": "通过手术切开椎管 内脓肿、血肿等进行 引流。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000420001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000430000",
+"name": "脊髓内引流费",
+"unit": "次",
+"price": 1713.0,
+"note": "通过手术引流脊髓 内积液。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000430001",
+"name": "脊髓内引流费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000440000",
+"name": "髓内病变切除费 （常规）",
+"unit": "次",
+"price": 2994.0,
+"note": "通过手术切除脊髓 内病变。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000440001",
+"name": "髓内病变切除费 （常规）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000450000",
+"name": "髓内病变切除费 （复杂）",
+"unit": "次",
+"price": 3251.0,
+"note": "通过手术切除脊髓 内复杂病变。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000450001",
+"name": "髓内病变切除费 （复杂）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000460000",
+"name": "髓外病变切除费 （常规）",
+"unit": "次",
+"price": 2973.0,
+"note": "通过手术切除脊髓 外病变。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000460001",
+"name": "髓外病变切除费 （常规）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000470000",
+"name": "髓外病变切除费 （复杂）",
+"unit": "次",
+"price": 3568.0,
+"note": "通过手术切除脊髓 外复杂病变。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000470001",
+"name": "髓外病变切除费 （复杂）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000480000",
+"name": "颈动脉内/外膜剥 脱费",
+"unit": "次",
+"price": 4224.0,
+"note": "通过手术切除颈动 脉内膜或外膜。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000480001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000490000",
+"name": "椎动脉内/外膜剥 脱费",
+"unit": "次",
+"price": 3528.0,
+"note": "通过手术切除椎动 脉内膜或外膜。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000490001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000500000",
+"name": "颞肌颞浅动脉贴敷 费",
+"unit": "次",
+"price": 3832.0,
+"note": "通过颅外血供丰富 的肌肉等组织，帖敷 于脑组织表面。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000500001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000510000",
+"name": "颈部动脉结扎费",
+"unit": "次",
+"price": 1713.0,
+"note": "通过手术结扎颈部 动脉。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000510001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013101000050000",
+"name": "神经阻滞治疗费",
+"unit": "次",
+"price": 45.0,
+"note": "通过物理压迫或化 学毁损的方式阻断 神经传递信号。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013101000050001",
+"name": "神经阻滞治疗费- 三叉神经节（加收）",
+"unit": "次",
+"price": 421.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000520000",
+"name": "颅神经切断费",
+"unit": "次",
+"price": 1822.0,
+"note": "通过手术全部或部 分切除颅神经。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000520001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000530000",
+"name": "脊髓及脊神经切断 费",
+"unit": "次",
+"price": 2465.0,
+"note": "通过手术切断部分 脊髓和（或）脊神经。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000530001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000540000",
+"name": "内脏神经切断费",
+"unit": "次",
+"price": 2963.0,
+"note": "通过手术全部或部 分切除内脏神经。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000540001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000550000",
+"name": "周围神经切断费",
+"unit": "次",
+"price": 1387.0,
+"note": "通过手术全部或部 分切除周围神经。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000550001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000560000",
+"name": "颅神经松解费",
+"unit": "次",
+"price": 4295.0,
+"note": "通过手术松解颅神 经粘连。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000560001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000570000",
+"name": "脊髓及神经根松解 费",
+"unit": "次",
+"price": 3041.0,
+"note": "通过手术松解脊髓 及神经根粘连。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000570001",
+"name": "% 20% 20% 20% 20%",
+"unit": "",
+"price": 20.0,
+"note": "",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000580000",
+"name": "内脏神经松解费",
+"unit": "次",
+"price": 3267.0,
+"note": "通过手术松解内脏 神经粘连。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000580001",
+"name": "内脏神经松解费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000590000",
+"name": "周围神经松解费",
+"unit": "次",
+"price": 2486.0,
+"note": "通过手术松解周围 神经粘连。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000590001",
+"name": "周围神经松解费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000600000",
+"name": "颅神经修复吻合费",
+"unit": "",
+"price": 2744.0,
+"note": "通过手术将颅神经 断端与自身或其它 神经吻合。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000600001",
+"name": "颅神经修复吻合费 -儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每根 神经",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000610000",
+"name": "周围神经修复吻合 费",
+"unit": "",
+"price": 1996.0,
+"note": "通过手术将周围神 经断端与自身或其 它神经吻合。",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "013302000610001",
+"name": "周围神经修复吻合 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "每根 神经",
+"category": "target=\"_blank\">附件4-"
+},
+{
+"code": "012408000020000",
+"name": "心电监测费",
+"unit": "小时",
+"price": 8.0,
+"note": "实时监测患者心率、心 律、心电波形等，必要 时监测呼吸频率、呼吸 波形、血压、血氧饱和 度等参数。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000020100",
+"name": "心电监测费-遥测心 电监测（扩展）",
+"unit": "小时",
+"price": 8.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000030000",
+"name": "常规心电图检查费",
+"unit": "次",
+"price": 37.0,
+"note": "通过心电图机体表采 集十二导联及以下心 电数据。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000030001",
+"name": "常规心电图检查费- 十二导联以上（加 收）",
+"unit": "次",
+"price": 5.0,
+"note": "",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000030011",
+"name": "常规心电图检查费- 心脏晚电位检查（加 收）",
+"unit": "次",
+"price": 13.0,
+"note": "",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000030100",
+"name": "常规心电图检查费- 心电向量图（扩展）",
+"unit": "次",
+"price": 37.0,
+"note": "甲类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000031100",
+"name": "常规心电图检查费- 频谱心电图（扩展）",
+"unit": "次",
+"price": 37.0,
+"note": "甲类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000040000",
+"name": "心率变异性分析检 查费",
+"unit": "次",
+"price": 54.0,
+"note": "通过连续记录心电图 数据分析心率变化情 况。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000050000",
+"name": "心电图负荷检查费",
+"unit": "次",
+"price": 220.0,
+"note": "通过各类运动负荷或 药物诱导试验等方式， 对比监测心电和血压 变化，协助诊断疾病。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000060000",
+"name": "动态心电图检查费",
+"unit": "日",
+"price": 154.0,
+"note": "通过获取连续的心电 图监测数据，协助诊断 疾病。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000070000",
+"name": "心腔内超声心动图 检查费",
+"unit": "次",
+"price": 373.0,
+"note": "通过将超声探头置于 心腔内部，观察心脏各 个腔室情况。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000010000",
+"name": "经食管心脏调搏费",
+"unit": "次",
+"price": 102.0,
+"note": "通过食管电极对左心 房或邻近心脏组织进 行电刺激，进行电生理 评估或终止室上速。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000020000",
+"name": "经食管心脏起搏费",
+"unit": "次",
+"price": 102.0,
+"note": "通过食管电极对左心 房或邻近心脏组织进 行电刺激，进行临时起 搏。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000080000",
+"name": "心腔三维标测费",
+"unit": "次",
+"price": 1049.0,
+"note": "通过动脉、静脉或心包 置入三维标测电极，利 用三维重建技术获取 心腔三维结构。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000090000",
+"name": "直立倾斜检查费",
+"unit": "次",
+"price": 150.0,
+"note": "通过改变体位，监测患 者心率、血压和神智的 变化，协助诊断疾病。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000100000",
+"name": "6分钟步行检查费",
+"unit": "次",
+"price": 40.0,
+"note": "通过步行速度评估患 者心脏功能及运动耐 力。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000110000",
+"name": "无创动态血压监测 费",
+"unit": "日",
+"price": 180.0,
+"note": "通过无创的方式连续 监测患者血压，获取24 小时中多次血压监测 数据。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000120000",
+"name": "无创肢体动脉检查 费",
+"unit": "次",
+"price": 60.0,
+"note": "通过无创的方式评估 外周动脉病变情况。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000030000",
+"name": "心脏电除颤/电复律 费",
+"unit": "次",
+"price": 73.0,
+"note": "通过体外直流电除颤/ 电复律以改变心律。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000130000",
+"name": "连续无创容积变异 指数监测费",
+"unit": "小时",
+"price": 6.0,
+"note": "通过无创方式连续监 测评估患者的血容量 状态和液体反应性。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000140000",
+"name": "有创血流动力学监 测费",
+"unit": "小时",
+"price": 20.0,
+"note": "通过侵入性的方式测 量血流动力学参数指 标。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000150000",
+"name": "无创血流动力学检 查费",
+"unit": "项",
+"price": 16.0,
+"note": "通过非侵入性的各种 检查方法测量血流动 力学参数指标。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000040000",
+"name": "体外反搏治疗费",
+"unit": "次",
+"price": 80.0,
+"note": "通过球囊使主动脉内 收缩期血压降低和舒 张期血压增高。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000010000",
+"name": "心脏植入式装置适 配费",
+"unit": "次",
+"price": 48.0,
+"note": "对已置入的心脏植入 式电子装置进行程控 测试。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000010100",
+"name": "心脏植入式装置适 配费-远程适配（扩 展）",
+"unit": "次",
+"price": 48.0,
+"note": "1.需在检查或手术治疗 前后分别调整的按一次 费用收取。 2.植入手术后的初次调 试不得收取费用。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000190000",
+"name": "冠状动脉造影费",
+"unit": "次",
+"price": 1925.0,
+"note": "通过介入的方式对冠 状动脉进行检查。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000190001",
+"name": "0%",
+"unit": "",
+"price": 2.0,
+"note": "20% 20% 20% 2",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000190011",
+"name": "冠状动脉造影费-桥 血管造影（加收）",
+"unit": "次",
+"price": null,
+"note": "26%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000190021",
+"name": "冠状动脉造影费-左 心室造影（加收）",
+"unit": "次",
+"price": null,
+"note": "24%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000200000",
+"name": "冠状动脉腔内影像 学检查费",
+"unit": "次",
+"price": 1607.0,
+"note": "在冠状动脉造影基础 上进行腔内影像学检 查。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000210000",
+"name": "冠状动脉血流储备 功能检查费",
+"unit": "次",
+"price": 500.0,
+"note": "在冠状动脉造影基础 上进行血流储备功能 检查。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000220000",
+"name": "冠状动脉微循环阻 力检查费",
+"unit": "次",
+"price": 499.0,
+"note": "在冠状动脉造影基础 上进行微循环阻力检 查。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000030000",
+"name": "冠状动脉支架置入 费",
+"unit": "",
+"price": 4340.0,
+"note": "通过支架扩张冠状动 脉。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000030001",
+"name": "冠状动脉支架置入 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "血管",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000040000",
+"name": "冠状动脉球囊扩张 费",
+"unit": "",
+"price": 3510.0,
+"note": "通过球囊扩张冠状动 脉。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000040001",
+"name": "冠状动脉球囊扩张 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "血管",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000050000",
+"name": "冠状动脉慢性完全 闭塞血管逆向再通 治疗费",
+"unit": "",
+"price": 3690.0,
+"note": "通过血管闭塞端近段 及远端两端操作疏通 血管。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000050001",
+"name": "冠状动脉慢性完全 闭塞血管逆向再通 治疗费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "血管",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000060000",
+"name": "冠状动脉腔内减容 费",
+"unit": "",
+"price": 3153.0,
+"note": "通过激光、旋切、旋磨、 振波、血栓抽吸等各种 物理或机械方式消除 斑块或血栓。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000060001",
+"name": "冠状动脉腔内减容 费-儿童（加收）",
+"unit": "",
+"price": null,
+"note": "血管",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000070000",
+"name": "冠状动脉溶栓费",
+"unit": "次",
+"price": 1190.0,
+"note": "通过介入方式对冠状 动脉进行溶栓治疗。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000070001",
+"name": "冠状动脉溶栓费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000050000",
+"name": "主动脉内球囊反搏 安装费",
+"unit": "次",
+"price": 1805.0,
+"note": "安装并运行球囊反搏 设备。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000060000",
+"name": "主动脉内球囊反搏 取出费",
+"unit": "次",
+"price": 293.0,
+"note": "停止并撤除球囊反搏 设备。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000160000",
+"name": "主动脉内球囊反搏 运行监测费",
+"unit": "小时",
+"price": 27.0,
+"note": "持续监测患者的反搏 压及心功能，根据情况 进行实时调整。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000230000",
+"name": "右心导管检查费",
+"unit": "次",
+"price": 1200.0,
+"note": "通过导管检查测量中 心静脉压、右心室压、 心输出量、肺动脉压等 指标。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000230001",
+"name": "右心导管检查费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000240000",
+"name": "左心导管检查费",
+"unit": "次",
+"price": 1200.0,
+"note": "通过导管检查测量主 动脉压、左心室压等指 标。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000240001",
+"name": "左心导管检查费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000080000",
+"name": "主动脉瓣成形费（介 入）",
+"unit": "次",
+"price": 2954.0,
+"note": "通过介入的方式治疗 主动脉瓣瓣膜狭窄或 关闭不全。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000080001",
+"name": "主动脉瓣成形费（介 入）-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000080011",
+"name": "主动脉瓣成形费（介 入）-瓣中瓣/环中瓣 修复（加收）",
+"unit": "次",
+"price": null,
+"note": "30%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000080100",
+"name": "主动脉瓣成形费（介 入）-肺动脉瓣成形 （介入）（扩展）",
+"unit": "次",
+"price": 2954.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000090000",
+"name": "二尖瓣成形费（介 入）",
+"unit": "次",
+"price": 2954.0,
+"note": "通过介入的方式治疗 二尖瓣瓣膜狭窄或关 闭不全。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000090001",
+"name": "二尖瓣成形费（介 入）-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000090011",
+"name": "二尖瓣成形费（介 入）-瓣中瓣/环中瓣 修复（加收）",
+"unit": "次",
+"price": null,
+"note": "30%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000090100",
+"name": "二尖瓣成形费（介 入）-三尖瓣成形（介 入）（扩展）",
+"unit": "次",
+"price": 2954.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000091100",
+"name": "二尖瓣成形费（介 入）-缘对缘修复（扩 展）",
+"unit": "次",
+"price": 2954.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000100000",
+"name": "主动脉瓣置换费（介 入）",
+"unit": "次",
+"price": 5240.0,
+"note": "通过介入的方式用人 工瓣膜替换病变瓣膜。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000100001",
+"name": "主动脉瓣置换费（介 入）-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000100011",
+"name": "主动脉瓣置换费（介 入）-瓣中瓣/环中瓣 修复（加收）",
+"unit": "次",
+"price": null,
+"note": "30%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000100100",
+"name": "主动脉瓣置换费（介 入）-肺动脉瓣置换 （介入）（扩展）",
+"unit": "次",
+"price": 5240.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000110000",
+"name": "二尖瓣置换费（介 入）",
+"unit": "次",
+"price": 5505.0,
+"note": "通过介入的方式用人 工瓣膜替换病变瓣膜。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000110001",
+"name": "二尖瓣置换费（介 入）-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000110011",
+"name": "二尖瓣置换费（介 入）-瓣中瓣/环中瓣 修复（加收）",
+"unit": "次",
+"price": null,
+"note": "30%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000110100",
+"name": "二尖瓣置换费（介 入）-三尖瓣置换（介 入）（扩展）",
+"unit": "次",
+"price": 5505.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000120000",
+"name": "结构性心脏病封堵 费（常规）",
+"unit": "次",
+"price": 2364.0,
+"note": "通过介入的方式治疗 结构性心脏病。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000120001",
+"name": "结构性心脏病封堵 费（常规）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000130000",
+"name": "结构性心脏病封堵 费（复杂）",
+"unit": "次",
+"price": 3315.0,
+"note": "通过介入的方式治疗 复杂结构性心脏病。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000130001",
+"name": "结构性心脏病封堵 费（复杂）-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000140000",
+"name": "房间隔分流费",
+"unit": "次",
+"price": 1802.0,
+"note": "通过穿刺、消融、介入 等方式制造房间隔交 通。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000140001",
+"name": "房间隔分流费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000150000",
+"name": "肥厚型心肌病消融 费",
+"unit": "次",
+"price": 3558.0,
+"note": "通过介入的方式消融 肥厚的室间隔。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000150001",
+"name": "肥厚型心肌病消融 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000160000",
+"name": "心律失常消融费（常 规）",
+"unit": "次",
+"price": 2600.0,
+"note": "通过介入的方式消融 心律失常病灶。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000160001",
+"name": "心律失常消融费（常 规）-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000170000",
+"name": "心律失常消融费（复 杂）",
+"unit": "次",
+"price": 4036.0,
+"note": "通过介入的方式消融 复杂心律失常病灶。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000170001",
+"name": "心律失常消融费（复 杂）-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000180000",
+"name": "肾动脉去神经费",
+"unit": "次",
+"price": 3453.0,
+"note": "通过介入的方式消融 肾交感神经。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000180001",
+"name": "肾动脉去神经费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000190000",
+"name": "肺动脉去神经费",
+"unit": "次",
+"price": 3353.0,
+"note": "通过介入的方式消融 肺交感神经。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000190001",
+"name": "肺动脉去神经费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000250000",
+"name": "有创心内电生理检 查费",
+"unit": "次",
+"price": 720.0,
+"note": "通过介入的方式诱发 和诊断心律失常以及 验证导管消融有效性。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000250001",
+"name": "有创心内电生理检 查费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000200000",
+"name": "植入式心电监测器 安装费",
+"unit": "次",
+"price": 700.0,
+"note": "通过皮下植入心电监 测器，监测患者心电活 动。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000200001",
+"name": "植入式心电监测器 安装费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000210000",
+"name": "植入式心电监测器 取出费",
+"unit": "次",
+"price": 105.0,
+"note": "通过手术取出植入式 心电监测器。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000210001",
+"name": "植入式心电监测器 取出费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000220000",
+"name": "永久起搏器安装费",
+"unit": "次",
+"price": 2134.0,
+"note": "通过介入的方式安装 单腔、双腔或无导线永 久起搏器。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000220001",
+"name": "永久起搏器安装费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000220011",
+"name": "永久起搏器安装费- 三腔起搏器/除颤器 安装（加收）",
+"unit": "次",
+"price": null,
+"note": "45%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000220100",
+"name": "永久起搏器安装费- 植入式心脏复律除 颤器安装（扩展）",
+"unit": "次",
+"price": 2134.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000221100",
+"name": "永久起搏器安装费- 植入式心脏收缩力 调节器安装（扩展）",
+"unit": "次",
+"price": 2134.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000230000",
+"name": "永久起搏器电极取 出费",
+"unit": "次",
+"price": 2134.0,
+"note": "通过介入的方式取出 原永久起搏器起搏电 极导线。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000230001",
+"name": "永久起搏器电极取 出费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000230011",
+"name": "永久起搏器电极取 出费-结扎包埋（加 收）",
+"unit": "次",
+"price": null,
+"note": "28%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000230021",
+"name": "永久起搏器电极取 出费-导线调整（减 收）",
+"unit": "次",
+"price": null,
+"note": "36%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000230100",
+"name": "永久起搏器电极取 出费-植入式心脏复 律除颤器电极取出 （扩展）",
+"unit": "次",
+"price": 2134.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000231100",
+"name": "永久起搏器电极取 出费-植入式心脏收 缩力调节器电极取 出（扩展）",
+"unit": "次",
+"price": 2134.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000240000",
+"name": "永久起搏器更换费",
+"unit": "次",
+"price": 1220.0,
+"note": "通过介入的方式取出 原起搏器，更换新的起 搏器。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000240001",
+"name": "永久起搏器更换费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000240100",
+"name": "永久起搏器更换费- 植入式心脏复律除 颤器更换（扩展）",
+"unit": "次",
+"price": 1220.0,
+"note": "若为器械升级手术应按 照相应器械的安装费收 取。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000241100",
+"name": "永久起搏器更换费- 植入式心脏收缩力 调节器更换（扩展）",
+"unit": "次",
+"price": 1220.0,
+"note": "若为器械升级手术应按 照相应器械的安装费收 取。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000250000",
+"name": "永久起搏器取出费",
+"unit": "次",
+"price": 725.0,
+"note": "通过介入的方式取出 原起搏器及导线。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000250001",
+"name": "永久起搏器取出费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000250011",
+"name": "永久起搏器取出费- 囊袋清创（加收）",
+"unit": "次",
+"price": null,
+"note": "26%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000250100",
+"name": "永久起搏器取出费- 植入式心脏复律除 颤器取出（扩展）",
+"unit": "次",
+"price": 725.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000251100",
+"name": "永久起搏器取出费- 植入式心脏收缩力 调节器取出（扩展）",
+"unit": "次",
+"price": 725.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000260000",
+"name": "心外膜永久起搏器 植入费",
+"unit": "次",
+"price": 1498.0,
+"note": "通过手术的方式安装 心外膜永久起搏器",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000260001",
+"name": "心外膜永久起搏器 植入费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000270000",
+"name": "临时起搏器安装费",
+"unit": "次",
+"price": 513.0,
+"note": "通过介入方式安装并 运行临时起搏器。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000270001",
+"name": "临时起搏器安装费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000280000",
+"name": "临时起搏器取出费",
+"unit": "次",
+"price": 69.0,
+"note": "停止并撤除临时起搏 器。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000280001",
+"name": "临时起搏器取出费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000070000",
+"name": "临时起搏器运行监 测费",
+"unit": "小时",
+"price": 2.0,
+"note": "对临时起搏器参数的 调整，持续提供临时性 心脏起搏。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000290000",
+"name": "体外循环转流费",
+"unit": "小时",
+"price": 1088.0,
+"note": "通过设备在手术中建 立替代循环的体外系 统，维持血液循环。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000290001",
+"name": "体外循环转流费-儿 童（加收）",
+"unit": "小时",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000290011",
+"name": "体外循环转流费-微 创体外循环转流（加 收）",
+"unit": "小时",
+"price": null,
+"note": "1.本项目中的“微创体外 循环转流”指：因手术需 要开展的负压辅助静脉 引流技术。 2.一次需多小时转流治 疗的，第2小时按50% 计收，第3小时起按25% 计收，4 小时以上不再计 费。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000300000",
+"name": "备体外循环费",
+"unit": "次",
+"price": 401.0,
+"note": "在具有风险的非体外 循环手术期间，备齐紧 急体外循环所需用品， 做好启动体外循环的 准备。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000300001",
+"name": "备体外循环费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000080000",
+"name": "体外人工膜肺安装 费",
+"unit": "次",
+"price": 1725.0,
+"note": "通过安装人工体外膜 肺，替代或辅助肺循 环，实现气体交换。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000080001",
+"name": "体外人工膜肺安装 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000080100",
+"name": "体外人工膜肺安装 费-体外循环辅助装 置安装（扩展）",
+"unit": "次",
+"price": 1725.0,
+"note": "本项目中的“体外循环辅 助装置”指：通过各种原 理进行短期心室循环的 装置。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000090000",
+"name": "体外人工膜肺撤除 费",
+"unit": "次",
+"price": 1107.0,
+"note": "撤除体外膜肺。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000090001",
+"name": "体外人工膜肺撤除 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000090100",
+"name": "体外人工膜肺撤除 费-体外循环辅助装 置撤除（扩展）",
+"unit": "次",
+"price": 1107.0,
+"note": "本项目中的“体外循环辅 助装置”指：通过各种原 理进行短期心室循环的 装置。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000170000",
+"name": "体外人工膜肺运行 监测费",
+"unit": "小时",
+"price": 102.0,
+"note": "在体外人工膜肺运行 过程中进行人工膜肺 设备运行监测。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000170100",
+"name": "体外人工膜肺运行 监测费-体外循环辅 助装置运行监测（扩 展）",
+"unit": "小时",
+"price": 102.0,
+"note": "本项目中的“体外循环辅 助装置”指：通过各种原 理进行短期心室循环的 装置。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000100000",
+"name": "体外人工膜肺置换 费",
+"unit": "次",
+"price": 980.0,
+"note": "通过对膜肺、血泵等组 件进行更换。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000100001",
+"name": "体外人工膜肺置换 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013107000100100",
+"name": "体外人工膜肺置换 费-体外循环辅助装 置置换（扩展）",
+"unit": "次",
+"price": 980.0,
+"note": "本项目中的“体外循环辅 助装置”指：通过各种原 理进行短期心室循环的 装置。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000010000",
+"name": "心室辅助装置植入 费",
+"unit": "次",
+"price": 6317.0,
+"note": "通过手术植入心室辅 助装置，进行过渡性或 长期机械循环支持。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000010001",
+"name": "心室辅助装置植入 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000010011",
+"name": "心室辅助装置植入 费-再次手术（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000020000",
+"name": "心室辅助装置取出 费",
+"unit": "次",
+"price": 3969.0,
+"note": "通过手术取出心室辅 助装置。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000020001",
+"name": "心室辅助装置取出 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "012408000180000",
+"name": "术中血管桥流量测 定费",
+"unit": "次",
+"price": 533.0,
+"note": "通过测量手术中桥血 管的血流量，评估血管 堵塞程度。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000310000",
+"name": "冠状动脉旁路移植 费",
+"unit": "次",
+"price": 7983.0,
+"note": "通过人工血管或生物 血管，连接狭窄冠状动 脉的远端和主动脉。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000310001",
+"name": "冠状动脉旁路移植 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000310011",
+"name": "冠状动脉旁路移植 费-微创手术（加收）",
+"unit": "次",
+"price": null,
+"note": "15%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000310021",
+"name": "冠状动脉旁路移植 费-再次手术（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000310031",
+"name": "冠状动脉旁路移植 费-每使用一支动脉 桥（加收）",
+"unit": "次",
+"price": null,
+"note": "次指每支吻合血管。每增 加一根血管按25%加收， 加收最高不超过100%。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000310041",
+"name": "冠状动脉旁路移植 费-冠状动脉内膜剥 脱（加收）",
+"unit": "次",
+"price": null,
+"note": "次指每支吻合血管。每增 加一根血管按25%加收， 加收最高不超过100%。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000320000",
+"name": "腔静脉右心房搭桥 费",
+"unit": "次",
+"price": 4865.0,
+"note": "通过手术建立上腔静 脉/下腔静脉与右心房 之间的血流通路。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000320001",
+"name": "腔静脉右心房搭桥 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000330000",
+"name": "冠状动脉肌桥松解 费",
+"unit": "次",
+"price": 4565.0,
+"note": "通过切除部分心肌组 织，减少对冠状动脉的 压迫。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000330001",
+"name": "冠状动脉肌桥松解 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "不与“冠状动脉旁路移植 费”同时收取。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000340000",
+"name": "室壁瘤手术费",
+"unit": "次",
+"price": 6464.0,
+"note": "通过各种手术方式修 复室壁瘤体。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000340001",
+"name": "室壁瘤手术费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000340011",
+"name": "室壁瘤手术费-室间 隔穿孔修补（加收）",
+"unit": "次",
+"price": null,
+"note": "25%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000340021",
+"name": "室壁瘤手术费-左室 成形（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000350000",
+"name": "心包剥脱费",
+"unit": "次",
+"price": 4051.0,
+"note": "通过手术对缩窄性心 包炎进行心包剥脱。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000350001",
+"name": "心包剥脱费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000360000",
+"name": "心脏血栓清除费",
+"unit": "次",
+"price": 4771.0,
+"note": "通过手术对心房/心室 血栓进行清除治疗。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000360001",
+"name": "心脏血栓清除费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000370000",
+"name": "心包开窗引流费",
+"unit": "次",
+"price": 1829.0,
+"note": "通过手术对心包进行 开窗及引流。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000370001",
+"name": "心包开窗引流费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000380000",
+"name": "心包肿瘤切除费",
+"unit": "次",
+"price": 4166.0,
+"note": "通过手术对心包的肿 瘤进行切除。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000380001",
+"name": "心包肿瘤切除费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000380011",
+"name": "心包肿瘤切除费-恶 性肿瘤（加收）",
+"unit": "次",
+"price": null,
+"note": "22%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000390000",
+"name": "心脏肿瘤切除费",
+"unit": "次",
+"price": 5230.0,
+"note": "通过手术对心脏的肿 瘤进行切除。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000390001",
+"name": "心脏肿瘤切除费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000390011",
+"name": "心脏肿瘤切除费-恶 性肿瘤（加收）",
+"unit": "次",
+"price": null,
+"note": "18%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000400000",
+"name": "心内异物取出费",
+"unit": "次",
+"price": 3379.0,
+"note": "通过手术取出心脏内 的异物或植入物。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000400001",
+"name": "心内异物取出费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000410000",
+"name": "心脏破损修补费",
+"unit": "次",
+"price": 3379.0,
+"note": "通过手术对破损心脏 进行修补。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000410001",
+"name": "心脏破损修补费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000420000",
+"name": "开胸心脏挤压费",
+"unit": "次",
+"price": 793.0,
+"note": "通过手术对心脏进行 挤压。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000420001",
+"name": "开胸心脏挤压费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000430000",
+"name": "室间隔部分心肌切 除费",
+"unit": "次",
+"price": 8571.0,
+"note": "通过手术对原发性或 继发性肥厚室间隔进 行切除。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000430001",
+"name": "室间隔部分心肌切 除费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000440000",
+"name": "心耳闭合费",
+"unit": "次",
+"price": 3095.0,
+"note": "通过手术对左心耳进 行闭合。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000440001",
+"name": "心耳闭合费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000440011",
+"name": "心耳闭合费-微创手 术（加收）",
+"unit": "次",
+"price": null,
+"note": "15%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000450000",
+"name": "心脏直视消融费",
+"unit": "次",
+"price": 7636.0,
+"note": "通过手术的方式消融 心律失常病灶。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000450001",
+"name": "心脏直视消融费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000450011",
+"name": "心脏直视消融费-微 创手术（加收）",
+"unit": "次",
+"price": null,
+"note": "15%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000460000",
+"name": "法洛四联症矫治费",
+"unit": "次",
+"price": 6635.0,
+"note": "通过手术对法洛四联 症患者进行治疗。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000460001",
+"name": "法洛四联症矫治费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000470000",
+"name": "房间隔缺损修补费",
+"unit": "次",
+"price": 5263.0,
+"note": "通过手术对缺损房间 隔进行修补。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000470001",
+"name": "房间隔缺损修补费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000470011",
+"name": "房间隔缺损修补费- 微创手术（加收）",
+"unit": "次",
+"price": null,
+"note": "15%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000480000",
+"name": "房间隔造口/房间隔 缺损扩大费",
+"unit": "次",
+"price": 6908.0,
+"note": "通过手术建立或扩大 左心房与右心房之间 的通道。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000480001",
+"name": "房间隔造口/房间隔 缺损扩大费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000490000",
+"name": "室间隔缺损修补费",
+"unit": "次",
+"price": 6272.0,
+"note": "通过手术对缺损室间 隔进行修补。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000490001",
+"name": "室间隔缺损修补费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000490011",
+"name": "室间隔缺损修补费- 微创手术（加收）",
+"unit": "次",
+"price": null,
+"note": "15%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000500000",
+"name": "部分型心内膜垫缺 损矫治费",
+"unit": "次",
+"price": 4922.0,
+"note": "通过手术对部分缺损 的心内膜垫进行修补。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000500001",
+"name": "部分型心内膜垫缺 损矫治费-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000500100",
+"name": "部分型心内膜垫缺 损矫治费-过渡性心 内膜垫缺损矫治（扩 展）",
+"unit": "次",
+"price": 4922.0,
+"note": "乙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000510000",
+"name": "完全型心内膜垫缺 损矫治费",
+"unit": "次",
+"price": 4922.0,
+"note": "通过手术对完全缺损 的心内膜垫进行修补。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000510001",
+"name": "完全型心内膜垫缺 损矫治费-儿童（加 收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000520000",
+"name": "动脉导管闭合费",
+"unit": "次",
+"price": 3189.0,
+"note": "通过手术闭合动脉导 管开口。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000520001",
+"name": "动脉导管闭合费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000530000",
+"name": "左心发育不良综合 征分期手术费",
+"unit": "次",
+"price": 7993.0,
+"note": "通过手术对存在左心 发育不良综合征的患 者进行分期手术。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000530001",
+"name": "左心发育不良综合 征分期手术费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000540000",
+"name": "左心发育不良综合 征双心室修复费",
+"unit": "次",
+"price": 8425.0,
+"note": "通过手术对存在左心 发育不良综合征的患 者进行双侧心室修复。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000540001",
+"name": "左心发育不良综合 征双心室修复费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000550000",
+"name": "右室流出道疏通费",
+"unit": "次",
+"price": 4975.0,
+"note": "通过手术对右心室流 出道梗阻进行疏通。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000550001",
+"name": "右室流出道疏通费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000550100",
+"name": "右室流出道疏通费- 右室双腔心矫治术 （扩展）",
+"unit": "次",
+"price": 4975.0,
+"note": "丙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000560000",
+"name": "右心室双出口矫治 费",
+"unit": "次",
+"price": 7554.0,
+"note": "通过手术对存在双出 口畸形的右心室进行 治疗。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000560001",
+"name": "右心室双出口矫治 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000570000",
+"name": "心房调转费",
+"unit": "次",
+"price": 7250.0,
+"note": "通过手术对大动脉转 位畸形进行矫正。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000570001",
+"name": "心房调转费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000580000",
+"name": "三房心矫治费",
+"unit": "次",
+"price": 4922.0,
+"note": "通过手术对三房心畸 形进行矫正。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000580001",
+"name": "三房心矫治费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000590000",
+"name": "主动脉瓣成形费",
+"unit": "次",
+"price": 6684.0,
+"note": "通过手术对主动脉瓣 瓣膜进行修补。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000590001",
+"name": "主动脉瓣成形费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000600000",
+"name": "二尖瓣成形费",
+"unit": "次",
+"price": 6839.0,
+"note": "通过手术对二尖瓣瓣 膜进行修补。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000600001",
+"name": "二尖瓣成形费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000600011",
+"name": "二尖瓣成形费-微创 手术（加收）",
+"unit": "次",
+"price": null,
+"note": "15%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000610000",
+"name": "三尖瓣成形费",
+"unit": "次",
+"price": 5114.0,
+"note": "通过手术对三尖瓣瓣 膜进行修补。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000610001",
+"name": "三尖瓣成形费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000610011",
+"name": "三尖瓣成形费-微创 手术（加收）",
+"unit": "次",
+"price": null,
+"note": "15%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000620000",
+"name": "肺动脉瓣成形费",
+"unit": "次",
+"price": 4166.0,
+"note": "通过手术对肺动脉瓣 瓣膜进行修补。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000620001",
+"name": "肺动脉瓣成形费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000630000",
+"name": "主动脉瓣置换费",
+"unit": "次",
+"price": 6717.0,
+"note": "通过手术对主动脉瓣 瓣膜进行替换。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000630001",
+"name": "主动脉瓣置换费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000630011",
+"name": "主动脉瓣置换费-微 创手术（加收）",
+"unit": "次",
+"price": null,
+"note": "15%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000630021",
+"name": "主动脉瓣置换费-根 部加宽（加收）",
+"unit": "次",
+"price": null,
+"note": "32%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000640000",
+"name": "左室流出道扩大费",
+"unit": "次",
+"price": 8557.0,
+"note": "通过手术对主动脉瓣 瓣膜进行替换，同时通 过补片扩大瓣环和流 出道。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000640001",
+"name": "左室流出道扩大费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000650000",
+"name": "二尖瓣置换费",
+"unit": "次",
+"price": 7604.0,
+"note": "通过手术对二尖瓣瓣 膜进行替换。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000650001",
+"name": "二尖瓣置换费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000650011",
+"name": "二尖瓣置换费-微创 手术（加收）",
+"unit": "次",
+"price": null,
+"note": "15%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000650021",
+"name": "二尖瓣置换费-瓣环 加宽（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000660000",
+"name": "三尖瓣置换费",
+"unit": "次",
+"price": 6311.0,
+"note": "通过手术对三尖瓣瓣 膜进行替换。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000660001",
+"name": "三尖瓣置换费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000670000",
+"name": "肺动脉瓣置换费",
+"unit": "次",
+"price": 4922.0,
+"note": "通过手术对肺动脉瓣 瓣膜进行替换。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000670001",
+"name": "肺动脉瓣置换费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000680000",
+"name": "冠状动脉瘘修补费",
+"unit": "次",
+"price": 3999.0,
+"note": "通过手术对冠状动脉 瘘进行修补。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000680001",
+"name": "冠状动脉瘘修补费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000690000",
+"name": "冠脉异常起源矫治 费",
+"unit": "次",
+"price": 7794.0,
+"note": "通过手术治疗冠状动 脉起源异常。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000690001",
+"name": "冠脉异常起源矫治 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000700000",
+"name": "主动脉缩窄矫治费",
+"unit": "次",
+"price": 5708.0,
+"note": "通过手术对主动脉缩 窄进行矫治。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000700001",
+"name": "主动脉缩窄矫治费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000700011",
+"name": "主动脉缩窄矫治费- 主动脉弓中断矫治 （加收）",
+"unit": "次",
+"price": null,
+"note": "35%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000710000",
+"name": "主动脉弓成形费",
+"unit": "次",
+"price": 7250.0,
+"note": "通过手术修复或重建 主动脉弓。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000710001",
+"name": "主动脉弓成形费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000720000",
+"name": "主动脉弓置换费",
+"unit": "次",
+"price": 9189.0,
+"note": "通过手术对主动脉部 分弓进行替换。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000720001",
+"name": "主动脉弓置换费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000720011",
+"name": "主动脉弓置换费-次 全弓、全弓置换（加 收）",
+"unit": "次",
+"price": null,
+"note": "60%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000730000",
+"name": "主动脉血管环矫治 费",
+"unit": "次",
+"price": 4922.0,
+"note": "通过手术对主动脉血 管环进行矫治。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000730001",
+"name": "主动脉血管环矫治 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000740000",
+"name": "主动脉根部替换费",
+"unit": "次",
+"price": 9219.0,
+"note": "通过手术对主动脉根 部进行替换。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000740001",
+"name": "主动脉根部替换费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000740011",
+"name": "主动脉根部替换费- 保留瓣膜手术（加 收）",
+"unit": "次",
+"price": null,
+"note": "14%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000750000",
+"name": "升主动脉替换费",
+"unit": "次",
+"price": 6464.0,
+"note": "通过手术对升主动脉 进行替换。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000750001",
+"name": "升主动脉替换费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000750100",
+"name": "升主动脉替换费-升 主动脉成形（扩展）",
+"unit": "次",
+"price": 6464.0,
+"note": "丙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000751100",
+"name": "升主动脉替换费-降 主动脉替换（扩展）",
+"unit": "次",
+"price": 6464.0,
+"note": "丙类",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000760000",
+"name": "全胸腹主动脉置换 费",
+"unit": "次",
+"price": null,
+"note": "通过手术对胸腹主动 脉进行替换。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000760001",
+"name": "全胸腹主动脉置换 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000770000",
+"name": "主动脉窦瘤破裂修 补费",
+"unit": "次",
+"price": 4922.0,
+"note": "通过手术对破裂的主 动脉窦瘤进行修补。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000770001",
+"name": "主动脉窦瘤破裂修 补费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000780000",
+"name": "主肺动脉窗修补费",
+"unit": "次",
+"price": 4240.0,
+"note": "通过手术对主肺动脉 窗进行修补。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000780001",
+"name": "主肺动脉窗修补费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000790000",
+"name": "自体肺动脉瓣替换 主动脉瓣费",
+"unit": "次",
+"price": 5708.0,
+"note": "通过手术将患者主动 脉瓣替换为自身的肺 动脉瓣。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000790001",
+"name": "自体肺动脉瓣替换 主动脉瓣费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000800000",
+"name": "双动脉根部调转费",
+"unit": "次",
+"price": 7875.0,
+"note": "通过手术对主动脉及 肺动脉根部进行调转。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000800001",
+"name": "双动脉根部调转费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000810000",
+"name": "共同动脉干矫治费",
+"unit": "次",
+"price": 7250.0,
+"note": "通过手术将主动脉与 肺动脉分离。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000810001",
+"name": "共同动脉干矫治费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000820000",
+"name": "肺动脉成形费",
+"unit": "次",
+"price": 5025.0,
+"note": "通过手术对肺动脉进 行成形。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000820001",
+"name": "肺动脉成形费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000830000",
+"name": "肺动脉环缩费",
+"unit": "次",
+"price": 4166.0,
+"note": "通过手术在肺动脉主 干或分支周围缝绕一 条环带。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000830001",
+"name": "肺动脉环缩费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000840000",
+"name": "体肺动脉分流费",
+"unit": "次",
+"price": 4166.0,
+"note": "通过手术建立分流通 道，将体循环的血流引 导至肺循环。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000840001",
+"name": "体肺动脉分流费-儿 童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000850000",
+"name": "肺动脉闭锁矫治费",
+"unit": "次",
+"price": 7250.0,
+"note": "通过手术对肺动脉闭 锁进行矫治。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000850001",
+"name": "肺动脉闭锁矫治费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000860000",
+"name": "肺动脉吊带矫治费",
+"unit": "次",
+"price": 4361.0,
+"note": "通过手术对肺动脉吊 带进行矫治。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000860001",
+"name": "肺动脉吊带矫治费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000870000",
+"name": "体静脉肺动脉吻合 费",
+"unit": "次",
+"price": 5991.0,
+"note": "通过手术将体静脉与 肺动脉进行吻合。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000870001",
+"name": "体静脉肺动脉吻合 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000870011",
+"name": "体静脉肺动脉吻合 费-双侧吻合（加收）",
+"unit": "次",
+"price": null,
+"note": "14%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000870012",
+"name": "体静脉肺动脉吻合 费-全腔吻合（加收）",
+"unit": "次",
+"price": null,
+"note": "28%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000880000",
+"name": "体肺侧枝血管闭合 费",
+"unit": "次",
+"price": 5600.0,
+"note": "通过手术对异常的体 肺侧枝进行结扎。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000880001",
+"name": "体肺侧枝血管闭合 费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000890000",
+"name": "部分型肺静脉畸形 矫治费",
+"unit": "次",
+"price": 4922.0,
+"note": "通过手术对部分型肺 静脉畸形进行治疗。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000890001",
+"name": "部分型肺静脉畸形 矫治费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000890011",
+"name": "部分型肺静脉畸形 矫治费-上腔静脉- 右心房连接重建（加 收）",
+"unit": "次",
+"price": null,
+"note": "15%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000900000",
+"name": "完全型肺静脉畸形 矫治费",
+"unit": "次",
+"price": 6464.0,
+"note": "通过手术对完全型肺 静脉畸形进行治疗。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000900001",
+"name": "完全型肺静脉畸形 矫治费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000900011",
+"name": "完全型肺静脉畸形 矫治费-无内膜接触 缝合（加收）",
+"unit": "次",
+"price": null,
+"note": "16%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000910000",
+"name": "肺动静脉瘘修补费",
+"unit": "次",
+"price": 3833.0,
+"note": "通过手术对肺动/静脉 瘘进行修补。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000910001",
+"name": "肺动静脉瘘修补费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000920000",
+"name": "肺静脉狭窄矫治费",
+"unit": "次",
+"price": 4131.0,
+"note": "通过手术对肺静脉狭 窄进行矫治。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000920001",
+"name": "肺静脉狭窄矫治费- 儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000930000",
+"name": "三尖瓣下移畸形矫 治费",
+"unit": "次",
+"price": 5708.0,
+"note": "通过手术对三尖瓣下 移畸形进行矫正。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000930001",
+"name": "三尖瓣下移畸形矫 治费-儿童（加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000940000",
+"name": "瓣周漏修补费",
+"unit": "次",
+"price": 5738.0,
+"note": "通过手术对人工瓣膜 瓣周漏进行封闭或缩 减。",
+"category": "target=\"_blank\">附件5-"
+},
+{
+"code": "013308000940001",
+"name": "瓣周漏修补费-儿童 （加收）",
+"unit": "次",
+"price": null,
+"note": "20%",
+"category": "target=\"_blank\">附件5-"
+}
+]
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>医疗项目价 · 健健查药价</title>
+<title>医疗项目价全国对比 · 健健查药价</title>
 <script>
   (function () {
     try {
@@ -16,11 +16,11 @@
 <style>
   :root {
     --bg: #f2f5fa; --card: #ffffff; --ink: #17202c; --dim: #5c6a7d;
-    --line: #e3e9f2; --hl: #0d7a4a; --accent: #1d6fd6;
+    --line: #e3e9f2; --hl: #0d7a4a; --accent: #1d6fd6; --warn: #b45309;
   }
   html[data-theme="dark"] {
     --bg: #10161f; --card: #182130; --ink: #e6edf7; --dim: #93a2b7;
-    --line: #26313f; --hl: #3fbf87; --accent: #5aa2f0;
+    --line: #26313f; --hl: #3fbf87; --accent: #5aa2f0; --warn: #e0a458;
   }
   * { box-sizing: border-box; }
   body {
@@ -28,110 +28,212 @@
     font: 14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
   }
   header {
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    padding: 16px 22px; border-bottom: 1px solid var(--line); background: var(--card);
-    position: sticky; top: 0; z-index: 5;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--card);
+    position: sticky; top: 0; z-index: 6;
   }
-  h1 { font-size: 17px; margin: 0; }
+  h1 { font-size: 16px; margin: 0 6px 0 0; }
   .sub { color: var(--dim); font-size: 12px; }
   .spacer { flex: 1; }
-  a.btn, button.btn {
+  a.btn, button.btn, .tab {
     border: 1px solid var(--line); background: transparent; color: var(--ink);
     padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
-    text-decoration: none;
+    text-decoration: none; font-family: inherit;
   }
-  .wrap { padding: 18px 22px 60px; max-width: 1180px; margin: 0 auto; }
+  .tab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .wrap { padding: 16px 20px 70px; max-width: 1180px; margin: 0 auto; }
   .notice {
     background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent);
-    border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; color: var(--dim); font-size: 13px;
+    border-radius: 10px; padding: 11px 13px; margin-bottom: 14px; color: var(--dim); font-size: 13px;
   }
   .notice b { color: var(--ink); }
-  .bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+  .card h2 { font-size: 14px; margin: 0 0 10px; }
+  .bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
   input[type="search"], select {
     background: var(--card); color: var(--ink); border: 1px solid var(--line);
-    border-radius: 8px; padding: 8px 12px; font-size: 13px; min-width: 160px;
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; min-width: 140px; font-family: inherit;
   }
-  input[type="search"] { flex: 1; min-width: 240px; }
+  input[type="search"] { flex: 1; min-width: 220px; }
+  .rank { display: grid; grid-template-columns: 34px 78px 1fr 74px; gap: 8px; align-items: center; font-size: 13px; }
+  .rank .n { color: var(--dim); font-variant-numeric: tabular-nums; text-align: right; }
+  .rank .pv { font-weight: 600; }
+  .track { position: relative; height: 16px; background: rgba(120,140,170,.14); border-radius: 8px; overflow: hidden; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; }
+  .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--dim); font-size: 12px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--dim); margin: 8px 0 14px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
   table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; }
-  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  th { font-size: 12px; color: var(--dim); font-weight: 600; background: var(--card); }
+  th, td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { font-size: 12px; color: var(--dim); font-weight: 600; }
   td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   td.price { font-weight: 600; color: var(--hl); }
   .code { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
-  .stat { color: var(--dim); font-size: 12px; margin: 10px 0; }
   tr:hover td { background: rgba(90, 162, 240, .07); }
+  .sug { border: 1px solid var(--line); border-radius: 8px; max-height: 260px; overflow: auto; margin-bottom: 12px; display: none; }
+  .sug div { padding: 7px 10px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 13px; }
+  .sug div:hover { background: rgba(90,162,240,.1); }
+  .mini { color: var(--dim); font-size: 12px; }
+  .hidden { display: none !important; }
+  .prov-rows { display: grid; gap: 6px; }
+  .prov-rows .r { display: grid; grid-template-columns: 70px 1fr 82px 62px; gap: 8px; align-items: center; font-size: 13px; }
+  .prov-rows .t { height: 14px; background: rgba(120,140,170,.14); border-radius: 7px; position: relative; overflow: hidden; }
+  .prov-rows .f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; }
+  .stat { color: var(--dim); font-size: 12px; margin: 8px 0; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); color: var(--dim); }
 </style>
 </head>
 <body>
 <header>
   <h1>医疗项目价</h1>
-  <span class="sub">诊疗 / 检查 / 手术 / 护理等项目的省级定价</span>
+  <span class="sub">省级诊疗项目收费 · 31 省已收录</span>
   <span class="spacer"></span>
-  <a class="btn" href="index.html">← 药价地图</a>
+  <button class="tab on" id="tabA" type="button">全国对比</button>
+  <button class="tab" id="tabB" type="button">单省明细</button>
+  <button class="tab" id="tabC" type="button">药品限价</button>
   <button class="btn" id="themeBtn" type="button">🌙 暗色</button>
+  <a class="btn" href="index.html">← 药价地图</a>
 </header>
 
 <div class="wrap">
-  <div class="notice">
-    <b>这一页不是药价。</b>这里是浙江省医保局公布的《省级公立医院医疗服务价格项目汇总表》，
-    收录的是<strong>医疗服务项目</strong>——挂号、检查、手术、护理、康复这些“动作”收多少钱，
-    比如特级护理 150 元/日、复合集成消融治疗费 4000 元/次。<strong>药品的挂网价/集采价在药价地图里</strong>，两者不是一回事。
-  </div>
+  <!-- ============ 全国对比 ============ -->
+  <section id="viewA">
+    <div class="notice">
+      <b>这一页是医疗服务项目价格，不是药价。</b>挂号、诊查、护理、检查、手术这些“动作”各省收多少钱，
+      数据来自 31 个省级医保局官网公开的医疗服务价格项目文件（共 5.4 万条，逐年更新中，31 省已全覆盖）。
+      <b>药品的挂网价 / 医保支付标准在“药品限价”页。</b><br>
+      <span class="mini">口径说明：多数省公布的是“省属/三级公立医院最高限价”，少数是省级基准价或二级机构价；
+      广西用的是 2021 版目录（多年未调价），所以它在图里最便宜。单条价格可能受原文件排版影响，
+      排在前面的结论看“可比值”数量——可比值越多越稳。</span>
+    </div>
 
-  <div class="bar">
-    <input id="q" type="search" placeholder="搜项目名或编码，如 护理、MRI、013405" autocomplete="off" />
-    <select id="fCat"><option value="">全部类别</option></select>
-    <select id="fSort">
-      <option value="price_desc">价格从高到低</option>
-      <option value="price_asc">价格从低到高</option>
-      <option value="code">按编码</option>
-    </select>
-  </div>
-  <div class="stat" id="stat">加载中…</div>
-  <table>
-    <thead>
-      <tr><th style="width:150px">项目编码</th><th>项目名称</th><th style="width:80px">类别</th><th style="width:80px">计价单位</th><th style="width:100px" class="num">价格（元）</th><th>计价说明</th></tr>
-    </thead>
-    <tbody id="tbody"></tbody>
-  </table>
+    <div class="card">
+      <h2>各省医疗项目价格水平（100 = 全国中位）</h2>
+      <div class="legend">
+        <span><i class="dot" style="background:#1a9850"></i>便宜（夯）</span>
+        <span><i class="dot" style="background:#fdae61"></i>偏贵</span>
+        <span><i class="dot" style="background:#d73027"></i>最贵（拉）</span>
+        <span id="lvlMeta" class="mini"></span>
+      </div>
+      <div class="rank" id="rankRows"></div>
+      <div class="stat" id="covStat"></div>
+      <div class="stat" id="missStat"></div>
+    </div>
+
+    <div class="card">
+      <h2>挑一个项目，看各省收多少</h2>
+      <div class="bar">
+        <input id="q" type="search" placeholder="搜项目名或编码，如 门诊诊查费、护理、013405" autocomplete="off" />
+        <select id="fCat">
+          <option value="">同码比价（国家15位编码）</option>
+          <option value="name">同名比价（省级旧目录）</option>
+        </select>
+      </div>
+      <div class="sug" id="sug"></div>
+      <div id="pick" class="mini">在上面搜一个项目，就能看到各省的价格条。</div>
+      <div class="prov-rows" id="pickRows" style="margin-top:10px"></div>
+      <div class="stat" id="pickMeta"></div>
+    </div>
+
+    <div class="card">
+      <h2>同一项目省际价差最大 TOP 20</h2>
+      <div class="stat">同一编码/同一项目，最贵省 ÷ 最便宜省的倍数。用来找“同样的项目哪里最贵”。</div>
+      <table>
+        <thead><tr><th>项目</th><th style="width:110px">编码</th><th class="num" style="width:80px">最低</th><th class="num" style="width:80px">最高</th><th class="num" style="width:70px">倍数</th><th>最贵省</th></tr></thead>
+        <tbody id="spreadBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 单省明细 ============ -->
+  <section id="viewB" class="hidden">
+    <div class="card">
+      <div class="bar">
+        <select id="provSel"></select>
+        <input id="q2" type="search" placeholder="搜项目名或编码" autocomplete="off" />
+        <select id="fSort">
+          <option value="price_desc">价格从高到低</option>
+          <option value="price_asc">价格从低到高</option>
+          <option value="code">按编码</option>
+        </select>
+      </div>
+      <div class="stat" id="stat2">选一个省…</div>
+      <table>
+        <thead><tr><th style="width:140px">项目编码</th><th>项目名称</th><th style="width:76px">计价单位</th><th style="width:92px" class="num">价格（元）</th></tr></thead>
+        <tbody id="tbody2"></tbody>
+      </table>
+      <div class="stat" id="src2"></div>
+    </div>
+  </section>
+
+  <!-- ============ 药品限价 ============ -->
+  <section id="viewC" class="hidden">
+    <div class="notice">
+      <b>药品没有“政府最高零售限价”了。</b>2015 年 6 月起取消药品政府定价，省级公开的“限价”是三种：
+      <b>挂网价</b>（省级招采平台公布、医院不得高于此价采购）、<b>集采中选价</b>（国家集采全国同价）、
+      <b>医保支付标准</b>（超出部分患者自付）。仍在政府定价的只剩麻醉药品和第一类精神药品。
+      <br><span class="mini">下面这批是能在省医保局/招采平台公开网页上直接抓到价格数字的记录；其余省的价格在“省级招采子系统”里要企业账号登录才能看，或清单只给企业/编码不给价格，所以没硬编进来 —— 每个能抓的省都在最下方列了原文链接，点进去自己核。</span>
+    </div>
+    <div class="card">
+      <div class="bar">
+        <input id="q3" type="search" placeholder="搜药品名，如 阿托伐他汀、布洛芬" autocomplete="off" />
+        <select id="capType">
+          <option value="">全部口径</option>
+          <option value="挂网价">挂网价</option>
+          <option value="医保支付标准">医保支付标准</option>
+          <option value="集采中选价">集采中选价</option>
+        </select>
+      </div>
+      <div class="stat" id="stat3">加载中…</div>
+      <table>
+        <thead><tr><th>药品</th><th style="width:150px">规格</th><th style="width:70px">省份</th><th style="width:96px">口径</th><th class="num" style="width:96px">价格（元）</th><th style="width:120px">来源文件</th></tr></thead>
+        <tbody id="tbody3"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>各省药品限价数据源（逐条核对过的官方页面）</h2>
+      <table>
+        <thead><tr><th style="width:70px">省份</th><th>公开口径</th><th>原始页面</th></tr></thead>
+        <tbody id="srcBody"></tbody>
+      </table>
+    </div>
+  </section>
 </div>
 
 <script>
 (function () {
-  var rows = [], view = [];
   var $ = function (id) { return document.getElementById(id); };
-  var LIMIT = 400;
+  var NAME = {};        // key -> 省名
+  var LV = {};          // key -> level obj
+  var CODE_B = [], NAME_B = [], PROVS = [];
+  var LIMIT = 300;
+  var PROV_CN = {
+    beijing: '北京', tianjin: '天津', hebei: '河北', shanxi: '山西', neimenggu: '内蒙古',
+    liaoning: '辽宁', jilin: '吉林', heilongjiang: '黑龙江', shanghai: '上海', jiangsu: '江苏',
+    zhejiang: '浙江', anhui: '安徽', fujian: '福建', jiangxi: '江西', shandong: '山东',
+    henan: '河南', hubei: '湖北', hunan: '湖南', guangdong: '广东', guangxi: '广西',
+    hainan: '海南', chongqing: '重庆', sichuan: '四川', guizhou: '贵州', yunnan: '云南',
+    xizang: '西藏', shaanxi: '陕西', gansu: '甘肃', qinghai: '青海', ningxia: '宁夏',
+    xinjiang: '新疆', xinjiangbt: '新疆兵团', neimenggu_bt: '内蒙古兵团', guojia: '国家'
+  };
+  function provName(k) { return NAME[k] || PROV_CN[k] || k; }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
-
   function fmt(n) {
     if (n == null) return '—';
-    return n >= 100 ? n.toFixed(0) : n.toFixed(n < 1 ? 2 : 1).replace(/\.0$/, '');
+    return n >= 100 ? Math.round(n).toString() : n.toFixed(n < 1 ? 2 : 1).replace(/\.0$/, '');
   }
-
-  function render() {
-    var q = $('q').value.trim().toLowerCase();
-    var cat = $('fCat').value;
-    var sort = $('fSort').value;
-    view = rows.filter(function (r) {
-      if (cat && r.category !== cat) return false;
-      if (!q) return true;
-      return (r.name || '').toLowerCase().indexOf(q) >= 0 || (r.code || '').indexOf(q) >= 0;
-    });
-    if (sort === 'price_desc') view.sort(function (a, b) { return (b.price || -1) - (a.price || -1); });
-    if (sort === 'price_asc') view.sort(function (a, b) { return (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price); });
-    if (sort === 'code') view.sort(function (a, b) { return a.code.localeCompare(b.code); });
-
-    var html = view.slice(0, LIMIT).map(function (r) {
-      return '<tr><td class="code">' + esc(r.code) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.category) +
-        '</td><td>' + esc(r.unit) + '</td><td class="num price">' + fmt(r.price) + '</td><td class="sub">' + esc(r.note) + '</td></tr>';
-    }).join('');
-    $('tbody').innerHTML = html || '<tr><td colspan="6" class="sub">没有匹配的项目</td></tr>';
-    $('stat').textContent = '命中 ' + view.length + ' 项' + (view.length > LIMIT ? '，只显示前 ' + LIMIT + ' 项，请加关键词' : '') + ' ｜ 全库 ' + rows.length + ' 项';
+  // 绿(便宜) -> 黄 -> 红(贵)
+  function color(pct) {
+    var stops = [[26, 152, 80], [254, 224, 139], [215, 48, 39]];
+    var t = Math.max(0, Math.min(1, pct)) * 2, i = Math.min(1, Math.floor(t)), f = t - i;
+    var a = stops[i], b = stops[i + 1];
+    return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * f) + ',' +
+      Math.round(a[1] + (b[1] - a[1]) * f) + ',' + Math.round(a[2] + (b[2] - a[2]) * f) + ')';
   }
 
   function applyTheme(t) {
@@ -140,25 +242,254 @@
     try { localStorage.setItem('jjcyj_theme', t); } catch (e) {}
   }
 
+  // ---------- 全国对比 ----------
+  function renderRank() {
+    var vals = PROVS.filter(function (p) { return LV[p.key] && LV[p.key].index != null; })
+      .map(function (p) { return LV[p.key].index; });
+    if (!vals.length) return;
+    var rows = PROVS.slice().sort(function (a, b) {
+      var ia = LV[a.key] && LV[a.key].index, ib = LV[b.key] && LV[b.key].index;
+      if (ia == null) return 1; if (ib == null) return -1; return ia - ib;
+    });
+    $('rankRows').innerHTML = rows.map(function (p, i) {
+      var l = LV[p.key] || {};
+      if (l.index == null) {
+        return '<div class="n">' + (i + 1) + '</div><div class="pv">' + esc(p.province) +
+          '</div><div class="track"><div class="fill" style="width:2px;background:#8899aa"></div></div>' +
+          '<div class="val">样本少</div>';
+      }
+      // 颜色/长度按“与全国中位的偏离”画：70=最夯 140=最拉
+      var pct = Math.max(0, Math.min(1, (l.index - 70) / 70));
+      var w = 6 + pct * 94;
+      var band = (l.p25 && l.p75) ? '<div class="fill" style="width:' + w.toFixed(1) +
+        '%;background:transparent;border-right:2px dashed rgba(0,0,0,.3)" title="四分位区间 ' +
+        l.p25.toFixed(0) + '–' + l.p75.toFixed(0) + '"></div>' : '';
+      return '<div class="n">' + (i + 1) + '</div><div class="pv">' + esc(p.province) +
+        '</div><div class="track" title="' + l.baskets + ' 个可比项目｜四分位 ' +
+        (l.p25 != null ? l.p25.toFixed(0) + '–' + l.p75.toFixed(0) : '—') + '"><div class="fill" style="width:' + w.toFixed(1) +
+        '%;background:' + color(pct) + '"></div>' + band + '</div><div class="val">' + l.index.toFixed(0) + '</div>';
+    }).join('');
+    $('lvlMeta').textContent = '口径：同项目各省价 ÷ 全国中位价，取截尾几何均值（可比值≥5 项才计入）；条越长越贵';
+  }
+
+  function renderCoverage() {
+    var items = PROVS.reduce(function (s, p) { return s + p.count; }, 0);
+    var priced = PROVS.reduce(function (s, p) { return s + p.priced; }, 0);
+    $('covStat').textContent = '覆盖 ' + PROVS.length + ' 个省级单位，共 ' + items.toLocaleString() +
+      ' 条项目记录（' + priced.toLocaleString() + ' 条带价格）｜同码可比值 ' + CODE_B.length +
+      ' 组，同名可比值 ' + NAME_B.length + ' 组';
+  }
+
+  function suggestion(q) {
+    q = q.toLowerCase();
+    var mode = $('fCat').value;
+    var pools = mode === 'name' ? [NAME_B, CODE_B] : [CODE_B, NAME_B];
+    var hits = [], seen = {};
+    pools.forEach(function (pool) {
+      for (var i = 0; i < pool.length && hits.length < 40; i++) {
+        var b = pool[i];
+        var nm = (b.name || '').toLowerCase(), cd = (b.code || '');
+        if (nm.indexOf(q) >= 0 || (cd && cd.indexOf(q) >= 0)) {
+          var k = (b.name || b.code) + '|' + (b.code ? 'c' : 'n');
+          if (seen[k]) continue;
+          seen[k] = 1;
+          hits.push(b);
+        }
+      }
+    });
+    return hits;
+  }
+
+  function showPick(b, byName) {
+    var entries = Object.keys(b.p).map(function (k) { return { k: k, v: b.p[k] }; })
+      .filter(function (e) { return NAME[e.k]; })
+      .sort(function (a, c) { return a.v - c.v; });
+    if (!entries.length) return;
+    var max = entries[entries.length - 1].v;
+    $('pick').className = '';
+    $('pick').innerHTML = '<b>' + esc(b.name || b.code) + '</b> ' +
+      (byName ? '<span class="tag">同名归一</span>' : '<span class="tag">国家编码 ' + esc(b.code) + '</span>');
+    $('pickRows').innerHTML = entries.map(function (e) {
+      var pct = max > 0 ? e.v / max : 0;
+      var u = b.u && b.u[e.k] ? '／' + esc(b.u[e.k]) : '';
+      return '<div class="r"><div>' + esc(NAME[e.k]) + u + '</div><div class="t"><div class="f" style="width:' +
+        Math.max(3, pct * 100).toFixed(1) + '%;background:' + color(pct * .85) + '"></div></div>' +
+        '<div class="num price" style="text-align:right">' + fmt(e.v) + ' 元</div><div class="val">' +
+        '×' + (e.v / entries[0].v).toFixed(1) + '</div></div>';
+    }).join('');
+    $('pickMeta').textContent = entries.length + ' 个省份有该项目的价格｜最便宜 ' + NAME[entries[0].k] + ' ' +
+      fmt(entries[0].v) + ' 元，最贵 ' + NAME[entries[entries.length - 1].k] + ' ' +
+      fmt(entries[entries.length - 1].v) + ' 元，差 ' + (entries[entries.length - 1].v / entries[0].v).toFixed(1) +
+      ' 倍' + (b.u ? '｜括号里是该省计价单位，单位不一致时价格只作量级参考' : '');
+  }
+
+  function renderSpread() {
+    var rows = [];
+    CODE_B.concat(NAME_B).forEach(function (b) {
+      var vs = Object.keys(b.p).map(function (k) { return b.p[k]; }).filter(function (v) { return v > 0; });
+      if (vs.length < 5) return;
+      var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
+      if (!lo || hi / lo < 3 || hi / lo > 60) return;
+      var hiKey = Object.keys(b.p).filter(function (k) { return b.p[k] === hi; })[0];
+      rows.push({ name: b.name || b.code, code: b.code || '', lo: lo, hi: hi, r: hi / lo, k: hiKey });
+    });
+    rows.sort(function (a, b) { return b.r - a.r; });
+    $('spreadBody').innerHTML = rows.slice(0, 20).map(function (x) {
+      return '<tr><td>' + esc(x.name) + '</td><td class="code">' + esc(x.code) + '</td><td class="num">' +
+        fmt(x.lo) + '</td><td class="num price">' + fmt(x.hi) + '</td><td class="num">×' + x.r.toFixed(1) +
+        '</td><td>' + esc(NAME[x.k] || '') + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="sub">暂无可比数据</td></tr>';
+  }
+
+  // ---------- 单省明细 ----------
+  var cache = {}, CUR = '';
+  function loadProv(key) {
+    if (!key) return;
+    CUR = key;
+    if ($('provSel').value !== key) $('provSel').value = key;
+    $('stat2').textContent = '加载中…';
+    if (cache[key]) { renderProv(); return; }
+    fetch('data/medical/' + key + '.json').then(function (r) { return r.json(); }).then(function (d) {
+      cache[key] = d;
+      if (CUR === key) renderProv();
+      $('src2').innerHTML = '数据来源：' + esc((d.meta || {}).source || '') + ' — ' +
+        '<a href="' + esc((d.meta || {}).url || '#') + '" target="_blank" rel="noopener">原始文件</a>';
+    }).catch(function () { if (CUR === key) $('stat2').textContent = '这个省的数据文件没取到'; });
+  }
+  function renderProv() {
+    var d = cache[CUR];
+    if (!d) return;
+    var q = $('q2').value.trim().toLowerCase();
+    var sort = $('fSort').value;
+    var rows = (d.items || []).filter(function (r) {
+      if (!q) return true;
+      return (r.name || '').toLowerCase().indexOf(q) >= 0 || (r.code || '').indexOf(q) >= 0;
+    });
+    if (sort === 'price_desc') rows.sort(function (a, b) { return (b.price || -1) - (a.price || -1); });
+    if (sort === 'price_asc') rows.sort(function (a, b) { return (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price); });
+    if (sort === 'code') rows.sort(function (a, b) { return (a.code || '').localeCompare(b.code || ''); });
+    $('tbody2').innerHTML = rows.slice(0, LIMIT).map(function (r) {
+      return '<tr><td class="code">' + esc(r.code) + '</td><td>' + esc(r.name) + '</td><td>' +
+        esc(r.unit) + '</td><td class="num price">' + fmt(r.price) + '</td></tr>';
+    }).join('') || '<tr><td colspan="4" class="sub">没有匹配的项目</td></tr>';
+    $('stat2').textContent = '命中 ' + rows.length + ' 项' + (rows.length > LIMIT ? '（只显示前 ' + LIMIT + ' 项，加关键词）' : '') +
+      '｜该省收录 ' + (d.meta.count || rows.length) + ' 项，' + (d.meta.priced || '') + ' 项有价格';
+  }
+
+  // ---------- 药品限价 ----------
+  function renderCaps(d) {
+    var rows = (d.entries || []).slice().sort(function (a, b) {
+      return (a.name || '').localeCompare(b.name || '', 'zh') ||
+        (a.spec || '').localeCompare(b.spec || '', 'zh') ||
+        (a.prov || '').localeCompare(b.prov || '');
+    });
+    $('stat3').textContent = '已收录 ' + rows.length + ' 条省级药品限价记录，覆盖 ' +
+      (d.provinces || []).length + ' 个省级单位';
+    var draw = function () {
+      var q = $('q3').value.trim().toLowerCase();
+      var t = $('capType').value;
+      var v = rows.filter(function (r) {
+        if (t && r.type !== t) return false;
+        if (!q) return true;
+        return (r.name || '').toLowerCase().indexOf(q) >= 0 || (r.spec || '').toLowerCase().indexOf(q) >= 0;
+      });
+      $('tbody3').innerHTML = v.slice(0, LIMIT).map(function (r) {
+        return '<tr><td>' + esc(r.name) + '</td><td class="mini">' + esc(r.spec) + '</td><td>' + esc(provName(r.prov)) +
+          '</td><td class="mini">' + esc(r.type) + '</td><td class="num price">' + fmt(r.price) + '</td><td class="mini">' +
+          esc(r.src || '') + '</td></tr>';
+      }).join('') || '<tr><td colspan="6" class="sub">没有匹配的药品</td></tr>';
+      $('stat3').textContent = '命中 ' + v.length + ' 条（共 ' + rows.length + ' 条）' +
+        (v.length > LIMIT ? '，只显示前 ' + LIMIT + ' 条，用搜索或口径筛一下' : '');
+    };
+    $('q3').addEventListener('input', draw);
+    $('capType').addEventListener('change', draw);
+    draw();
+    $('srcBody').innerHTML = (d.provinces || []).map(function (p) {
+      return '<tr><td>' + esc(p.province) + '</td><td class="mini">' + esc(p.policy) + '</td><td class="mini">' +
+        (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title || p.url) + '</a>' : esc(p.title || '—')) +
+        '</td></tr>';
+    }).join('');
+  }
+
+  // ---------- 初始化 ----------
   $('themeBtn').addEventListener('click', function () {
     applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
-  $('q').addEventListener('input', render);
-  $('fCat').addEventListener('change', render);
-  $('fSort').addEventListener('change', render);
+  function switchTab(which) {
+    ['A', 'B', 'C'].forEach(function (k) {
+      $('view' + k).classList.toggle('hidden', k !== which);
+      $('tab' + k).classList.toggle('on', k === which);
+    });
+    if (which === 'B' && !$('provSel').dataset.inited) {
+      $('provSel').dataset.inited = '1';
+      loadProv($('provSel').value);
+    }
+  }
+  $('tabA').addEventListener('click', function () { switchTab('A'); });
+  $('tabB').addEventListener('click', function () { switchTab('B'); });
+  $('tabC').addEventListener('click', function () { switchTab('C'); });
+  $('provSel').addEventListener('change', function () { loadProv(this.value); });
+  $('q2').addEventListener('input', renderProv);
+  $('fSort').addEventListener('change', renderProv);
+  $('fCat').addEventListener('change', function () { $('q').value = ''; $('sug').style.display = 'none'; });
+  $('q').addEventListener('input', function () {
+    var q = this.value.trim();
+    if (q.length < 1) { $('sug').style.display = 'none'; return; }
+    var hits = suggestion(q);
+    $('sug').innerHTML = hits.map(function (b, i) {
+      var n = Object.keys(b.p).length;
+      return '<div data-i="' + i + '"><b>' + esc(b.name || b.code) + '</b>' +
+        (b.code ? ' <span class="code">' + esc(b.code) + '</span>' : '') +
+        ' <span class="mini">' + n + ' 省</span></div>';
+    }).join('') || '<div class="mini" style="padding:8px 10px">没找到，换个词试试</div>';
+    $('sug').style.display = 'block';
+    Array.prototype.forEach.call($('sug').children, function (el) {
+      el.addEventListener('click', function () {
+        var b = hits[+el.getAttribute('data-i')];
+        if (!b) return;
+        showPick(b, !b.code);
+        $('sug').style.display = 'none';
+      });
+    });
+  });
 
   applyTheme(document.documentElement.getAttribute('data-theme'));
 
-  fetch('data/medical/zhejiang.json').then(function (r) { return r.json(); }).then(function (d) {
-    rows = d.items || [];
-    var cats = Array.from(new Set(rows.map(function (r) { return r.category; })));
-    $('fCat').innerHTML = '<option value="">全部类别</option>' + cats.map(function (c) {
-      return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+  fetch('data/medical_compare.json').then(function (r) { return r.json(); }).then(function (d) {
+    PROVS = d.provinces || [];
+    CODE_B = d.code_baskets || [];
+    NAME_B = d.name_baskets || [];
+    PROVS.forEach(function (p) { NAME[p.key] = p.province; });
+    (d.levels || []).forEach(function (l) { LV[l.key] = l; });
+    renderRank(); renderCoverage(); renderSpread();
+    $('provSel').innerHTML = PROVS.map(function (p) {
+      return '<option value="' + esc(p.key) + '">' + esc(p.province) + '（' + p.count + ' 项）</option>';
     }).join('');
-    render();
-  }).catch(function () {
-    $('stat').textContent = '数据加载失败';
-  });
+    // 深链：?q=静脉输液&tab=B&prov=jiangsu
+    var qs = new URLSearchParams(location.search);
+    var q0 = qs.get('q');
+    if (q0) {
+      var hits = suggestion(q0);
+      if (hits.length) showPick(hits[0], !hits[0].code);
+      $('q').value = q0;
+    }
+    var pv = qs.get('prov');
+    if (pv && PROVS.some(function (p) { return p.key === pv; })) $('provSel').value = pv;
+    var tab = (qs.get('tab') || 'A').toUpperCase();
+    if (tab !== 'A') switchTab(tab);
+    if (d.missing && d.missing.length) {
+      $('missStat').innerHTML = '还没拿到的省：' + d.missing.map(function (m) {
+        return '<a href="' + esc(m.url) + '" target="_blank" rel="noopener" title="' + esc(m.reason) + '">' +
+          esc(m.province) + '</a>（' + esc(m.reason.slice(0, 18)) + '）';
+      }).join('、') + '　— 点省名看官方页面，原因见括号';
+    }
+    $('provSel').innerHTML = PROVS.map(function (p) {
+      return '<option value="' + esc(p.key) + '">' + esc(p.province) + '（' + p.count + ' 项）</option>';
+    }).join('');
+  }).catch(function () { $('covStat').textContent = '对比数据加载失败'; });
+
+  fetch('data/drug_caps.json').then(function (r) { return r.json(); }).then(renderCaps)
+    .catch(function () { $('stat3').textContent = '药品限价数据暂未收录'; });
 })();
 </script>
 </body>
