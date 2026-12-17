@@ -1,0 +1,225 @@
+{
+"meta": {
+"province": "云南",
+"key": "yunnan",
+"type": "挂网价",
+"url": "http://m.yuxi.gov.cn/yxszfxxgk/ybtzgg/20261111/1688771.html",
+"files": [
+{
+"file": "11152217jmvt.xlsx",
+"url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx",
+"rows": 23
+}
+],
+"count": 23
+},
+"entries": [
+{
+"name": "安脑丸",
+"spec": "每11丸重3g",
+"price": 66.16,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "硫酸异帕米星注射液",
+"spec": "按C22H43N5012计4ml：0.4g",
+"price": 83.47,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "硫酸异帕米星注射液",
+"spec": "按C22H43N5012计2ml：0.2g",
+"price": 49.1,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "复方南板蓝根片",
+"spec": "薄膜衣每片重0.3g",
+"price": 3.95,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "胶体果胶铋颗粒",
+"spec": "0.15g(以铋计算)",
+"price": 26.86,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "对乙酰氨基酚颗粒",
+"spec": "0.1g",
+"price": 29.88,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "硝酸甘油片",
+"spec": "0.5mg",
+"price": 35.0,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "银丹心泰滴丸",
+"spec": "每10丸重0.35g",
+"price": 28.68,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "小儿感冒宁合剂",
+"spec": "每瓶装150毫升",
+"price": 40.85,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "别嘌醇缓释片",
+"spec": "0.25g",
+"price": 42.0,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "利拉鲁肽注射液",
+"spec": "3ml:18mg(预填充)",
+"price": 255.0,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "儿脾醒颗粒",
+"spec": "每袋装2.5g",
+"price": 59.1,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "阿莫西林克拉维酸钾干混悬剂",
+"spec": "0.2285g(C16H19N3O5S0.2g与C8H9NO50.0285g)",
+"price": 9.96,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "复方硫黄乳膏",
+"spec": "250g",
+"price": 29.6,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "硫糖铝胶囊",
+"spec": "0.25g",
+"price": 55.62,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "枸橼酸铋钾胶囊",
+"spec": "0.3g(含铋110mg)",
+"price": 20.95,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "复方丹参片",
+"spec": "薄膜衣片,每片重0.32g(相当于饮片0.6g)",
+"price": 5.67,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "静注人免疫球蛋白",
+"spec": "2.5g/瓶(5%,50ml)",
+"price": 561.0,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "狂犬病人免疫球蛋白",
+"spec": "每瓶含狂犬病抗体200IU(2ml)",
+"price": 135.0,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "口炎清颗粒",
+"spec": "每袋装3g(无蔗糖)",
+"price": 15.83,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "帕妥珠单抗注射液",
+"spec": "420mg(14ml)/瓶",
+"price": 3957.0,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "注射用头孢呋辛钠",
+"spec": "1.5g",
+"price": 22.66,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+},
+{
+"name": "注射用头孢呋辛钠",
+"spec": "0.75g",
+"price": 13.33,
+"type": "挂网价",
+"col": "目录价格",
+"src": "11152217jmvt.xlsx man\">11 月 10 日 附件： 玉",
+"src_url": "https://m.yuxi.gov.cn/u/cms/yxszfxxgk/202611/11152217jmvt.xlsx"
+}
+]
+}

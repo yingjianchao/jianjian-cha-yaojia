@@ -30,6 +30,8 @@ jobs:
         run: python scripts/build_drug_caps.py
       - name: Build overall index (医疗服务 + 药品)
         run: python scripts/build_overview.py
+      - name: Build drug data coverage
+        run: python scripts/build_drug_coverage.py
       - name: Copy data into app
         run: |
           mkdir -p app/data
@@ -39,6 +41,7 @@ jobs:
           cp data/extra_prices.json app/data/extra_prices.json
           cp data/medical_compare.json app/data/medical_compare.json 2>/dev/null || true
           cp data/drug_caps.json app/data/drug_caps.json 2>/dev/null || true
+          cp data/drug_coverage.json app/data/drug_coverage.json 2>/dev/null || true
           mkdir -p app/data/medical
           cp data/medical_services/*.json app/data/medical/ 2>/dev/null || true
       - uses: actions/upload-pages-artifact@v3

@@ -10,10 +10,44 @@
 历史年份：药品按旧模型 index 轨迹（各年 index ÷ 2026 index）等比缩放到 2026 实测水平；
           医疗服务只有现状价，历史各年按现状代入（不虚构调价）。只有 2026 是实测。
 """
-import json, os, statistics, collections
+import json, os, re, statistics, collections
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
+
+UNIT = r"(?:mg|g|ml|μg|ug|iu|万单位|万iu|片|粒|袋|支|瓶|盒|丸|枚|贴|包|揿|喷|吸|滴|枚|具|套)"
+SPEC_PAIR = re.compile(r"(\d+(?:\.\d+)?)\s*(" + UNIT + r")", re.I)
+
+
+def norm_name(s):
+    s = re.sub(r"[\s\u3000]+", "", str(s or ""))
+    s = s.replace("（", "(").replace("）", ")")
+    s = re.sub(r"\(\s*[^)]{0,4}\s*\)$", "", s)      # 去掉结尾的“（Ⅰ）”“(Ⅱ)”等
+    return s
+
+
+def norm_spec_key(spec):
+    """把各省写法不同的规格压成「剂量 + 包装数量」两个锚点，用于跨省配对。"""
+    s = str(spec or "").lower()
+    s = s.replace("×", "*").replace("x", "*").replace("✕", "*").replace(" ", "").replace("　", "")
+    s = re.sub(r"\((?:按|以)[^)]*\)", "", s)         # 去掉“（按C₅₈H₇₀…计）”
+    pairs = SPEC_PAIR.findall(s)
+    if not pairs:
+        return ""
+    dose = pairs[0][0] + pairs[0][1]
+    count = ""
+    if len(pairs) >= 2:
+        # 优先取后面出现、且单位是包装件的那个数
+        for num, unit in pairs[1:]:
+            if unit in ("片", "粒", "袋", "支", "瓶", "盒", "丸", "枚", "贴", "包", "揿", "喷", "吸", "滴", "具", "套"):
+                count = num + unit
+        if not count:
+            count = pairs[-1][0] + pairs[-1][1]
+    return dose + "|" + count
+
+
+def bag_key(name, spec):
+    return norm_name(name) + "#" + norm_spec_key(spec)
 
 idx = json.load(open(os.path.join(DATA, "index.json"), encoding="utf-8"))
 med = json.load(open(os.path.join(DATA, "medical_compare.json"), encoding="utf-8"))
@@ -32,20 +66,44 @@ PROV_CN = {
 med_lv = {l["province"]: l for l in med.get("levels", [])}
 
 # ---------- 药品：跨省同名同规格篮子 ----------
-bags = collections.defaultdict(dict)   # (name, spec) -> {prov: price}
+# 部分省份（如辽宁）公布的是“产品名称+价格”，不带规格列。
+# 处理办法：先按 名称#剂量|包装 建桶；对缺规格的条目，若该名称在全国范围内
+# 只有唯一一种规格写法，或名称本身含剂量（如“注射用×××1.0g”），则补回规格再入桶。
+spec_by_name = collections.defaultdict(set)
+for r in caps.get("entries", []):
+    name = norm_name(r.get("name"))
+    sk = norm_spec_key(r.get("spec"))
+    if name and sk:
+        spec_by_name[name].add(sk)
+
+bags = collections.defaultdict(dict)   # bagkey -> {prov: [prices]}
 types = collections.defaultdict(set)
+skipped = 0
 for r in caps.get("entries", []):
     prov = r.get("prov")
     name = str(r.get("name") or "").strip()
     spec = str(r.get("spec") or "").strip()
     price = r.get("price")
-    if not prov or not name or not spec or not isinstance(price, (int, float)) or price <= 0:
+    if not prov or not name or not isinstance(price, (int, float)) or price <= 0:
         continue
-    key = (name, spec)
-    # 同一省同一篮子可能多条（不同厂家），取中位
+    key = bag_key(name, spec)
+    if key.endswith("#"):
+        nname = norm_name(name)
+        m = re.search(r"(\d+(?:\.\d+)?\s*" + UNIT + r")\s*(\d+\s*" + UNIT + r")?\s*$", nname, re.I)
+        if m:
+            base = nname[: m.start()].strip()
+            key = base + "#" + norm_spec_key(m.group(0))
+        else:
+            cand = spec_by_name.get(nname) or set()
+            if len(cand) == 1:
+                key = nname + "#" + next(iter(cand))
+            else:
+                skipped += 1
+                continue
     bags[key].setdefault(prov, []).append(float(price))
     if r.get("type"):
         types[prov].add(r.get("type"))
+print("缺规格未能配对条目：", skipped)
 
 ratios = collections.defaultdict(list)      # prov -> [ratio]
 for key, by_prov in bags.items():

@@ -207,6 +207,14 @@
         <tbody id="srcBody"></tbody>
       </table>
     </div>
+    <div class="card">
+      <h2>31 省药品价格公开数据覆盖核查（2026-12-17 逐省核对）</h2>
+      <div class="stat" id="covStat2">加载中…</div>
+      <table>
+        <thead><tr><th style="width:64px">省份</th><th style="width:64px">状态</th><th class="num" style="width:78px">条数</th><th>公开口径 / 卡点</th><th style="width:190px">官方页面</th></tr></thead>
+        <tbody id="covBody"></tbody>
+      </table>
+    </div>
   </section>
 </div>
 
@@ -451,6 +459,22 @@
     }).join('');
   }
 
+  // ---------- 31 省覆盖核查 ----------
+  function renderCoverage(d) {
+    var rows = d.rows || [];
+    var m = d.meta || {};
+    $('covStat2').textContent = '已入库 ' + (m.with_data || 0) + ' / ' + (m.total_provinces || rows.length) +
+      ' 个省级单位，共 ' + (m.entries || 0).toLocaleString() + ' 条带价记录；其余省份不是没有价格，而是只在内网子系统里或附件不带价格列';
+    $('covBody').innerHTML = rows.map(function (r) {
+      var ok = r.status === 'ok';
+      return '<tr><td>' + esc(r.province) + '</td><td class="mini" style="color:' + (ok ? '#2e9e5b' : '#999') + '">' +
+        (ok ? '已入库' : '未取到') + '</td><td class="num">' + (r.entries ? r.entries.toLocaleString() : '—') +
+        '</td><td class="mini">' + esc(r.policy) + (r.note ? '｜' + esc(r.note) : '') + '</td><td class="mini">' +
+        (r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.url.replace(/^https?:\/\//, '').slice(0, 34)) + '</a>' : '—') +
+        '</td></tr>';
+    }).join('');
+  }
+
   // ---------- 初始化 ----------
   $('themeBtn').addEventListener('click', function () {
     applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
@@ -529,6 +553,8 @@
   }).catch(function () { $('covStat').textContent = '对比数据加载失败'; });
 
   fetch('data/drug_caps.json').then(function (r) { return r.json(); }).then(renderCaps)
+  fetch('data/drug_coverage.json').then(function (r) { return r.json(); }).then(renderCoverage)
+    .catch(function () { $('covStat2').textContent = '覆盖表加载失败'; });
     .catch(function () { $('stat3').textContent = '药品限价数据暂未收录'; });
 })();
 </script>
