@@ -1,0 +1,77 @@
+# 站点逻辑说明（数据 → 构建 → 页面）
+
+这份文档回答一个问题：**打开网页看到的东西，是从哪来的、怎么算出来的、哪些环节可能出错。**
+数据来源与逐省核查结论另见 `data/province_sources.md` 和页面里的“覆盖核查”表。
+
+---
+
+## 1. 三层结构
+
+```
+data/（原始采集 + 中间结果）      scripts/（采集与构建）          app/（前端，纯静态）
+├── drug_caps/<省>.json    ←── import_drug_caps / import_<省>.py ──┐
+├── medical_services/      ←── import_medical_* / harvest_prov ────┤
+├── prices.json / extra_prices.json                               ├──→ build_* 产出 → app/data/*.json
+└── index.json / overview.json / medical_compare.json ...  ←───────┘        → 三个页面 fetch 渲染
+```
+
+- **只在采集层改事实**：新增一个省，就是往 `data/drug_caps/` 或 `data/medical_services/` 加一个 json，再改 `build_drug_coverage.py` 里的 `SRC` 状态表。
+- **构建层只做聚合与打分**，不联网、不猜数；任何缺失都显式写成 `null` 并在页面上标“未收录”。
+- **前端不写死数字**：所有结论（排名、相关、倍数）都由页面从 json 现算，换数据即换结论。
+
+## 2. 页面职责
+
+| 页面 | 回答的问题 | 数据 |
+|---|---|---|
+| `index.html` 地形图 | 全国哪里贵、哪里便宜，**时间轴上怎么变** | `overview.json`、`index.json`、`provinces/*.json` |
+| `medical.html?tab=A` 全国对比 | 同一个**医疗服务项目**各省收多少、价差多大 | `medical_compare.json` |
+| `medical.html?tab=B` 单省明细 | 某省具体有哪些项目、各多少钱 | `medical_services/<省>.json` |
+| `medical.html?tab=C` 药品限价 | 药品挂网价 / 集采中选价 / 医保支付标准 | `drug_caps.json`、`drug_coverage.json` |
+| `medical.html?tab=D` 花费验证 | 药价贵的省，是不是人均医疗花费也高 | `percapita_health.json` + `index.json` |
+
+地形图的三个口径（顶栏“综合 / 医疗服务 / 药品”）不是三套数据，而是同一套省价的三种加权：
+综合 = 医疗服务与药品按可比值数量加权；医疗服务 / 药品 = 只用该口径的可比值。
+
+## 3. 数据文件字典
+
+| 文件 | 生成脚本 | 内容 |
+|---|---|---|
+| `data/prices.json` | `harvest.py` / `import_province.py` | 最早期的人工抽检价格（保留兼容，逐渐被下面两套替代） |
+| `data/drug_caps/<省>.json` | `import_*.py` | 单省药品价格记录：药名、规格、口径、价格、来源 |
+| `data/drug_caps.json` | `build_drug_caps.py` | 上面各省级文件的合并，供页面搜索 |
+| `data/drug_coverage.json` | `build_drug_coverage.py` | **31 省逐省状态表**：`ok` / `blocked`，条数、口径、官方页面、卡点原因 |
+| `data/medical_services/<省>.json` | `import_medical_*.py`、`harvest_prov.py` | 单省医疗服务项目价（编码、名称、计价单位、价格） |
+| `data/medical_compare.json` | `build_medical_compare.py` | 同码/同名跨省比价篮子、各省价格水平指数、TOP 价差 |
+| `data/index.json` | `build_index.py` | 省级综合指数、排名、1980–2026 时间序列（`history`） |
+| `data/overview.json` | `build_overview.py` | 页面总览：收录省数、记录数、篮子数、方法说明 |
+| `data/percapita_health.json` | `build_percapita.py` | 分省人均卫生总费用（2022、2023）＋ 全国数，用于交叉验证 |
+
+## 4. 指标口径（容易混的三个）
+
+1. **省级药价指数（100 = 全国中位）**：取跨省“同药篮子”（同通用名 + 同规格），算单省价 ÷ 全国中位价的比值，对 0.2–5 倍区间内的比值取几何均值 × 100。可比值少于 5 项不计指数，只列记录。
+2. **医疗服务价格水平指数**：同上，但篮子换成“同编码项目”（国家 15 位医疗服务编码）；老目录用“同名项目”。所以它衡量的是**同样的动作**各省收费高低。
+3. **人均卫生总费用（元/人）**：筹资口径，一年内全省医疗花费 ÷ 常住人口，含政府、社会、个人三块。**不等于**居民自付的“人均医疗保健消费支出”（后者约是前者的 1/3，全国 2024 年为 2547 元）。
+
+第 3 项与第 1 项的关系就是 `tab=D` 那张散点：Pearson r ≈ 0.06、Spearman ρ ≈ 0.08（31 省），**基本不相关**——花费高低解释不了药价高低，这本身是“限价 + 集采在起作用”的旁证。
+
+## 5. 构建顺序（有依赖，不能乱）
+
+```bash
+python scripts/build_drug_caps.py       # 省级药品 → 合并
+python scripts/build_drug_coverage.py   # 省级覆盖状态表（内含 SRC 31 行）
+python scripts/build_medical_compare.py # 医疗服务比价（依赖 medical_services/）
+python scripts/build_index.py           # 省级指数 + 时间序列（依赖上面两者）
+python scripts/build_overview.py        # 总览（依赖 index + drug_caps）
+python scripts/build_percapita.py       # 人均卫生总费用（依赖外部年鉴文本）
+python scripts/check_frontend.py        # 前端脚本语法闸门（node --check）
+python scripts/validate.py data/prices.json
+```
+
+CI 在 `deploy-pages.yml` 里重跑上面这些，再把结果 `cp` 到 `app/data/`（该目录被 gitignore，不入库）。
+
+## 6. 已知边界
+
+- **药品分省只到“能公开抓到价格数字”的程度**：8 个省（北京、天津、上海、内蒙古、安徽、福建、海南、新疆）的带价表在需登录的招采子系统里，或页面纯 JS 渲染且接口不对外，覆盖表里标 `blocked` 并给官方链接。
+- **药品口径混杂**：挂网价（价格上限）、集采中选价（实际成交）、申报价（企业报价，未必中选）不是一回事，页面上按 `price_type` 分开标，做比价时优先用挂网价。
+- **医疗项目编码跨省不统一**：国家 15 位编码覆盖的省才能同码比价，老目录只能同名比价，所以“省数”列会明显不同。
+- **人均卫生总费用滞后一年**：2025 卷收录 2023 年决算数；2024 年分省数要等 2026 卷。

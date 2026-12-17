@@ -100,6 +100,7 @@
   <button class="tab on" id="tabA" type="button">全国对比</button>
   <button class="tab" id="tabB" type="button">单省明细</button>
   <button class="tab" id="tabC" type="button">药品限价</button>
+  <button class="tab" id="tabD" type="button">花费验证</button>
   <button class="btn" id="themeBtn" type="button">🌙 暗色</button>
   <a class="btn" href="index.html">← 药价地图</a>
 </header>
@@ -217,6 +218,50 @@
       </table>
     </div>
   </section>
+
+  <!-- ============ 花费验证 ============ -->
+  <section id="viewD" class="hidden">
+    <div class="notice">
+      <b>换个维度验证：药价贵不贵，和当地人均医疗花费高低是一回事吗？</b>
+      这一页把两套完全独立的官方数据摆在一起看：横轴是《中国卫生健康统计年鉴》表 4-1-2 的<b>分省人均卫生总费用</b>
+      （筹资口径 = 政府 + 社会 + 个人，2023 年数，2022 年作对照），纵轴是地图上那个<b>省级药价指数</b>（100 = 全国中位）。
+      一个是“这个地方一年为医疗花了多少钱”，一个是“这个地方同一种药按什么价挂网”。
+      <br><span class="mini">两者高度相关 → 药价只是消费能力的影子；基本不相关 → 价格是被集采和限价管住的，不是被钱包决定的。</span>
+    </div>
+
+    <div class="card">
+      <h2>结论</h2>
+      <div class="stat" id="pcFinding">计算中…</div>
+      <div class="legend" id="pcLegend"></div>
+    </div>
+
+    <div class="card">
+      <h2>散点：人均卫生总费用（元/人） × 药价指数</h2>
+      <div id="pcScatter"></div>
+      <div class="stat mini" id="pcScatterNote"></div>
+    </div>
+
+    <div class="card">
+      <h2>两张榜放一起看</h2>
+      <table>
+        <thead><tr><th style="width:56px">名次</th><th>人均卫生总费用 · 最高</th><th>药价指数 · 最高</th><th>人均卫生总费用 · 最低</th><th>药价指数 · 最低</th></tr></thead>
+        <tbody id="pcBoard"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>口径与来源</h2>
+      <table>
+        <thead><tr><th style="width:150px">指标</th><th>口径</th><th style="width:150px">来源</th></tr></thead>
+        <tbody>
+          <tr><td>人均卫生总费用</td><td>一年内全省用于医疗卫生的全部费用 ÷ 常住人口，含政府卫生支出、社会卫生支出（医保、商保、单位）、个人现金支出</td><td>《中国卫生健康统计年鉴》4-1-2</td></tr>
+          <tr><td>人均医疗保健消费支出</td><td>住户调查口径，只统计居民自己掏的钱，不含政府与医保基金支出，全国 2024 年为 2547 元，约为卫生总费用的 1/3</td><td>国家统计局分省年度数据</td></tr>
+          <tr><td>省级药价指数</td><td>各省挂网价 / 集采中选价，按跨省同药篮子比价后取几何均值，100 = 全国中位</td><td>本站“药品限价”页采集结果</td></tr>
+        </tbody>
+      </table>
+      <div class="stat" id="pcSource"></div>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -291,7 +336,7 @@
     $('lvlMeta').textContent = '口径：同项目各省价 ÷ 全国中位价，取截尾几何均值（可比值≥5 项才计入）；条越长越贵';
   }
 
-  function renderCoverage() {
+  function renderCovStat() {
     var items = PROVS.reduce(function (s, p) { return s + p.count; }, 0);
     var priced = PROVS.reduce(function (s, p) { return s + p.priced; }, 0);
     $('covStat').textContent = '覆盖 ' + PROVS.length + ' 个省级单位，共 ' + items.toLocaleString() +
@@ -477,11 +522,152 @@
   }
 
   // ---------- 初始化 ----------
+
+  // ---------- 花费验证：人均卫生总费用 × 药价指数 ----------
+  var PC = null, IDX = null;
+
+  function pears(a, b) {
+    var n = a.length, ma = 0, mb = 0, i;
+    for (i = 0; i < n; i++) { ma += a[i]; mb += b[i]; }
+    ma /= n; mb /= n;
+    var sa = 0, sb = 0, sab = 0;
+    for (i = 0; i < n; i++) { var da = a[i] - ma, db = b[i] - mb; sa += da * da; sb += db * db; sab += da * db; }
+    if (!sa || !sb) return 0;
+    return sab / Math.sqrt(sa * sb);
+  }
+  function ranks(v) {
+    var order = v.map(function (x, i) { return i; }).sort(function (i, j) { return v[i] - v[j]; });
+    var r = new Array(v.length), i = 0;
+    while (i < order.length) {
+      var j = i;
+      while (j + 1 < order.length && v[order[j + 1]] === v[order[i]]) j++;
+      var avg = (i + j) / 2 + 1;
+      for (var k = i; k <= j; k++) r[order[k]] = avg;
+      i = j + 1;
+    }
+    return r;
+  }
+  function spearman(a, b) { return pears(ranks(a), ranks(b)); }
+  function fmtInt(n) { return Math.round(n).toLocaleString('en-US'); }
+
+  function pcPoints() {
+    var ip = {};
+    ((IDX && IDX.provinces) || []).forEach(function (p) { ip[p.province] = p; });
+    var out = [];
+    (PC && PC.rows || []).forEach(function (r) {
+      var rec = r.y2023 || r.y2022;
+      var m = ip[r.province];
+      if (!rec || !m || m.index == null) return;
+      out.push({ name: r.province, cost: rec.per_capita, idx: m.index, year: r.y2023 ? 2023 : 2022, self: rec.personal_share });
+    });
+    return out;
+  }
+
+  function renderPc() {
+    var pts = pcPoints();
+    if (pts.length < 5) { $('pcFinding').textContent = '数据不足'; return; }
+    var xs = pts.map(function (p) { return p.cost; });
+    var ys = pts.map(function (p) { return p.idx; });
+    var r = pears(xs, ys), s = spearman(xs, ys);
+    var byCost = pts.slice().sort(function (a, b) { return b.cost - a.cost; });
+    var byIdx = pts.slice().sort(function (a, b) { return b.idx - a.idx; });
+    var topCost = byCost.slice(0, 5).map(function (p) { return p.name; });
+    var topIdx = byIdx.slice(0, 5).map(function (p) { return p.name; });
+    var overlap = topCost.filter(function (n) { return topIdx.indexOf(n) >= 0; });
+
+    var strength = Math.abs(r) < 0.2 ? '基本不相关' : Math.abs(r) < 0.4 ? '弱相关' : Math.abs(r) < 0.6 ? '中等相关' : '强相关';
+    $('pcFinding').innerHTML =
+      '<b>Pearson r = ' + r.toFixed(2) + '，Spearman ρ = ' + s.toFixed(2) + '（n = ' + pts.length + ' 省）→ ' + strength + '。</b><br>' +
+      '人均卫生总费用最高的五省是 <b>' + topCost.join('、') + '</b>；药价指数最高的五省是 <b>' + topIdx.join('、') + '</b>' +
+      (overlap.length ? '，两个榜单重合 <b>' + overlap.length + '</b> 个（' + overlap.join('、') + '）' : '，两个榜单<b>没有任何重合</b>') + '。<br>' +
+      '<span class="mini">也就是说，一个地方在医疗上人均花多少钱，几乎解释不了它的药价排在什么位置。花费高更多反映的是服务量、住院率、医保筹资水平和价格以外的因素；药价高则更多取决于省级招采的限价与集采落地力度。</span>';
+
+    // 散点
+    var W = 780, H = 400, pad = { l: 62, r: 18, t: 18, b: 46 };
+    var xmin = Math.min.apply(null, xs), xmax = Math.max.apply(null, xs);
+    var ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys);
+    var x0 = xmin - (xmax - xmin) * 0.08, x1 = xmax + (xmax - xmin) * 0.08;
+    var y0 = ymin - (ymax - ymin) * 0.18, y1 = ymax + (ymax - ymin) * 0.18;
+    var px = function (v) { return pad.l + (v - x0) / (x1 - x0) * (W - pad.l - pad.r); };
+    var py = function (v) { return H - pad.b - (v - y0) / (y1 - y0) * (H - pad.t - pad.b); };
+    var col = function (v) {
+      var t = (v - ymin) / (ymax - ymin || 1);
+      var c1 = [26, 152, 80], c2 = [253, 174, 97], c3 = [215, 48, 39];
+      var a, b, k;
+      if (t < 0.5) { a = c1; b = c2; k = t / 0.5; } else { a = c2; b = c3; k = (t - 0.5) / 0.5; }
+      return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * k) + ',' + Math.round(a[1] + (b[1] - a[1]) * k) + ',' + Math.round(a[2] + (b[2] - a[2]) * k) + ')';
+    };
+    var svg = ['<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="人均卫生总费用与药价指数散点图">'];
+    svg.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="none"/>');
+    for (var g = 0; g <= 4; g++) {
+      var yv = y0 + (y1 - y0) * g / 4, yy = py(yv);
+      svg.push('<line x1="' + pad.l + '" y1="' + yy + '" x2="' + (W - pad.r) + '" y2="' + yy + '" stroke="currentColor" stroke-opacity=".12"/>');
+      svg.push('<text x="' + (pad.l - 8) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" fill="currentColor" opacity=".65">' + yv.toFixed(0) + '</text>');
+    }
+    for (var gx = 0; gx <= 4; gx++) {
+      var xv = x0 + (x1 - x0) * gx / 4, xx = px(xv);
+      svg.push('<line x1="' + xx + '" y1="' + pad.t + '" x2="' + xx + '" y2="' + (H - pad.b) + '" stroke="currentColor" stroke-opacity=".08"/>');
+      svg.push('<text x="' + xx + '" y="' + (H - pad.b + 18) + '" text-anchor="middle" font-size="11" fill="currentColor" opacity=".65">' + fmtInt(xv) + '</text>');
+    }
+    svg.push('<text x="' + (W / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">人均卫生总费用（元/人，2023 年）</text>');
+    svg.push('<text transform="translate(16,' + (H / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">药价指数（100 = 全国中位）</text>');
+    // 中位线
+    svg.push('<line x1="' + pad.l + '" y1="' + py(100) + '" x2="' + (W - pad.r) + '" y2="' + py(100) + '" stroke="#888" stroke-dasharray="4 4" stroke-opacity=".5"/>');
+    var boxes = [];
+    function hits(b) {
+      for (var i = 0; i < boxes.length; i++) {
+        var o = boxes[i];
+        if (b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y) return true;
+      }
+      return false;
+    }
+    pts.slice().sort(function (a, b) { return py(a.idx) - py(b.idx); }).forEach(function (p) {
+      var cx = px(p.cost), cy = py(p.idx);
+      svg.push('<circle cx="' + cx + '" cy="' + cy + '" r="5.2" fill="' + col(p.idx) + '" stroke="#fff" stroke-width="1.2"><title>' +
+        p.name + '：人均 ' + fmtInt(p.cost) + ' 元，药价指数 ' + p.idx.toFixed(1) + '</title></circle>');
+      var w = p.name.length * 11 + 6, h = 12, offs = [0, -12, 12, -24, 24, -36, 36];
+      for (var oi = 0; oi < offs.length; oi++) {
+        var bx = cx + 7, by = cy - 7 + offs[oi];
+        var box = { x: bx, y: by, w: w, h: h };
+        if (!hits(box)) {
+          boxes.push(box);
+          var anchor = offs[oi] < 0 ? (cy - 8 + offs[oi]) : (cy + 4 + offs[oi]);
+          svg.push('<text x="' + bx + '" y="' + anchor + '" font-size="10" fill="currentColor" opacity=".75">' + p.name + '</text>');
+          return;
+        }
+      }
+      boxes.push({ x: cx + 7, y: cy - 7, w: w, h: h });
+      svg.push('<text x="' + (cx + 7) + '" y="' + (cy + 3.6) + '" font-size="10" fill="currentColor" opacity=".5">' + p.name + '</text>');
+    });
+    svg.push('</svg>');
+    $('pcScatter').innerHTML = svg.join('');
+    $('pcScatterNote').textContent = '纵轴为实际取值区间（' + y0.toFixed(0) + '–' + y1.toFixed(0) + '），不从 0 起，这样能看清差异；圆点颜色越红药价越高，鼠标悬停看具体数值。';
+    $('pcLegend').innerHTML = '<span><i class="dot" style="background:#1a9850"></i>药价低（夯）</span><span><i class="dot" style="background:#fdae61"></i>偏贵</span><span><i class="dot" style="background:#d73027"></i>最贵（拉）</span><span class="mini">虚线 = 全国中位指数 100</span>';
+
+    var lowCost = byCost.slice(-5).reverse(), lowIdx = byIdx.slice(-5).reverse();
+    var body = '';
+    for (var i = 0; i < 5; i++) {
+      var a = byCost[i], b = byIdx[i], c = lowCost[i], d2 = lowIdx[i];
+      body += '<tr><td class="num">' + (i + 1) + '</td>' +
+        '<td>' + esc(a.name) + ' <span class="mini">' + fmtInt(a.cost) + ' 元</span></td>' +
+        '<td>' + esc(b.name) + ' <span class="mini">' + b.idx.toFixed(1) + '</span></td>' +
+        '<td>' + esc(c.name) + ' <span class="mini">' + fmtInt(c.cost) + ' 元</span></td>' +
+        '<td>' + esc(d2.name) + ' <span class="mini">' + d2.idx.toFixed(1) + '</span></td></tr>';
+    }
+    $('pcBoard').innerHTML = body;
+
+    var nat = PC.national && PC.national.y2023 ? PC.national.y2023.per_capita : null;
+    $('pcSource').innerHTML = '数据年份：' + Array.from(new Set(pts.map(function (p) { return p.year; }))).sort().join(' / ') +
+      '；覆盖 ' + pts.length + ' 省；全国人均卫生总费用 ' + (nat ? fmtInt(nat) + ' 元' : '—') +
+      '。原表：<a href="' + esc(PC.meta.source_url) + '" target="_blank" rel="noopener">《中国卫生健康统计年鉴》表 4-1-2</a>。' +
+      '<br><span class="mini">年鉴分省表滞后一年：2025 卷收 2023 年决算数，2024 年分省数要等 2026 卷；想用更鲜的 2024 年数，得逐省翻统计公报的“居民人均医疗保健消费支出”。</span>';
+  }
+
   $('themeBtn').addEventListener('click', function () {
     applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
   function switchTab(which) {
-    ['A', 'B', 'C'].forEach(function (k) {
+    ['A', 'B', 'C', 'D'].forEach(function (k) {
       $('view' + k).classList.toggle('hidden', k !== which);
       $('tab' + k).classList.toggle('on', k === which);
     });
@@ -493,6 +679,7 @@
   $('tabA').addEventListener('click', function () { switchTab('A'); });
   $('tabB').addEventListener('click', function () { switchTab('B'); });
   $('tabC').addEventListener('click', function () { switchTab('C'); });
+  $('tabD').addEventListener('click', function () { switchTab('D'); });
   $('provSel').addEventListener('change', function () { loadProv(this.value); });
   $('q2').addEventListener('input', renderProv);
   $('fSort').addEventListener('change', renderProv);
@@ -526,7 +713,7 @@
     NAME_B = d.name_baskets || [];
     PROVS.forEach(function (p) { NAME[p.key] = p.province; });
     (d.levels || []).forEach(function (l) { LV[l.key] = l; });
-    renderRank(); renderCoverage(); renderSpread();
+    renderRank(); renderCovStat(); renderSpread();
     $('provSel').innerHTML = PROVS.map(function (p) {
       return '<option value="' + esc(p.key) + '">' + esc(p.province) + '（' + p.count + ' 项）</option>';
     }).join('');
@@ -553,10 +740,15 @@
     }).join('');
   }).catch(function () { $('covStat').textContent = '对比数据加载失败'; });
 
+  fetch('data/index.json').then(function (r) { return r.json(); }).then(function (d) { IDX = d; renderPc(); })
+    .catch(function () { $('pcFinding').textContent = '省份指数数据加载失败'; });
+  fetch('data/percapita_health.json').then(function (r) { return r.json(); }).then(function (d) { PC = d; renderPc(); })
+    .catch(function () { $('pcFinding').textContent = '人均费用数据加载失败'; });
+
   fetch('data/drug_caps.json').then(function (r) { return r.json(); }).then(renderCaps)
+    .catch(function () { $('stat3').textContent = '药品限价数据暂未收录'; });
   fetch('data/drug_coverage.json').then(function (r) { return r.json(); }).then(renderCoverage)
     .catch(function () { $('covStat2').textContent = '覆盖表加载失败'; });
-    .catch(function () { $('stat3').textContent = '药品限价数据暂未收录'; });
 })();
 </script>
 </body>

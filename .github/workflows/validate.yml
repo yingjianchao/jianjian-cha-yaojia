@@ -9,3 +9,6 @@ jobs:
         with: { python-version: '3.11' }
       - run: python scripts/validate.py data/prices.json
       - run: python scripts/build_index.py
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: python scripts/check_frontend.py

@@ -1,0 +1,815 @@
+{
+ "meta": {
+  "title": "分省人均卫生总费用（筹资口径）",
+  "unit": "元/人，卫生总费用合计为亿元",
+  "source": "《中国卫生健康统计年鉴》表 4-1-2 各地区卫生总费用",
+  "source_url": "https://www.nhc.gov.cn/mohwsbwstjxxzx/tjtjnj/202601/4c453cf4278941ab8465846d1dc90e08/files/2024%E4%B8%AD%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E7%BB%9F%E8%AE%A1%E5%B9%B4%E9%89%B4-%E7%BB%88.pdf",
+  "years": [
+   2022,
+   2023
+  ],
+  "note": "年鉴分省表滞后一年：2025 卷收录 2023 年决算数，2024 年分省数待 2026 卷。卫生总费用含政府、社会、个人三部分，口径大于居民自付的「人均医疗保健消费支出」。",
+  "provinces": 31
+ },
+ "national": {
+  "y2022": {
+   "total_yi": 85327.49,
+   "gov_yi": 24040.89,
+   "social_yi": 38345.67,
+   "personal_yi": 22940.94,
+   "gov_share": 28.17,
+   "social_share": 44.94,
+   "personal_share": 26.89,
+   "gdp_share": 7.08,
+   "per_capita": 6044.09
+  },
+  "y2023": {
+   "total_yi": 90575.81,
+   "gov_yi": 24147.89,
+   "social_yi": 41676.8,
+   "personal_yi": 24751.13,
+   "gov_share": 26.66,
+   "social_share": 46.01,
+   "personal_share": 27.33,
+   "gdp_share": 7.0,
+   "per_capita": 6425.32
+  }
+ },
+ "rows": [
+  {
+   "province": "北京",
+   "y2022": {
+    "total_yi": 3649.37,
+    "gov_yi": 940.0,
+    "social_yi": 2214.62,
+    "personal_yi": 494.75,
+    "gov_share": 25.76,
+    "social_share": 60.69,
+    "personal_share": 13.56,
+    "gdp_share": 8.77,
+    "per_capita": 16707.27
+   },
+   "y2023": {
+    "total_yi": 3890.85,
+    "gov_yi": 882.33,
+    "social_yi": 2477.92,
+    "personal_yi": 530.6,
+    "gov_share": 22.68,
+    "social_share": 63.69,
+    "personal_share": 13.64,
+    "gdp_share": 8.89,
+    "per_capita": 17800.59
+   }
+  },
+  {
+   "province": "天津",
+   "y2022": {
+    "total_yi": 1110.2,
+    "gov_yi": 196.72,
+    "social_yi": 623.32,
+    "personal_yi": 290.16,
+    "gov_share": 17.72,
+    "social_share": 56.15,
+    "personal_share": 26.14,
+    "gdp_share": 6.81,
+    "per_capita": 8145.25
+   },
+   "y2023": {
+    "total_yi": 1214.58,
+    "gov_yi": 232.22,
+    "social_yi": 665.5,
+    "personal_yi": 316.86,
+    "gov_share": 19.12,
+    "social_share": 54.79,
+    "personal_share": 26.09,
+    "gdp_share": 7.26,
+    "per_capita": 8904.53
+   }
+  },
+  {
+   "province": "河北",
+   "y2022": {
+    "total_yi": 3607.09,
+    "gov_yi": 977.36,
+    "social_yi": 1597.07,
+    "personal_yi": 1032.66,
+    "gov_share": 27.1,
+    "social_share": 44.28,
+    "personal_share": 28.63,
+    "gdp_share": 8.51,
+    "per_capita": 4861.31
+   },
+   "y2023": {
+    "total_yi": 3769.77,
+    "gov_yi": 977.4,
+    "social_yi": 1747.14,
+    "personal_yi": 1045.23,
+    "gov_share": 25.93,
+    "social_share": 46.35,
+    "personal_share": 27.73,
+    "gdp_share": 8.58,
+    "per_capita": 5099.11
+   }
+  },
+  {
+   "province": "山西",
+   "y2022": {
+    "total_yi": 1705.62,
+    "gov_yi": 519.36,
+    "social_yi": 693.07,
+    "personal_yi": 493.19,
+    "gov_share": 30.45,
+    "social_share": 40.63,
+    "personal_share": 28.92,
+    "gdp_share": 6.65,
+    "per_capita": 4899.31
+   },
+   "y2023": {
+    "total_yi": 1868.78,
+    "gov_yi": 539.66,
+    "social_yi": 793.35,
+    "personal_yi": 535.77,
+    "gov_share": 28.88,
+    "social_share": 42.45,
+    "personal_share": 28.67,
+    "gdp_share": 7.27,
+    "per_capita": 5391.77
+   }
+  },
+  {
+   "province": "内蒙古",
+   "y2022": {
+    "total_yi": 1484.6,
+    "gov_yi": 460.62,
+    "social_yi": 599.05,
+    "personal_yi": 424.93,
+    "gov_share": 31.03,
+    "social_share": 40.35,
+    "personal_share": 28.62,
+    "gdp_share": 6.41,
+    "per_capita": 6182.8
+   },
+   "y2023": {
+    "total_yi": 1608.15,
+    "gov_yi": 505.32,
+    "social_yi": 638.7,
+    "personal_yi": 464.13,
+    "gov_share": 31.42,
+    "social_share": 39.72,
+    "personal_share": 28.86,
+    "gdp_share": 6.53,
+    "per_capita": 6711.81
+   }
+  },
+  {
+   "province": "辽宁",
+   "y2022": {
+    "total_yi": 2056.46,
+    "gov_yi": 482.83,
+    "social_yi": 985.72,
+    "personal_yi": 587.91,
+    "gov_share": 23.48,
+    "social_share": 47.93,
+    "personal_share": 28.59,
+    "gdp_share": 7.1,
+    "per_capita": 4899.84
+   },
+   "y2023": {
+    "total_yi": 2166.1,
+    "gov_yi": 441.64,
+    "social_yi": 1103.95,
+    "personal_yi": 620.52,
+    "gov_share": 20.39,
+    "social_share": 50.96,
+    "personal_share": 28.65,
+    "gdp_share": 7.17,
+    "per_capita": 5179.59
+   }
+  },
+  {
+   "province": "吉林",
+   "y2022": {
+    "total_yi": 1237.78,
+    "gov_yi": 410.59,
+    "social_yi": 481.44,
+    "personal_yi": 345.75,
+    "gov_share": 33.17,
+    "social_share": 38.9,
+    "personal_share": 27.93,
+    "gdp_share": 9.47,
+    "per_capita": 5272.34
+   },
+   "y2023": {
+    "total_yi": 1300.04,
+    "gov_yi": 392.57,
+    "social_yi": 538.56,
+    "personal_yi": 368.92,
+    "gov_share": 30.2,
+    "social_share": 41.43,
+    "personal_share": 28.38,
+    "gdp_share": 9.61,
+    "per_capita": 5557.15
+   }
+  },
+  {
+   "province": "黑龙江",
+   "y2022": {
+    "total_yi": 1826.95,
+    "gov_yi": 458.68,
+    "social_yi": 840.62,
+    "personal_yi": 527.64,
+    "gov_share": 25.11,
+    "social_share": 46.01,
+    "personal_share": 28.88,
+    "gdp_share": 11.49,
+    "per_capita": 5895.28
+   },
+   "y2023": {
+    "total_yi": 1847.31,
+    "gov_yi": 488.16,
+    "social_yi": 825.8,
+    "personal_yi": 533.34,
+    "gov_share": 26.43,
+    "social_share": 44.7,
+    "personal_share": 28.87,
+    "gdp_share": 11.63,
+    "per_capita": 6033.01
+   }
+  },
+  {
+   "province": "上海",
+   "y2022": {
+    "total_yi": 4005.29,
+    "gov_yi": 1388.49,
+    "social_yi": 2059.78,
+    "personal_yi": 557.02,
+    "gov_share": 34.67,
+    "social_share": 51.43,
+    "personal_share": 13.91,
+    "gdp_share": 8.97,
+    "per_capita": 16177.16
+   },
+   "y2023": {
+    "total_yi": 4276.85,
+    "gov_yi": 965.5,
+    "social_yi": 2573.26,
+    "personal_yi": 738.08,
+    "gov_share": 22.58,
+    "social_share": 60.17,
+    "personal_share": 17.26,
+    "gdp_share": 9.06,
+    "per_capita": 17193.7
+   }
+  },
+  {
+   "province": "江苏",
+   "y2022": {
+    "total_yi": 6548.66,
+    "gov_yi": 1520.42,
+    "social_yi": 3493.85,
+    "personal_yi": 1534.39,
+    "gov_share": 23.22,
+    "social_share": 53.35,
+    "personal_share": 23.43,
+    "gdp_share": 5.33,
+    "per_capita": 7690.73
+   },
+   "y2023": {
+    "total_yi": 6763.05,
+    "gov_yi": 1488.05,
+    "social_yi": 3640.24,
+    "personal_yi": 1634.75,
+    "gov_share": 22.0,
+    "social_share": 53.83,
+    "personal_share": 24.17,
+    "gdp_share": 5.27,
+    "per_capita": 7932.26
+   }
+  },
+  {
+   "province": "浙江",
+   "y2022": {
+    "total_yi": 5095.46,
+    "gov_yi": 1320.28,
+    "social_yi": 2627.4,
+    "personal_yi": 1147.79,
+    "gov_share": 25.91,
+    "social_share": 51.56,
+    "personal_share": 22.53,
+    "gdp_share": 6.56,
+    "per_capita": 7747.39
+   },
+   "y2023": {
+    "total_yi": 5220.28,
+    "gov_yi": 1282.42,
+    "social_yi": 2754.94,
+    "personal_yi": 1182.92,
+    "gov_share": 24.57,
+    "social_share": 52.77,
+    "personal_share": 22.66,
+    "gdp_share": 6.32,
+    "per_capita": 7877.3
+   }
+  },
+  {
+   "province": "安徽",
+   "y2022": {
+    "total_yi": 2813.65,
+    "gov_yi": 838.68,
+    "social_yi": 1173.02,
+    "personal_yi": 801.96,
+    "gov_share": 29.81,
+    "social_share": 41.69,
+    "personal_share": 28.5,
+    "gdp_share": 6.25,
+    "per_capita": 4592.22
+   },
+   "y2023": {
+    "total_yi": 2991.62,
+    "gov_yi": 855.37,
+    "social_yi": 1278.6,
+    "personal_yi": 857.65,
+    "gov_share": 28.59,
+    "social_share": 42.74,
+    "personal_share": 28.67,
+    "gdp_share": 6.36,
+    "per_capita": 4887.47
+   }
+  },
+  {
+   "province": "福建",
+   "y2022": {
+    "total_yi": 2262.14,
+    "gov_yi": 641.46,
+    "social_yi": 1059.48,
+    "personal_yi": 561.19,
+    "gov_share": 28.36,
+    "social_share": 46.84,
+    "personal_share": 24.81,
+    "gdp_share": 4.26,
+    "per_capita": 5401.48
+   },
+   "y2023": {
+    "total_yi": 2510.96,
+    "gov_yi": 649.81,
+    "social_yi": 1221.99,
+    "personal_yi": 639.16,
+    "gov_share": 25.88,
+    "social_share": 48.67,
+    "personal_share": 25.45,
+    "gdp_share": 4.62,
+    "per_capita": 6002.77
+   }
+  },
+  {
+   "province": "江西",
+   "y2022": {
+    "total_yi": 2011.93,
+    "gov_yi": 736.75,
+    "social_yi": 719.37,
+    "personal_yi": 555.81,
+    "gov_share": 36.62,
+    "social_share": 35.76,
+    "personal_share": 27.63,
+    "gdp_share": 6.27,
+    "per_capita": 4443.33
+   },
+   "y2023": {
+    "total_yi": 2252.06,
+    "gov_yi": 752.05,
+    "social_yi": 858.45,
+    "personal_yi": 641.56,
+    "gov_share": 33.39,
+    "social_share": 38.12,
+    "personal_share": 28.49,
+    "gdp_share": 6.99,
+    "per_capita": 4987.96
+   }
+  },
+  {
+   "province": "山东",
+   "y2022": {
+    "total_yi": 5802.75,
+    "gov_yi": 1274.84,
+    "social_yi": 2940.76,
+    "personal_yi": 1587.15,
+    "gov_share": 21.97,
+    "social_share": 50.68,
+    "personal_share": 27.35,
+    "gdp_share": 6.64,
+    "per_capita": 5709.8
+   },
+   "y2023": {
+    "total_yi": 6102.39,
+    "gov_yi": 1323.03,
+    "social_yi": 3113.01,
+    "personal_yi": 1666.34,
+    "gov_share": 21.68,
+    "social_share": 51.01,
+    "personal_share": 27.31,
+    "gdp_share": 6.63,
+    "per_capita": 6028.26
+   }
+  },
+  {
+   "province": "河南",
+   "y2022": {
+    "total_yi": 4456.98,
+    "gov_yi": 1200.03,
+    "social_yi": 1958.47,
+    "personal_yi": 1298.47,
+    "gov_share": 26.92,
+    "social_share": 43.94,
+    "personal_share": 29.13,
+    "gdp_share": 7.27,
+    "per_capita": 4514.77
+   },
+   "y2023": {
+    "total_yi": 4636.99,
+    "gov_yi": 1170.12,
+    "social_yi": 2111.72,
+    "personal_yi": 1355.15,
+    "gov_share": 25.23,
+    "social_share": 45.54,
+    "personal_share": 29.22,
+    "gdp_share": 7.84,
+    "per_capita": 4724.39
+   }
+  },
+  {
+   "province": "湖北",
+   "y2022": {
+    "total_yi": 3383.79,
+    "gov_yi": 862.61,
+    "social_yi": 1591.27,
+    "personal_yi": 929.91,
+    "gov_share": 25.49,
+    "social_share": 47.03,
+    "personal_share": 27.48,
+    "gdp_share": 6.3,
+    "per_capita": 5790.19
+   },
+   "y2023": {
+    "total_yi": 3590.05,
+    "gov_yi": 899.32,
+    "social_yi": 1687.45,
+    "personal_yi": 1003.28,
+    "gov_share": 25.05,
+    "social_share": 47.0,
+    "personal_share": 27.95,
+    "gdp_share": 6.43,
+    "per_capita": 6149.45
+   }
+  },
+  {
+   "province": "湖南",
+   "y2022": {
+    "total_yi": 3379.18,
+    "gov_yi": 832.23,
+    "social_yi": 1627.91,
+    "personal_yi": 919.05,
+    "gov_share": 24.63,
+    "social_share": 48.17,
+    "personal_share": 27.2,
+    "gdp_share": 6.94,
+    "per_capita": 5116.87
+   },
+   "y2023": {
+    "total_yi": 3599.88,
+    "gov_yi": 891.72,
+    "social_yi": 1736.57,
+    "personal_yi": 971.6,
+    "gov_share": 24.77,
+    "social_share": 48.24,
+    "personal_share": 26.99,
+    "gdp_share": 7.2,
+    "per_capita": 5480.94
+   }
+  },
+  {
+   "province": "广东",
+   "y2022": {
+    "total_yi": 8888.0,
+    "gov_yi": 2185.46,
+    "social_yi": 4492.24,
+    "personal_yi": 2210.29,
+    "gov_share": 24.59,
+    "social_share": 50.54,
+    "personal_share": 24.87,
+    "gdp_share": 6.88,
+    "per_capita": 7022.31
+   },
+   "y2023": {
+    "total_yi": 9193.78,
+    "gov_yi": 2127.32,
+    "social_yi": 4756.3,
+    "personal_yi": 2310.15,
+    "gov_share": 23.14,
+    "social_share": 51.73,
+    "personal_share": 25.13,
+    "gdp_share": 6.78,
+    "per_capita": 7235.77
+   }
+  },
+  {
+   "province": "广西",
+   "y2022": {
+    "total_yi": 2081.85,
+    "gov_yi": 657.98,
+    "social_yi": 853.68,
+    "personal_yi": 570.18,
+    "gov_share": 31.61,
+    "social_share": 41.01,
+    "personal_share": 27.39,
+    "gdp_share": 7.92,
+    "per_capita": 4124.92
+   },
+   "y2023": {
+    "total_yi": 2166.94,
+    "gov_yi": 747.2,
+    "social_yi": 828.53,
+    "personal_yi": 591.21,
+    "gov_share": 34.48,
+    "social_share": 38.23,
+    "personal_share": 27.28,
+    "gdp_share": 7.97,
+    "per_capita": 4310.6
+   }
+  },
+  {
+   "province": "海南",
+   "y2022": {
+    "total_yi": 585.95,
+    "gov_yi": 267.02,
+    "social_yi": 199.08,
+    "personal_yi": 119.85,
+    "gov_share": 45.57,
+    "social_share": 33.98,
+    "personal_share": 20.45,
+    "gdp_share": 8.59,
+    "per_capita": 5705.34
+   },
+   "y2023": {
+    "total_yi": 620.09,
+    "gov_yi": 265.43,
+    "social_yi": 223.97,
+    "personal_yi": 130.69,
+    "gov_share": 42.81,
+    "social_share": 36.12,
+    "personal_share": 21.08,
+    "gdp_share": 8.21,
+    "per_capita": 5944.06
+   }
+  },
+  {
+   "province": "重庆",
+   "y2022": {
+    "total_yi": 1876.22,
+    "gov_yi": 507.02,
+    "social_yi": 863.04,
+    "personal_yi": 506.15,
+    "gov_share": 27.02,
+    "social_share": 46.0,
+    "personal_share": 26.98,
+    "gdp_share": 6.44,
+    "per_capita": 5838.84
+   },
+   "y2023": {
+    "total_yi": 2026.09,
+    "gov_yi": 519.88,
+    "social_yi": 964.98,
+    "personal_yi": 541.23,
+    "gov_share": 25.66,
+    "social_share": 47.63,
+    "personal_share": 26.71,
+    "gdp_share": 6.72,
+    "per_capita": 6348.53
+   }
+  },
+  {
+   "province": "四川",
+   "y2022": {
+    "total_yi": 4690.59,
+    "gov_yi": 1245.16,
+    "social_yi": 2183.36,
+    "personal_yi": 1262.07,
+    "gov_share": 26.55,
+    "social_share": 46.55,
+    "personal_share": 26.91,
+    "gdp_share": 8.27,
+    "per_capita": 5601.38
+   },
+   "y2023": {
+    "total_yi": 4936.07,
+    "gov_yi": 1316.78,
+    "social_yi": 2295.07,
+    "personal_yi": 1324.23,
+    "gov_share": 26.68,
+    "social_share": 46.5,
+    "personal_share": 26.83,
+    "gdp_share": 8.21,
+    "per_capita": 5898.74
+   }
+  },
+  {
+   "province": "贵州",
+   "y2022": {
+    "total_yi": 1584.85,
+    "gov_yi": 611.09,
+    "social_yi": 591.25,
+    "personal_yi": 382.52,
+    "gov_share": 38.56,
+    "social_share": 37.31,
+    "personal_share": 24.14,
+    "gdp_share": 7.86,
+    "per_capita": 4110.08
+   },
+   "y2023": {
+    "total_yi": 1841.55,
+    "gov_yi": 668.82,
+    "social_yi": 707.7,
+    "personal_yi": 465.04,
+    "gov_share": 36.32,
+    "social_share": 38.43,
+    "personal_share": 25.25,
+    "gdp_share": 8.81,
+    "per_capita": 4764.69
+   }
+  },
+  {
+   "province": "云南",
+   "y2022": {
+    "total_yi": 2195.69,
+    "gov_yi": 760.99,
+    "social_yi": 843.27,
+    "personal_yi": 591.43,
+    "gov_share": 34.66,
+    "social_share": 38.41,
+    "personal_share": 26.94,
+    "gdp_share": 7.58,
+    "per_capita": 4678.65
+   },
+   "y2023": {
+    "total_yi": 2298.18,
+    "gov_yi": 809.99,
+    "social_yi": 869.79,
+    "personal_yi": 618.4,
+    "gov_share": 35.25,
+    "social_share": 37.85,
+    "personal_share": 26.91,
+    "gdp_share": 7.66,
+    "per_capita": 4918.0
+   }
+  },
+  {
+   "province": "西藏",
+   "y2022": {
+    "total_yi": 276.48,
+    "gov_yi": 196.42,
+    "social_yi": 56.52,
+    "personal_yi": 23.55,
+    "gov_share": 71.04,
+    "social_share": 20.44,
+    "personal_share": 8.52,
+    "gdp_share": 12.96,
+    "per_capita": 7595.58
+   },
+   "y2023": {
+    "total_yi": 290.15,
+    "gov_yi": 194.63,
+    "social_yi": 71.05,
+    "personal_yi": 24.47,
+    "gov_share": 67.08,
+    "social_share": 24.49,
+    "personal_share": 8.43,
+    "gdp_share": 12.13,
+    "per_capita": 7949.27
+   }
+  },
+  {
+   "province": "陕西",
+   "y2022": {
+    "total_yi": 2408.36,
+    "gov_yi": 690.25,
+    "social_yi": 1032.59,
+    "personal_yi": 685.52,
+    "gov_share": 28.66,
+    "social_share": 42.88,
+    "personal_share": 28.46,
+    "gdp_share": 7.35,
+    "per_capita": 6087.87
+   },
+   "y2023": {
+    "total_yi": 2609.02,
+    "gov_yi": 715.55,
+    "social_yi": 1164.25,
+    "personal_yi": 729.22,
+    "gov_share": 27.43,
+    "social_share": 44.62,
+    "personal_share": 27.95,
+    "gdp_share": 7.72,
+    "per_capita": 6601.78
+   }
+  },
+  {
+   "province": "甘肃",
+   "y2022": {
+    "total_yi": 1127.11,
+    "gov_yi": 418.29,
+    "social_yi": 394.17,
+    "personal_yi": 314.65,
+    "gov_share": 37.11,
+    "social_share": 34.97,
+    "personal_share": 27.92,
+    "gdp_share": 10.06,
+    "per_capita": 4522.16
+   },
+   "y2023": {
+    "total_yi": 1278.43,
+    "gov_yi": 469.54,
+    "social_yi": 454.15,
+    "personal_yi": 354.74,
+    "gov_share": 36.73,
+    "social_share": 35.52,
+    "personal_share": 27.75,
+    "gdp_share": 10.78,
+    "per_capita": 5185.32
+   }
+  },
+  {
+   "province": "青海",
+   "y2022": {
+    "total_yi": 398.81,
+    "gov_yi": 184.36,
+    "social_yi": 130.27,
+    "personal_yi": 84.17,
+    "gov_share": 46.23,
+    "social_share": 32.66,
+    "personal_share": 21.11,
+    "gdp_share": 11.05,
+    "per_capita": 6702.61
+   },
+   "y2023": {
+    "total_yi": 424.91,
+    "gov_yi": 211.21,
+    "social_yi": 131.67,
+    "personal_yi": 82.03,
+    "gov_share": 49.71,
+    "social_share": 30.99,
+    "personal_share": 19.31,
+    "gdp_share": 11.18,
+    "per_capita": 7153.35
+   }
+  },
+  {
+   "province": "宁夏",
+   "y2022": {
+    "total_yi": 453.53,
+    "gov_yi": 147.78,
+    "social_yi": 193.05,
+    "personal_yi": 112.7,
+    "gov_share": 32.59,
+    "social_share": 42.57,
+    "personal_share": 24.85,
+    "gdp_share": 8.95,
+    "per_capita": 6229.83
+   },
+   "y2023": {
+    "total_yi": 474.91,
+    "gov_yi": 156.89,
+    "social_yi": 196.39,
+    "personal_yi": 121.64,
+    "gov_share": 33.03,
+    "social_share": 41.35,
+    "personal_share": 25.61,
+    "gdp_share": 8.94,
+    "per_capita": 6514.59
+   }
+  },
+  {
+   "province": "新疆",
+   "y2022": {
+    "total_yi": 1724.05,
+    "gov_yi": 640.47,
+    "social_yi": 706.76,
+    "personal_yi": 376.81,
+    "gov_share": 37.15,
+    "social_share": 40.99,
+    "personal_share": 21.86,
+    "gdp_share": 9.72,
+    "per_capita": 6664.29
+   },
+   "y2023": {
+    "total_yi": 1765.24,
+    "gov_yi": 639.83,
+    "social_yi": 742.26,
+    "personal_yi": 383.16,
+    "gov_share": 36.25,
+    "social_share": 42.05,
+    "personal_share": 21.71,
+    "gdp_share": 9.23,
+    "per_capita": 6794.62
+   }
+  }
+ ]
+}
