@@ -70,8 +70,8 @@ SRC = [
      "https://ybj.fujian.gov.cn", "PDF 无价"),
     ("hainan", "海南", "blocked", "集采“供应清单”xlsx 只有“中选”标注，无价格列",
      "https://ybj.hainan.gov.cn", "表格无价"),
-    ("gansu", "甘肃", "blocked", "公告页附件带价（阳光挂网结果 xls），但官网对非浏览器请求返回 HTTP 412（WAF）",
-     "https://ylbz.gansu.gov.cn/ylbzj/c107125/", "WAF 拦截，需浏览器 ≈ 可采"),
+    ("gansu", "甘肃", "ok", "省公共资源交易中心《药品新增阳光挂网形式复核结果公示表》xls（申报最小包装价格）",
+     "https://ylbz.gansu.gov.cn/ylbzj/c107125/ypzbcg_list.shtml", "2025—2026 七批，站点有瑞数 WAF，正文经渲染抓取、附件走对象存储直链"),
     ("xinjiang", "新疆", "blocked", "价格联动处置表只列“最低价省份/审核结论”，不含金额",
      "http://ylbzj.xinjiang.gov.cn", "表格无价"),
 ]
