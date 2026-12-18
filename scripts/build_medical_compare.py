@@ -106,8 +106,37 @@ def looks_broken(name, price):
     return False
 
 
+def prune_outliers(prices, stats):
+    """口径守卫：同一项目里某省价低到全国中位的 1/15 以下且不超过 5 元，
+    多半不是真便宜，而是计价单位不同（次/小时/每部位）或原表把分类码当价格。
+    直接剔除该省值，不让它污染倍数榜；剔除数量打印出来可追溯。"""
+    if len(prices) < 3:
+        return prices
+    med = statistics.median(prices.values())
+    if med <= 5:
+        return prices
+    out = {}
+    for k, v in prices.items():
+        if v <= 5 and v < med / 15:
+            stats["drop"] += 1
+            if len(stats["ex"]) < 10:
+                stats["ex"].append((k, v, round(med, 1)))
+            continue
+        out[k] = v
+    return out
+
+
+OUT_STATS = {"drop": 0, "ex": []}
+
+
 def build_baskets(items_by_prov, prov_name):
     by_code, by_name = {}, {}
+    unit_idx = {}
+    for _k, _items in items_by_prov.items():
+        for _it in _items:
+            _c = str(_it.get("code") or "")
+            if len(_c) == 15 and _it.get("price"):
+                unit_idx.setdefault(_c, {}).setdefault(_k, norm_unit(_it.get("unit")))
     dropped = 0
     for key, items in items_by_prov.items():
         for it in items:
@@ -137,7 +166,8 @@ def build_baskets(items_by_prov, prov_name):
             continue
         code_baskets.append({"code": code,
                              "name": next((it["name"] for it in items_by_prov[next(iter(prices))] if str(it.get("code")) == code), ""),
-                             "p": prices})
+                             "p": prune_outliers(prices, OUT_STATS),
+                             "u": unit_idx.get(code, {})})
     code_baskets.sort(key=lambda b: -len(b["p"]))
 
     name_baskets = []
@@ -145,10 +175,12 @@ def build_baskets(items_by_prov, prov_name):
         if len(rows) < 4:
             continue
         name_baskets.append({"name": nm,
-                             "p": {k: v["p"] for k, v in rows.items()},
+                             "p": prune_outliers({k: v["p"] for k, v in rows.items()}, OUT_STATS),
                              "u": {k: v["u"] for k, v in rows.items()}})
     name_baskets.sort(key=lambda b: -len(b["p"]))
     print(f"   粗筛剔除 {dropped} 条明显抽错的价格")
+    if OUT_STATS["drop"]:
+        print(f"   口径守卫剔除 {OUT_STATS['drop']} 个省-价（低到中位 1/15 以下且 ≤5 元），例：{OUT_STATS['ex'][:4]}")
     return code_baskets[:4000], name_baskets[:4000]
 
 

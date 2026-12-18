@@ -149,9 +149,10 @@
 
     <div class="card">
       <h2>同一项目省际价差最大 TOP 20</h2>
-      <div class="stat">同一编码/同一项目，最贵省 ÷ 最便宜省的倍数。点任意一行，展开看<strong>所有有价的省份各收多少</strong>（按价格从低到高排，绿＝便宜、红＝贵）。</div>
+      <div class="stat">同一编码/同一项目，最贵省 ÷ 最便宜省的倍数。点任意一行，展开看<strong>所有有价的省份各收多少</strong>（按价格从低到高排，绿＝便宜、红＝贵）。<br>
+      <span class="mini">倍数特别大的（10 倍以上）先看“单位”列：标 ⚠ 表示各省计价单位不一致（次 / 小时 / 每部位 / 每床日），这类价差是口径差，不是同一件东西卖不同价；单位一致的才是真价差。</span></div>
       <table>
-        <thead><tr><th>项目</th><th style="width:104px">编码</th><th style="width:150px">最便宜（省 · 元）</th><th style="width:150px">最贵（省 · 元）</th><th class="num" style="width:64px">倍数</th><th class="num" style="width:60px">省数</th></tr></thead>
+        <thead><tr><th>项目</th><th style="width:104px">编码</th><th style="width:150px">最便宜（省 · 元）</th><th style="width:150px">最贵（省 · 元）</th><th style="width:56px">单位</th><th class="num" style="width:64px">倍数</th><th class="num" style="width:60px">省数</th></tr></thead>
         <tbody id="spreadBody"></tbody>
       </table>
     </div>
@@ -388,6 +389,18 @@
   }
 
   var SPREAD = [];
+  function unitCell(x) {
+    var u = x.u || {}, set = {}, parts = [];
+    Object.keys(u).forEach(function (k) {
+      if (!u[k]) return;
+      if (!set[u[k]]) { set[u[k]] = 1; parts.push(NAME[k] + '=' + u[k]); }
+    });
+    var kinds = Object.keys(set);
+    if (!kinds.length) return '—';
+    if (kinds.length === 1) return esc(kinds[0]);
+    return '<span title="各省单位不同：' + esc(parts.join('、')) + '" style="color:#c07000">⚠ ' + kinds.length + ' 种</span>';
+  }
+
   function renderSpread() {
     var rows = [];
     CODE_B.concat(NAME_B).forEach(function (b) {
@@ -399,9 +412,18 @@
       rows.push({
         name: b.name || b.code, code: b.code || '', lo: lo, hi: hi, r: hi / lo,
         loKey: ks[0], hiKey: ks[ks.length - 1],
-        list: ks.map(function (k) { return { k: k, v: b.p[k] }; })
+        list: ks.map(function (k) { return { k: k, v: b.p[k] }; }),
+        u: b.u || null
       });
     });
+    // 同项目名去重（code 篮子与 name 篮子会各出一条），保留覆盖省数多的
+    var byName = {};
+    rows.forEach(function (x) {
+      var k = (x.name || '').replace(/\s+/g, '');
+      var cur = byName[k];
+      if (!cur || x.list.length > cur.list.length || (x.code && !cur.code)) byName[k] = x;
+    });
+    rows = Object.keys(byName).map(function (k) { return byName[k]; });
     rows.sort(function (a, b) { return b.r - a.r; });
     SPREAD = rows.slice(0, 20);
     $('spreadBody').innerHTML = SPREAD.map(function (x, i) {
@@ -418,10 +440,11 @@
         '<td class="code">' + esc(x.code) + '</td>' +
         '<td>' + esc(NAME[x.loKey]) + ' <b class="price">' + fmt(x.lo) + '</b></td>' +
         '<td>' + esc(NAME[x.hiKey]) + ' <b class="price">' + fmt(x.hi) + '</b></td>' +
+        '<td class="mini">' + unitCell(x) + '</td>' +
         '<td class="num">×' + x.r.toFixed(1) + '</td>' +
         '<td class="num">' + x.list.length + '</td></tr>' +
-        '<tr class="sp-detail hidden" data-i="' + i + '"><td colspan="6"><div class="chips">' + chips + '</div></td></tr>';
-    }).join('') || '<tr><td colspan="6" class="sub">暂无可比数据</td></tr>';
+        '<tr class="sp-detail hidden" data-i="' + i + '"><td colspan="7"><div class="chips">' + chips + '</div></td></tr>';
+    }).join('') || '<tr><td colspan="7" class="sub">暂无可比数据</td></tr>';
   }
 
   $('spreadBody').addEventListener('click', function (e) {
