@@ -46,6 +46,7 @@ def clean_name(n):
 def main():
     buckets = {}   # norm -> {"name":,"code":,"p":{},"u":{},"c15":set()}
     prov_cn = {}
+    lab = {}       # 省 -> 检验类（含 25 章旧码）记录数
     tot = 0
     for f in sorted(SRC.glob("*.json")):
         try:
@@ -65,6 +66,8 @@ def main():
             code = str(it.get("code") or "")
             if is_addon(cann, code):
                 continue
+            if it.get("category") == "检验类" or code.startswith("25"):
+                lab[key] = lab.get(key, 0) + 1
             nm = norm_name(cann)
             if len(nm) < 3:
                 continue
@@ -99,6 +102,7 @@ def main():
             "names": len(items),
             "provinces": len(prov_cn),
             "median_price": round(statistics.median(allp), 2) if allp else None,
+            "lab_coverage": {"provinces": len(lab), "counts": lab},
             "note": "按项目名归并，不限省数；用于页面搜索，不等同于可比篮子",
         },
         "prov": prov_cn,

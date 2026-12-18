@@ -94,3 +94,36 @@ CI 在 `deploy-pages.yml` 里重跑上面这些，再把结果 `cp` 到 `app/dat
 - 安徽 .doc 走 `soffice -env:UserInstallation=file:///tmp/lo1 --headless --convert-to docx` 才能转（不加 UserInstallation 会报 no export filter）。
 - 浙江附件通过 `api-gateway/jpaas-web-server/download?fileUrl=<加密串>` 提供，需带 Referer 并 `html.unescape` 还原 `&amp;`。
 - 全省普遍现象：同码 ≠ 同内涵。浙江把 M 型超声按单项收 5 元，黑龙江按打包收 230 元，倍数榜里 >20 倍的先看单位列与备注。
+
+## 8. 检验类：为什么有些项目只有几个省，以及怎么补
+
+「搜维生素 / 过敏原只有 67 条」的根因有两层，都已处理：
+
+1. **搜索口径错**：`medical_compare.json` 里的 `code_baskets` / `name_baskets` 只装「跨省可比」的项目（同码 ≥3 省、同名 ≥4 省），
+   拿它当搜索池，命中数被硬性压到几十条。现在新增 `scripts/build_medical_index.py` → `data/medical_index.json`
+   （按项目名归并，1 省也收，43,686 条有价记录 → 12,794 个项目名），`medical.html` 的搜索框**先搜全量索引、再补可比篮子**，
+   条目上直接标「N 省 · 全量索引 / 可比篮子」。
+2. **检验类数据本身缺口**：国家医保局 2026-08-14 才发《检验类医疗服务价格项目立项指南（试行）》
+   （662 主项目 + 114 加收 + 7 扩展，共 783 项），各省在 2026 年底到 2027 年陆续落地。已落地的省才有"新国码检验价格"。
+
+已导入检验类价格的省（脚本 `scripts/import_lab_tests.py`，新增省用 `parse_generic` 按列语义自动识别）：
+
+| 省 | 来源 | 条数 | 价格口径 |
+|---|---|---|---|
+| 湖南 | ybj.hunan.gov.cn 2026-12-10 公示 | 783 | 在长部省属医疗机构价格 |
+| 江苏 | ybj.jiangsu.gov.cn 2026-12-15 公示 | 783 | 公示稿拟定价格 |
+| 江西 | ybj.jiangxi.gov.cn 征求意见 | 603 | 在昌省直医院价格 |
+| 宁夏 | ylbz.nx.gov.cn 2026-12-14 征求意见 | 783 | A 类（三级甲等最高限价） |
+| 青海 | ybj.qinghai.gov.cn 2026-11-18 通知 | 782 | 拟定价格（三级） |
+| 安徽 | ybj.ah.gov.cn 2026-10-16 征求意见 | 737 | 整合后价格（征求意见稿） |
+| 山东 | 山东省公立医疗机构价格(2023版) 检验章 | 378 | 驻济省属公立最高价 |
+| 河南 | ylbz.henan.gov.cn 2026-12-02 征求意见 | 658 | 拟定省级三甲价格 |
+
+另有 4 省（浙江、重庆、广西、海南）站内本来就有老目录 25 章检验项目价格，合计 3,000+ 条。
+统一口径下 **12 个省有检验价格**（`medical_index.json` 的 `meta.lab_coverage`）。
+
+尚未公布检验类立项指南价格的省（19 个）：北京、天津、河北、山西、内蒙古、辽宁、吉林、黑龙江、上海、福建、湖北、广东、四川、贵州、云南、西藏、陕西、甘肃、新疆。
+其中广东（`hsa.gd.gov.cn/hdjlpt/yjzj/answer/mobile/54681`，2026-12-10）与贵州（`ylbzj.guizhou.gov.cn/opinion/202612/tOpinion_22373.html`）
+已发征求意见稿但附件由前端 JS 动态取（页面 `attachments:[]`），直链拿不到；湖北、陕西只发过消化/病理/药学等类，检验类未单独发文。
+
+结论：检验类项目"只有几个省"不是抓漏，是各省价格表还没发；每落地一省，用 `parse_generic` 加一条即可并入。

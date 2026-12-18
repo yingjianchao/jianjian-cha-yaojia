@@ -270,7 +270,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var NAME = {};        // key -> 省名
   var LV = {};          // key -> level obj
-  var CODE_B = [], NAME_B = [], PROVS = [], DIAG = null, ALL_IDX = [], IDX_NAMES = 0;
+  var CODE_B = [], NAME_B = [], PROVS = [], DIAG = null, ALL_IDX = [], IDX_NAMES = 0, LAB_PROV = 0, LAB_COUNTS = {};
   var LIMIT = 300;
   var PROV_CN = {
     beijing: '北京', tianjin: '天津', hebei: '河北', shanxi: '山西', neimenggu: '内蒙古',
@@ -355,7 +355,8 @@
     $('covStat').innerHTML = '覆盖 ' + PROVS.length + ' 个省级单位，共 ' + items.toLocaleString() +
       ' 条项目记录（' + priced.toLocaleString() + ' 条带价格）｜同码可比值 ' + CODE_B.length +
       ' 组，同名可比值 ' + NAME_B.length + ' 组' +
-      (IDX_NAMES ? '｜上方搜索框走全量索引：' + IDX_NAMES.toLocaleString() + ' 个项目名（不限省数，搜“维生素”能看到所有公布过该项目的省）' : '') + extra;
+      (IDX_NAMES ? '｜上方搜索框走全量索引：' + IDX_NAMES.toLocaleString() + ' 个项目名（不限省数，搜“维生素”能看到所有公布过该项目的省）' : '') +
+      (LAB_PROV ? '｜检验类（含 25 章旧码）已有 ' + LAB_PROV + ' 个省落地，其余省医保局还没公布检验类立项指南价格表（2026-08 国家才发指南，各省 2026 年底至 2027 年陆续执行），所以搜检验类项目只会看到这几个省' : '') + extra;
   }
 
   // 全量项目索引：每个项目名 + 所有给了价的省，不限省数（搜索用，不做比价口径）
@@ -802,6 +803,9 @@
       return { name: x[0], code: x[1], p: x[2] || {}, u: x[3] || {}, idx: 1 };
     });
     IDX_NAMES = ALL_IDX.length;
+    var lc = (d.meta || {}).lab_coverage || {};
+    LAB_PROV = lc.provinces || 0;
+    LAB_COUNTS = lc.counts || {};
     renderCovStat();
     var q0 = new URLSearchParams(location.search).get('q');
     if (q0) { var h = suggestion(q0); if (h.length) showPick(h[0], !h[0].code); }
