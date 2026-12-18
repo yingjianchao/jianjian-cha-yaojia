@@ -343,10 +343,13 @@
     var extra = '';
     if (DIAG && DIAG.code_len_dist) {
       var d15 = DIAG.code_len_dist['15'] || 0;
+      var mp = DIAG.mapped || {};
+      var mpTxt = mp.records ? '，其中 ' + mp.records.toLocaleString() + ' 条旧码记录已通过各省医保局公开的《项目映射关系表》对到国家码（覆盖 ' +
+        mp.provinces + ' 省、字典 ' + (mp.dict_names || 0).toLocaleString() + ' 个名）' : '';
       extra = '。<br><span class="mini">为什么只有这些能比：带价记录里只有 ' + d15.toLocaleString() +
-        ' 条用了国家 15 位编码，其余是各省旧目录编码（9 / 11 / 8 位，各省自成一套，跨省对不上号）；' +
-        '另有 ' + (DIAG.addon_excluded || 0).toLocaleString() + ' 条「加收 / 扩展」项不构成独立价格，不参与比价。' +
-        '所以同码能比的 1,540 组已经是国码口径下“能对上的全部”，不是抽样；换成同名口径能扩到 ' +
+        ' 条原表就用了国家 15 位编码，其余是各省旧目录编码（9 / 11 / 8 位，各省自成一套，跨省对不上号）' + mpTxt +
+        '；另有 ' + (DIAG.addon_excluded || 0).toLocaleString() + ' 条「加收 / 扩展」项不构成独立价格，不参与比价。' +
+        '同码 ' + CODE_B.length.toLocaleString() + ' 组是国码口径下“能对上的全部”，不是抽样；换成同名口径能扩到 ' +
         NAME_B.length.toLocaleString() + ' 组，但同名会比进单位不同、内涵不同的项目，得看“单位”列自己判断。</span>';
     }
     $('covStat').innerHTML = '覆盖 ' + PROVS.length + ' 个省级单位，共 ' + items.toLocaleString() +

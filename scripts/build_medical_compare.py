@@ -18,6 +18,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "medical_services"
 OUT = ROOT / "data" / "medical_compare.json"
+DICT_PATH = ROOT / "data" / "name_code_dict.json"
+
+
+def load_name2code():
+    """各省官方映射关系表汇总出的「项目名 → 国码」。用官方桥，不做字符串猜测。"""
+    if not DICT_PATH.exists():
+        return {}
+    try:
+        d = json.loads(DICT_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return d.get("by_name") or {}
 
 PROV_ORDER = [
     ("zhejiang", "浙江"), ("jiangsu", "江苏"), ("shanghai", "上海"), ("beijing", "北京"),
@@ -127,16 +139,29 @@ def prune_outliers(prices, stats):
 
 
 OUT_STATS = {"drop": 0, "ex": []}
+MAPPED_STATS = {}
 
 
 def build_baskets(items_by_prov, prov_name):
     by_code, by_name = {}, {}
     unit_idx = {}
+    name2code = load_name2code()
+    code_name = {}
+    mapped = {"records": 0, "provinces": set()}
+
+    def eff_code(code, name):
+        """非 15 位码：查官方映射关系表汇总出的「名 → 国码」，命中才算，不猜。"""
+        if len(code) == 15:
+            return code
+        return name2code.get(norm_name(name), "")
+
     for _k, _items in items_by_prov.items():
         for _it in _items:
             _c = str(_it.get("code") or "")
-            if len(_c) == 15 and _it.get("price"):
-                unit_idx.setdefault(_c, {}).setdefault(_k, norm_unit(_it.get("unit")))
+            _e = eff_code(_c, _it.get("name"))
+            if len(_e) == 15 and _it.get("price"):
+                unit_idx.setdefault(_e, {}).setdefault(_k, norm_unit(_it.get("unit")))
+                code_name.setdefault(_e, _it.get("name"))
     dropped = 0
     for key, items in items_by_prov.items():
         for it in items:
@@ -149,8 +174,14 @@ def build_baskets(items_by_prov, prov_name):
             code = str(it.get("code") or "")
             if is_addon(it.get("name"), code):
                 continue
-            if len(code) == 15:
-                by_code.setdefault(code, {})[key] = price
+            ec = eff_code(code, it.get("name"))
+            if len(ec) == 15:
+                slot = by_code.setdefault(ec, {})
+                if key not in slot:  # 真实国码优先，映射值只在缺位时补
+                    slot[key] = price
+                    if len(code) != 15:
+                        mapped["records"] += 1
+                        mapped["provinces"].add(key)
             nm = norm_name(it.get("name"))
             un = norm_unit(it.get("unit"))
             # 名称口径按“项目名”合并（不计单位），单位仅作展示：各省单位栏五花八门，计入单位会把
@@ -160,12 +191,15 @@ def build_baskets(items_by_prov, prov_name):
                 if key not in d or price < d[key]["p"]:
                     d[key] = {"p": price, "u": un}
 
+    MAPPED_STATS.update({"records": mapped["records"],
+                         "provinces": len(mapped["provinces"]),
+                         "dict_names": len(name2code)})
     code_baskets = []
     for code, prices in by_code.items():
         if len(prices) < 3:
             continue
         code_baskets.append({"code": code,
-                             "name": next((it["name"] for it in items_by_prov[next(iter(prices))] if str(it.get("code")) == code), ""),
+                             "name": code_name.get(code, ""),
                              "p": prune_outliers(prices, OUT_STATS),
                              "u": unit_idx.get(code, {})})
     code_baskets.sort(key=lambda b: -len(b["p"]))
@@ -274,7 +308,7 @@ def main():
         "levels": lv,
         "missing": [m for m in MISSING
                     if not any(p["province"] == m["province"] and p["count"] > 0 for p in provinces)],
-        "diag": diag_stats(items_by_prov),
+        "diag": {**diag_stats(items_by_prov), "mapped": MAPPED_STATS},
         "code_baskets": code_b,
         "name_baskets": name_b,
     }
