@@ -270,7 +270,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var NAME = {};        // key -> 省名
   var LV = {};          // key -> level obj
-  var CODE_B = [], NAME_B = [], PROVS = [], DIAG = null;
+  var CODE_B = [], NAME_B = [], PROVS = [], DIAG = null, ALL_IDX = [], IDX_NAMES = 0;
   var LIMIT = 300;
   var PROV_CN = {
     beijing: '北京', tianjin: '天津', hebei: '河北', shanxi: '山西', neimenggu: '内蒙古',
@@ -354,24 +354,35 @@
     }
     $('covStat').innerHTML = '覆盖 ' + PROVS.length + ' 个省级单位，共 ' + items.toLocaleString() +
       ' 条项目记录（' + priced.toLocaleString() + ' 条带价格）｜同码可比值 ' + CODE_B.length +
-      ' 组，同名可比值 ' + NAME_B.length + ' 组' + extra;
+      ' 组，同名可比值 ' + NAME_B.length + ' 组' +
+      (IDX_NAMES ? '｜上方搜索框走全量索引：' + IDX_NAMES.toLocaleString() + ' 个项目名（不限省数，搜“维生素”能看到所有公布过该项目的省）' : '') + extra;
   }
 
+  // 全量项目索引：每个项目名 + 所有给了价的省，不限省数（搜索用，不做比价口径）
   function suggestion(q) {
     q = q.toLowerCase();
+    var hits = [], seen = {};
+    function push(b) {
+      var k = (b.name || '') + '|' + (b.code || '');
+      if (seen[k]) return false;
+      seen[k] = 1;
+      hits.push(b);
+      return true;
+    }
+    // 1) 先搜全量索引：搜得到 = 全国至少一个省公布过这个项目
+    var idx = ALL_IDX.filter(function (b) {
+      var nm = (b.name || '').toLowerCase(), cd = b.code || '';
+      return nm.indexOf(q) >= 0 || (cd && cd.indexOf(q) >= 0);
+    }).sort(function (a, c) { return Object.keys(c.p).length - Object.keys(a.p).length; });
+    idx.forEach(function (b) { if (hits.length < 40) push(b); });
+    // 2) 再补“可比篮子”（同码/同名），篮子有单位口径信息，优先展示可比口径
     var mode = $('fCat').value;
     var pools = mode === 'name' ? [NAME_B, CODE_B] : [CODE_B, NAME_B];
-    var hits = [], seen = {};
     pools.forEach(function (pool) {
-      for (var i = 0; i < pool.length && hits.length < 40; i++) {
+      for (var i = 0; i < pool.length && hits.length < 60; i++) {
         var b = pool[i];
         var nm = (b.name || '').toLowerCase(), cd = (b.code || '');
-        if (nm.indexOf(q) >= 0 || (cd && cd.indexOf(q) >= 0)) {
-          var k = (b.name || b.code) + '|' + (b.code ? 'c' : 'n');
-          if (seen[k]) continue;
-          seen[k] = 1;
-          hits.push(b);
-        }
+        if (nm.indexOf(q) >= 0 || (cd && cd.indexOf(q) >= 0)) push(b);
       }
     });
     return hits;
@@ -737,8 +748,8 @@
       var n = Object.keys(b.p).length;
       return '<div data-i="' + i + '"><b>' + esc(b.name || b.code) + '</b>' +
         (b.code ? ' <span class="code">' + esc(b.code) + '</span>' : '') +
-        ' <span class="mini">' + n + ' 省</span></div>';
-    }).join('') || '<div class="mini" style="padding:8px 10px">没找到，换个词试试</div>';
+        ' <span class="mini">' + n + ' 省' + (b.idx ? ' · 全量索引' : ' · 可比篮子') + '</span></div>';
+    }).join('') || '<div class="mini" style="padding:8px 10px">全量索引里也没有这个项目名：可能各省还没公布（检验类立项指南 2026-08 才发布，各省陆续落地），换个说法或只输关键词试试</div>';
     $('sug').style.display = 'block';
     Array.prototype.forEach.call($('sug').children, function (el) {
       el.addEventListener('click', function () {
@@ -785,6 +796,16 @@
       return '<option value="' + esc(p.key) + '">' + esc(p.province) + '（' + p.count + ' 项）</option>';
     }).join('');
   }).catch(function () { $('covStat').textContent = '对比数据加载失败'; });
+
+  fetch('data/medical_index.json').then(function (r) { return r.json(); }).then(function (d) {
+    ALL_IDX = (d.items || []).map(function (x) {
+      return { name: x[0], code: x[1], p: x[2] || {}, u: x[3] || {}, idx: 1 };
+    });
+    IDX_NAMES = ALL_IDX.length;
+    renderCovStat();
+    var q0 = new URLSearchParams(location.search).get('q');
+    if (q0) { var h = suggestion(q0); if (h.length) showPick(h[0], !h[0].code); }
+  }).catch(function () { ALL_IDX = []; });
 
   fetch('data/index.json').then(function (r) { return r.json(); }).then(function (d) { IDX = d; renderPc(); })
     .catch(function () { $('pcFinding').textContent = '省份指数数据加载失败'; });

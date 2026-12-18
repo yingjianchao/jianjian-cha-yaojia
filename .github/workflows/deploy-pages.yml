@@ -26,6 +26,8 @@ jobs:
         run: python scripts/build_index.py
       - name: Build medical national comparison
         run: python scripts/build_medical_compare.py
+      - name: Build medical full project index (全量搜索索引)
+        run: python scripts/build_medical_index.py
       - name: Build drug caps (挂网价/支付标准)
         run: python scripts/build_drug_caps.py
       - name: Build overall index (医疗服务 + 药品)
@@ -42,6 +44,7 @@ jobs:
           cp data/overview.json app/data/overview.json 2>/dev/null || true
           cp data/extra_prices.json app/data/extra_prices.json
           cp data/medical_compare.json app/data/medical_compare.json 2>/dev/null || true
+          cp data/medical_index.json app/data/medical_index.json 2>/dev/null || true
           cp data/drug_caps.json app/data/drug_caps.json 2>/dev/null || true
           cp data/drug_coverage.json app/data/drug_coverage.json 2>/dev/null || true
           cp data/percapita_health.json app/data/percapita_health.json 2>/dev/null || true
