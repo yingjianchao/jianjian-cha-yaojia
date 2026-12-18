@@ -416,15 +416,25 @@
   function renderSpread() {
     var rows = [];
     CODE_B.concat(NAME_B).forEach(function (b) {
-      var ks = Object.keys(b.p).filter(function (k) { return NAME[k] && b.p[k] > 0; });
+      var pool = b.p, uNote = '';
+      // 单位口径守卫：同一项目各省计价单位不一致（次/小时/日、牙/牙位…）时，只用主导单位的那批省比，
+      // 否则“低 60 倍”多半是单位不同而不是真便宜
+      if (b.uk > 1 && b.umain) {
+        pool = {};
+        Object.keys(b.p).forEach(function (k) {
+          if ((b.u || {})[k] === b.umain) pool[k] = b.p[k];
+        });
+        uNote = '单位有 ' + b.uk + ' 种，仅比「' + b.umain + '」口径的省';
+      }
+      var ks = Object.keys(pool).filter(function (k) { return NAME[k] && pool[k] > 0; });
       if (ks.length < 5) return;
-      ks.sort(function (x, y) { return b.p[x] - b.p[y]; });
-      var lo = b.p[ks[0]], hi = b.p[ks[ks.length - 1]];
+      ks.sort(function (x, y) { return pool[x] - pool[y]; });
+      var lo = pool[ks[0]], hi = pool[ks[ks.length - 1]];
       if (!lo || hi / lo < 3 || hi / lo > 60) return;
       rows.push({
         name: b.name || b.code, code: b.code || '', lo: lo, hi: hi, r: hi / lo,
-        loKey: ks[0], hiKey: ks[ks.length - 1],
-        list: ks.map(function (k) { return { k: k, v: b.p[k] }; }),
+        loKey: ks[0], hiKey: ks[ks.length - 1], uNote: uNote,
+        list: ks.map(function (k) { return { k: k, v: pool[k] }; }),
         u: b.u || null
       });
     });
@@ -452,7 +462,7 @@
         '<td class="code">' + esc(x.code) + '</td>' +
         '<td>' + esc(NAME[x.loKey]) + ' <b class="price">' + fmt(x.lo) + '</b></td>' +
         '<td>' + esc(NAME[x.hiKey]) + ' <b class="price">' + fmt(x.hi) + '</b></td>' +
-        '<td class="mini">' + unitCell(x) + '</td>' +
+        '<td class="mini">' + unitCell(x) + (x.uNote ? '<br><span style="color:#c07000;font-size:11px">' + esc(x.uNote) + '</span>' : '') + '</td>' +
         '<td class="num">×' + x.r.toFixed(1) + '</td>' +
         '<td class="num">' + x.list.length + '</td></tr>' +
         '<tr class="sp-detail hidden" data-i="' + i + '"><td colspan="7"><div class="chips">' + chips + '</div></td></tr>';

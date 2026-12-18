@@ -53,6 +53,15 @@ def iter_sheets(path):
     try:
         if path.suffix.lower() in (".xlsx", ".xls"):
             yield pd.read_excel(path, header=None, dtype=str, sheet_name=0).fillna("")
+        elif path.suffix.lower() == ".pdf":
+            import pdfplumber
+
+            with pdfplumber.open(str(path)) as pdf:
+                for pg in pdf.pages:
+                    for t in pg.extract_tables() or []:
+                        if t and len(t) >= 2:
+                            rows = [[(c or "").replace("\n", "").strip() for c in r] for r in t]
+                            yield pd.DataFrame(rows, dtype=str).fillna("")
         elif path.suffix.lower() == ".docx":
             import docx
 
@@ -116,7 +125,7 @@ def main():
     seen_prov = {}
     for prov_dir in sorted(p for p in MAP_ROOT.glob("dl/*") if p.is_dir()):
         prov = prov_dir.name
-        files = sorted([f for f in prov_dir.iterdir() if f.suffix.lower() in (".xlsx", ".xls")])
+        files = sorted([f for f in prov_dir.iterdir() if f.suffix.lower() in (".xlsx", ".xls", ".pdf")])
         conv = MAP_ROOT / "conv" / prov
         if conv.is_dir():
             files += sorted([f for f in conv.iterdir() if f.suffix.lower() == ".docx"])

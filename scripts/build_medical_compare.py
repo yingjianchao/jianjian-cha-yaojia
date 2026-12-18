@@ -129,7 +129,7 @@ def prune_outliers(prices, stats):
         return prices
     out = {}
     for k, v in prices.items():
-        if v <= 5 and v < med / 15:
+        if v <= 5 and v < med / 10:
             stats["drop"] += 1
             if len(stats["ex"]) < 10:
                 stats["ex"].append((k, v, round(med, 1)))
@@ -198,10 +198,15 @@ def build_baskets(items_by_prov, prov_name):
     for code, prices in by_code.items():
         if len(prices) < 3:
             continue
+        uu = {k: v for k, v in unit_idx.get(code, {}).items() if v}
+        kinds = sorted(set(uu.values()))
+        umain = max(set(uu.values()), key=list(uu.values()).count) if uu else ""
         code_baskets.append({"code": code,
                              "name": code_name.get(code, ""),
                              "p": prune_outliers(prices, OUT_STATS),
-                             "u": unit_idx.get(code, {})})
+                             "u": unit_idx.get(code, {}),
+                             "uk": len(kinds),          # 单位种类数
+                             "umain": umain})           # 主导单位
     code_baskets.sort(key=lambda b: -len(b["p"]))
 
     name_baskets = []
