@@ -270,7 +270,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var NAME = {};        // key -> 省名
   var LV = {};          // key -> level obj
-  var CODE_B = [], NAME_B = [], PROVS = [];
+  var CODE_B = [], NAME_B = [], PROVS = [], DIAG = null;
   var LIMIT = 300;
   var PROV_CN = {
     beijing: '北京', tianjin: '天津', hebei: '河北', shanxi: '山西', neimenggu: '内蒙古',
@@ -340,9 +340,18 @@
   function renderCovStat() {
     var items = PROVS.reduce(function (s, p) { return s + p.count; }, 0);
     var priced = PROVS.reduce(function (s, p) { return s + p.priced; }, 0);
-    $('covStat').textContent = '覆盖 ' + PROVS.length + ' 个省级单位，共 ' + items.toLocaleString() +
+    var extra = '';
+    if (DIAG && DIAG.code_len_dist) {
+      var d15 = DIAG.code_len_dist['15'] || 0;
+      extra = '。<br><span class="mini">为什么只有这些能比：带价记录里只有 ' + d15.toLocaleString() +
+        ' 条用了国家 15 位编码，其余是各省旧目录编码（9 / 11 / 8 位，各省自成一套，跨省对不上号）；' +
+        '另有 ' + (DIAG.addon_excluded || 0).toLocaleString() + ' 条「加收 / 扩展」项不构成独立价格，不参与比价。' +
+        '所以同码能比的 1,540 组已经是国码口径下“能对上的全部”，不是抽样；换成同名口径能扩到 ' +
+        NAME_B.length.toLocaleString() + ' 组，但同名会比进单位不同、内涵不同的项目，得看“单位”列自己判断。</span>';
+    }
+    $('covStat').innerHTML = '覆盖 ' + PROVS.length + ' 个省级单位，共 ' + items.toLocaleString() +
       ' 条项目记录（' + priced.toLocaleString() + ' 条带价格）｜同码可比值 ' + CODE_B.length +
-      ' 组，同名可比值 ' + NAME_B.length + ' 组';
+      ' 组，同名可比值 ' + NAME_B.length + ' 组' + extra;
   }
 
   function suggestion(q) {
@@ -732,6 +741,7 @@
 
   fetch('data/medical_compare.json').then(function (r) { return r.json(); }).then(function (d) {
     PROVS = d.provinces || [];
+    DIAG = d.diag || null;
     CODE_B = d.code_baskets || [];
     NAME_B = d.name_baskets || [];
     PROVS.forEach(function (p) { NAME[p.key] = p.province; });

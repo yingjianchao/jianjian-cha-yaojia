@@ -178,10 +178,18 @@ def build_baskets(items_by_prov, prov_name):
                              "p": prune_outliers({k: v["p"] for k, v in rows.items()}, OUT_STATS),
                              "u": {k: v["u"] for k, v in rows.items()}})
     name_baskets.sort(key=lambda b: -len(b["p"]))
+    lens = {}
+    for _items in items_by_prov.values():
+        for _it in _items:
+            if _it.get("price"):
+                L = len(str(_it.get("code") or ""))
+                lens[L] = lens.get(L, 0) + 1
     print(f"   粗筛剔除 {dropped} 条明显抽错的价格")
+    print(f"   编码位数分布（带价）：{dict(sorted(lens.items(), key=lambda x: -x[1])[:6])}")
+    print(f"   同码篮子 {len(code_baskets)} 组（15 位国码/≥3 省）｜同名篮子 {len(name_baskets)} 组（≥4 省）")
     if OUT_STATS["drop"]:
         print(f"   口径守卫剔除 {OUT_STATS['drop']} 个省-价（低到中位 1/15 以下且 ≤5 元），例：{OUT_STATS['ex'][:4]}")
-    return code_baskets[:4000], name_baskets[:4000]
+    return code_baskets[:8000], name_baskets[:8000]
 
 
 def levels(baskets, provinces):
@@ -227,6 +235,25 @@ MISSING = [
 ]
 
 
+def diag_stats(items_by_prov):
+    """给页面用的“为什么可比的少”诊断：编码位数分布、加收排除数。"""
+    lens, addon, tot, priced = {}, 0, 0, 0
+    for items in items_by_prov.values():
+        for it in items:
+            tot += 1
+            pr = it.get("price")
+            if not pr:
+                continue
+            priced += 1
+            L = str(len(str(it.get("code") or "")))
+            lens[L] = lens.get(L, 0) + 1
+            if is_addon(it.get("name"), it.get("code")):
+                addon += 1
+    order = sorted(lens.items(), key=lambda x: -x[1])[:6]
+    return {"records": tot, "priced": priced, "code_len_dist": {k: v for k, v in order},
+            "addon_excluded": addon}
+
+
 def main():
     provinces, items_by_prov = load()
     code_b, name_b = build_baskets(items_by_prov, provinces)
@@ -239,6 +266,7 @@ def main():
             "items": sum(p["count"] for p in provinces),
             "priced": sum(p["priced"] for p in provinces),
             "code_baskets": len(code_b),
+
             "name_baskets": len(name_b),
             "method": "同码/同名项目跨省比对：单省价 ÷ 全国中位价，取比值（0.2–5 倍区间）的几何均值 = 价格水平指数（100=全国中位，可比值<5 项不计）",
         },
@@ -246,6 +274,7 @@ def main():
         "levels": lv,
         "missing": [m for m in MISSING
                     if not any(p["province"] == m["province"] and p["count"] > 0 for p in provinces)],
+        "diag": diag_stats(items_by_prov),
         "code_baskets": code_b,
         "name_baskets": name_b,
     }
