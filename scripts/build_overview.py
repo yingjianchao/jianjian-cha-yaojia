@@ -195,7 +195,7 @@ for name in sorted(set(list(med_lv.keys()) + list(drug.keys()))):
         rec["basis_note"] = "仅药品"
 
     # 历史轨迹
-    idx2026 = interp((o or {}).get("history", {}).get("drug"), 2026) if o else None
+    idx2026 = interp((o or {}).get("history"), 2026) if o else None
     hist = {"all": {}, "med": {}, "drug": {}}
     for y in years:
         dv = None
@@ -203,7 +203,7 @@ for name in sorted(set(list(med_lv.keys()) + list(drug.keys()))):
             if y == 2026 or not idx2026:
                 dv = rec["drug"]
             else:
-                hy = interp((o.get("history") or {}).get("drug"), y)
+                hy = interp((o.get("history") or {}), y)
                 dv = round(rec["drug"] * (hy / idx2026), 1) if hy else rec["drug"]
         hist["med"][str(y)] = rec["med"]
         hist["drug"][str(y)] = dv

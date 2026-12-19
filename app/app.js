@@ -197,10 +197,11 @@
     state.years = years;
     $('yearSlider').max = String(years.length - 1);
     $('yearSlider').value = String(years.length - 1);
-    $('ticks').innerHTML = years.map(function (y, i) {
-      // 逐年 47 档时标签太密：只给「逢 5」和首尾年份留标签，其余留空位保证点击对齐
-      var show = (y.year % 5 === 0) || i === 0 || i === years.length - 1;
-      return '<span data-i="' + i + '"' + (show ? '' : ' class="dim"') + '>' + y.year + '</span>';
+    // 逐年 47 档：刻度只画「逢 5」和首尾年份（11 个），否则一行挤不下、会被裁掉
+    $('ticks').innerHTML = years.filter(function (y, i) {
+      return (y.year % 5 === 0) || i === 0 || i === years.length - 1;
+    }).map(function (y) {
+      return '<span data-i="' + years.indexOf(y) + '">' + y.year + '</span>';
     }).join('');
     setYearIndex(years.length - 1, false);
   }
