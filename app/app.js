@@ -143,6 +143,62 @@
 
   /* ---------------- 提示框 ---------------- */
   var tipEl = $('tip');
+  // 价格去掉无意义的小数尾巴：180.0 -> 180，82.5 -> 82.5
+  function fmtP(v) {
+    if (v == null) return '—';
+    var n = Number(v);
+    if (!isFinite(n)) return '—';
+    return (Math.abs(n - Math.round(n)) < 0.05) ? String(Math.round(n)) : n.toFixed(1);
+  }
+
+  function profileOf(provName) {
+    if (!state.profile) return null;
+    if (state.provKeyByName && state.provKeyByName[provName]) return state.profile[state.provKeyByName[provName]] || null;
+    var hit = null;
+    Object.keys(state.profile).forEach(function (k) {
+      if (state.profile[k].name === provName) hit = state.profile[k];
+    });
+    return hit;
+  }
+
+  // 「这省干什么便宜、干什么贵」——鼠标碰上去就能看到
+  function profileHtml(provName) {
+    var pf = profileOf(provName);
+    if (!pf) return '';
+    function cls(idx) { return idx < 100 ? 'down' : 'up'; }
+    function line(tag, arr) {
+      if (!arr || !arr.length) return '';
+      var txt = arr.map(function (c) {
+        return c.label + ' <i' + (c.idx < 100 ? ' class="down"' : ' class="up"') + '>' + fmt(c.idx) + '</i>';
+      }).join('、');
+      return '<div class="pc-line"><b class="t ' + tag + '">' + (tag === 'down' ? '便宜' : '贵') + '</b><span>' + txt + '</span></div>';
+    }
+    var out = '<div class="pc">';
+    if (pf.cheap && pf.cheap.length) {
+      out += line('down', pf.cheap);
+    } else if (pf.low && pf.low.length) {
+      var lo = pf.low[0];
+      var txt = lo.idx <= 100
+        ? '没有明显便宜的项目类别，最便宜的 ' + lo.label + ' 也就是持平（<i>' + fmt(lo.idx) + '</i>）'
+        : '医疗项目整体偏贵，没有便宜的类别；最便宜的是 ' + lo.label + ' <i>' + fmt(lo.idx) + '</i>';
+      out += '<div class="pc-line"><b class="t flat">无便宜项</b><span>' + txt + '</span></div>';
+    }
+    if (pf.dear && pf.dear.length) out += line('up', pf.dear);
+
+    // 挑一条最能说明问题的项目当例子（优先贵的，冲击力更强）
+    var eg = null;
+    (pf.dear || []).concat(pf.cheap || []).forEach(function (c) {
+      if (eg || !c.examples || !c.examples.length) return;
+      eg = c.examples[0];
+    });
+    if (eg) {
+      var unit = eg.unit ? ' 元/' + eg.unit : ' 元';
+      out += '<div class="pc-eg">例：' + eg.name + ' <b>' + fmtP(eg.price) + unit + '</b>，全国中位 ' + fmtP(eg.median) + unit + '</div>';
+    }
+    out += '</div>';
+    return out;
+  }
+
   function showTip(d, x, y, pinned) {
     if (!d) return;
     var idx = d.index;
@@ -152,25 +208,27 @@
 
     var rows = '';
     if (o) {
-      rows += '<div class="row">综合水平 <b>' + fmt(o.all) + '</b>（100＝全国中位）</div>';
       rows += '<div class="row">医疗服务 <b>' + (o.med == null ? '无数据' : fmt(o.med)) + '</b>' +
-        (o.med_baskets ? '（' + o.med_baskets + ' 个可比项目）' : '') + '</div>';
+        (o.med_baskets ? '（' + o.med_baskets + ' 项可比）' : '') + '</div>';
       rows += '<div class="row">药品 <b>' + (o.drug == null ? '无公开价' : fmt(o.drug)) + '</b>' +
-        (o.drug_records ? '（' + o.drug_records + ' 条记录）' : '') + '</div>';
-      if (o.basis_note) rows += '<div class="row">本省口径 <b>' + o.basis_note + '</b></div>';
-      if (o.drug_basis) rows += '<div class="row">药品口径 <b>' + o.drug_basis + '</b></div>';
+        (o.drug_records ? '（' + o.drug_records + ' 条）' : '') + '</div>';
     } else {
       rows += '<div class="row">记录数 <b>' + d.records + '</b></div>';
     }
-    var hint = '当前显示：' + MODE_NAME[state.mode] + '；' +
-      (state.year === 2026
-        ? '数值 100 表示与全国中位持平，越低越「夯」。'
-        : '历史年份除药品外为模型推演，不是历史价。');
+    var pfh = profileOf(d.province);
+    var hint = '100＝全国中位，越低越「夯」。';
+    if (o && o.basis_note) hint += '本省口径：' + o.basis_note + '。';
+    if (pfh && pfh.cats && pfh.cats.length) {
+      var n = pfh.cats.map(function (c) { return c.n; }).reduce(function (a, b) { return a + b; }, 0);
+      hint += '分类样本 ' + n + ' 项。';
+    }
+    if (state.year !== 2026) hint += '历史年份为模型推演，不是历史价。';
 
     tipEl.innerHTML =
       '<h3><span>' + d.province + '</span><span style="color:' + colorOf(idx) + '">' + yearTag + '</span></h3>' +
       '<div class="big" style="color:' + colorOf(idx) + '">' + fmt(idx) + '</div>' +
       rows +
+      profileHtml(d.province) +
       '<div class="hint">' + hint + '</div>';
     tipEl.classList.add('show');
     tipEl.dataset.pinned = pinned ? '1' : '0';
@@ -186,7 +244,17 @@
     tipEl.style.top = Math.max(12, top) + 'px';
   }
 
-  function hideTip() { tipEl.classList.remove('show'); }
+  function hideTip() {
+    // 点按钉住的提示不要被一次 pointerleave / 鼠标划过就清掉，否则手机上点了看不见
+    if (tipEl.dataset.pinned === '1') return;
+    tipEl.classList.remove('show');
+  }
+
+  // 重新按下地图时先解除钉住，方便拖动和继续选别的省
+  (function () {
+    var cv = $('gl');
+    if (cv) cv.addEventListener('pointerdown', function () { tipEl.dataset.pinned = '0'; }, { passive: true });
+  })();
 
   /* ---------------- 时间轴 ---------------- */
   function renderTimeline() {
@@ -485,6 +553,12 @@
         '<p>山东是<b>结构性偏贵</b>，不是解析错误：①手术治疗类（国家码 0133）同码项目中位价高出全国约 <b>23%</b>，综合诊查类（0112）高约 <b>18%</b>；②但基础项目反而不贵，例如阑尾切除术山东 2400 元 vs 北京 1560 元属偏贵，而吸痰护理山东 10 元 vs 浙江 30 元、经胃镜食管静脉曲张治疗山东 960 元 vs 黑龙江 2160 元反而更便宜；③原先把国家码合并了多个旧子项、山东按整包报价的篮子（如「上消化道内镜检查费」370 元 vs 其他省只报旧码「硬性食管镜」45 元）排除在指数外，共剔除 <b>' + ((m.index_guard && (m.index_guard.baskets_dropped_code != null ? m.index_guard.baskets_dropped_code : m.index_guard.baskets_dropped)) || 0).toLocaleString() + '</b> 个同码篮子（另有同名篮子 1,989 个同样剔除），山东指数因此从 139 回落到 ' +
         (function () { var o = state.ovBy && state.ovBy['山东']; return o && o.med != null ? o.med : ''; })() + '。</p>' +
         '<p>另外注意：山东、山西等省的<b>药品</b>可比篮子不足 5 个，未纳入药品侧，所以它们的「综合」实际只等于「医疗服务」那一侧（地图提示会标「仅医疗」），跨省对比请切到同一口径看。</p>' +
+        '<h3>「什么便宜、什么贵」是怎么算的</h3>' +
+        '<p>鼠标（手机上是手指）点到某个省，会弹出该省的分项画像。做法是：把同一个国家码的项目跨省比价，取各省中位价当基准，' +
+        '把「本省价 ÷ 全国中位」按<b>项目类别</b>做几何平均 ×100 —— 例：某省「做检查」这一类 <b>90</b>，表示这类项目整体比全国中位便宜 10%；' +
+        '<b>129</b> 表示贵 29%。类别按项目名归并：做检查（化验/CT/核磁/B超）、开刀做手术、住院护理打针、挂号诊查、针灸推拿、看牙、生娃、麻醉、透析、康复、心理。</p>' +
+        '<p>只有<b>可比项目满 8 个</b>的类别才下结论，差 3 个点以内算持平不列出；一个类别都没有低于 97 的，就直接写「没有便宜的类别」，不硬凑。' +
+        '举例项目只用 30—1500 元、价差 12% 以上的常见项目，太贵的特大手术同名不同内涵，容易误读，不拿来做例子。</p>' +
         '<div class="warn">数据均来自省级医保局/招采平台公开页面，未公开的省份不做编造。跨省比较受各省公布口径（省属/三级/全省基准）影响，结论看量级不看小数点。本页不构成就医购药建议。</div>';
     } else {
       var w = d.weights;
@@ -537,10 +611,16 @@
   Promise.all([
     fetch('data/index.json').then(function (r) { if (!r.ok) throw new Error('index.json ' + r.status); return r.json(); }),
     fetch('data/overview.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-    fetch('china-provinces.json').then(function (r) { if (!r.ok) throw new Error('china-provinces.json ' + r.status); return r.json(); })
+    fetch('china-provinces.json').then(function (r) { if (!r.ok) throw new Error('china-provinces.json ' + r.status); return r.json(); }),
+    fetch('data/province_profile.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
   ]).then(function (res) {
     state.indexData = res[0];
     state.overview = res[1];
+    state.profile = (res[3] && res[3].provinces) ? res[3].provinces : null;
+    if (state.indexData && state.indexData.prov) {
+      state.provKeyByName = {};
+      Object.keys(state.indexData.prov).forEach(function (k) { state.provKeyByName[state.indexData.prov[k]] = k; });
+    }
     if (state.overview && state.overview.provinces) {
       state.ovBy = {};
       state.overview.provinces.forEach(function (p) { state.ovBy[p.province] = p; });
@@ -556,7 +636,14 @@
       data: state.indexData.provinces,
       showEstimate: state.estimate,
       theme: state.theme,
-      onHover: function (d, name, x, y) { showTip(d, x, y, false); },
+      onHover: function (d, name, x, y) {
+        // 手机上刚点开的那条提示不要被随后的 pointerleave 顶掉
+        if (window.innerWidth < 860 && tipEl.dataset.pinned === '1' && tipEl.classList.contains('show')) {
+          moveTip(x, y);
+          return;
+        }
+        showTip(d, x, y, false);
+      },
       onMove: function (x, y) { moveTip(x, y); },
       onLeave: function () { hideTip(); },
       onSelect: function (d, name) {
@@ -564,6 +651,8 @@
           x.classList.toggle('active', x.dataset.name === name);
         });
         state.map.setHighlight(name);
+        // 手机上点一下就钉住介绍卡片（桌面靠悬停就够，不必挡地图）
+        if (window.innerWidth < 860) showTip(d, window.innerWidth * 0.5, window.innerHeight * 0.44, true);
       }
     });
     state.map.setYear(state.year);

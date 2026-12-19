@@ -198,7 +198,8 @@
     /* ---------- 相机 ---------- */
     function baseDist() {
       var aspect = window.innerWidth / Math.max(1, window.innerHeight);
-      return clamp(62 * Math.pow(1.35 / Math.max(0.4, aspect), 0.8), 62, 150);
+      // 竖屏横向视野窄，退远些才装得下整个中国，否则省份标签糊成一团
+      return clamp(62 * Math.pow(1.35 / Math.max(0.4, aspect), 1.12), 62, 300);
     }
 
     var view = { yaw: -0.18, pitch: 0.72, dist: baseDist() };
@@ -224,6 +225,10 @@
     var hovered = null;
 
     canvas.addEventListener('pointerdown', function (e) {
+      // 手一按就要把射线坐标更新到位：手机上常常「按下即抬起」，没有 pointermove，
+      // 不更新的话 pick() 用的是上一次的旧坐标，点了没反应
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
       pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
       var n = Object.keys(pointers).length;
       if (n === 1) {
@@ -250,7 +255,7 @@
         var a = pointers[ids[0]], b = pointers[ids[1]];
         var d = Math.hypot(a.x - b.x, a.y - b.y);
         if (pinchStart > 0 && d > 0) {
-          view.dist = clamp(pinchDist * pinchStart / d, 40, 120);
+          view.dist = clamp(pinchDist * pinchStart / d, 40, 260);
           goal.dist = view.dist;
         }
         return;
@@ -296,7 +301,7 @@
     canvas.addEventListener('wheel', function (e) {
       e.preventDefault();
       var k = Math.exp((e.deltaY || 0) * 0.0012);
-      view.dist = clamp(view.dist * k, 40, 120);
+      view.dist = clamp(view.dist * k, 40, 260);
       goal.dist = view.dist;
     }, { passive: false });
 

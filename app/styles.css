@@ -782,3 +782,55 @@ html[data-theme="light"] .modal-body .warn {
   .map-label { font-size: 10px; padding: 1px 5px; }
   .hintbar { display: none; }
 }
+
+/* ---------- 省份画像：什么便宜、什么贵（悬停提示里的那段） ---------- */
+.tip { max-width: 320px; }
+.tip .pc {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(120, 160, 210, .28);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tip .pc-line { display: flex; gap: 6px; font-size: 12px; line-height: 1.5; color: #cfdcee; }
+.tip .pc-line .t {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  height: 17px;
+  line-height: 15px;
+}
+.tip .pc-line .t.down { background: rgba(16, 138, 75, .22); color: #6ee7a8; border: 1px solid rgba(16, 138, 75, .5); }
+.tip .pc-line .t.up { background: rgba(179, 26, 23, .22); color: #ff9a8f; border: 1px solid rgba(179, 26, 23, .5); }
+.tip .pc-line .t.flat { background: rgba(120, 160, 210, .16); color: #a9c0dc; border: 1px solid rgba(120, 160, 210, .35); }
+.tip .pc-line i { font-style: normal; font-variant-numeric: tabular-nums; }
+.tip .pc-line i.down { color: #6ee7a8; }
+.tip .pc-line i.up { color: #ff9a8f; }
+.tip .pc-eg {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #9fb2cc;
+}
+.tip .pc-eg b { color: #e8f1ff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tip .pc-note { font-size: 10.5px; color: #6f819a; }
+
+html[data-theme="light"] .tip .pc { border-top-color: rgba(40, 70, 110, .18); }
+html[data-theme="light"] .tip .pc-line { color: #1e2b3a; }
+html[data-theme="light"] .tip .pc-line .t.down { background: rgba(16, 138, 75, .1); color: #0b7a44; border-color: rgba(16, 138, 75, .35); }
+html[data-theme="light"] .tip .pc-line .t.up { background: rgba(179, 26, 23, .1); color: #a8201d; border-color: rgba(179, 26, 23, .35); }
+html[data-theme="light"] .tip .pc-line .t.flat { background: rgba(40, 70, 110, .08); color: #43536a; border-color: rgba(40, 70, 110, .25); }
+html[data-theme="light"] .tip .pc-line i.down { color: #0b7a44; }
+html[data-theme="light"] .tip .pc-line i.up { color: #a8201d; }
+html[data-theme="light"] .tip .pc-eg { color: #4d5f76; }
+html[data-theme="light"] .tip .pc-eg b { color: #101a26; }
+html[data-theme="light"] .tip .pc-note { color: #7b8aa0; }
+
+/* 手机：悬停提示改成点按气泡，宽度跟着屏幕走 */
+@media (max-width: 860px) {
+  .tip { min-width: 0; max-width: calc(100vw - 40px); }
+  .tip .pc-line { font-size: 11.5px; }
+}

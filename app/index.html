@@ -6,7 +6,7 @@
 <title>健健查药价 · 中国医疗费用地形图</title>
 <meta name="description" content="用三维地形看全国各省「医疗服务 + 药品」总体价格水平：高度越低越「夯」（便宜），越高越「拉」（贵）；可切换综合 / 医疗服务 / 药品，并拉动时间轴查看 1980—2026 的演变。" />
 <meta name="theme-color" content="#eef3fa" />
-<link rel="stylesheet" href="styles.css?v=theme-2" />
+<link rel="stylesheet" href="styles.css?v=theme-4" />
 <script>
   (function () {
     var t = null;
@@ -18,8 +18,54 @@
     document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
+<style id="cn-mobile">
+  /* 中国版手机布局：顶栏拆成「标题 / 口径 / 按钮」三行，标题不再被挤成竖排 */
+  @media (max-width: 860px) {
+    .cn-page .topbar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding: 10px 12px 6px;
+    }
+    .cn-page .brand { align-items: center; }
+    .cn-page .brand-text h1 {
+      font-size: 16px;
+      white-space: nowrap;
+      letter-spacing: .02em;
+    }
+    .cn-page #modes {
+      flex: 1 0 100%;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .cn-page #modes .mode {
+      padding: 7px 2px;
+      font-size: 12px;
+      text-align: center;
+    }
+    .cn-page .actions {
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cn-page .actions > * { flex: 0 0 auto; }
+    .cn-page .actions .ghost { padding: 6px 8px; font-size: 11.5px; }
+    /* 大年份退回右下角水印，别被按钮压住 */
+    .cn-page .clock {
+      top: auto;
+      bottom: 92px;
+      right: 14px;
+      text-align: right;
+    }
+    .cn-page .clock .year { font-size: 28px; opacity: .92; }
+    .cn-page .legend-lite { top: auto; bottom: 176px; left: 12px; right: 12px; line-height: 1.7; }
+    .cn-page .era-note { display: none; }
+  }
+</style>
 </head>
-<body>
+<body class="cn-page">
 <canvas id="gl" aria-label="中国医疗费用三维地形图"></canvas>
 <div class="sky"></div>
 <div class="labels" id="labels"></div>
