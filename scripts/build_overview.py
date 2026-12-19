@@ -132,8 +132,43 @@ for prov, rs in ratios.items():
 # 旧模型（price index）用于历史轨迹
 old = {p["province"]: p for p in idx.get("provinces", [])}
 
-years = [y["year"] for y in idx.get("years", [])] or [1980, 1990, 2000, 2010, 2020, 2026]
+ANCHORS = [y["year"] for y in idx.get("years", [])] or [1980, 1990, 2000, 2010, 2020, 2026]
 yinfo = {y["year"]: y for y in idx.get("years", [])}
+# 时间轴细化到逐年：1980–2026 共 47 档。锚点（政策节点）之间线性插值，2026 为实测。
+years = list(range(min(ANCHORS), 2027))
+
+
+def interp(hist, y):
+    """hist: {"1980": v, ...} → 逐年线性插值；只在锚点区间内插，不外推。"""
+    kv = {}
+    for k, v in (hist or {}).items():
+        try:
+            if v is not None:
+                kv[int(k)] = float(v)
+        except (TypeError, ValueError):
+            continue
+    if not kv:
+        return None
+    if y in kv:
+        return kv[y]
+    lo = max([a for a in kv if a <= y], default=None)
+    hi = min([a for a in kv if a >= y], default=None)
+    if lo is None and hi is None:
+        return None
+    if lo is None:
+        return kv[hi]
+    if hi is None:
+        return kv[lo]
+    if hi == lo:
+        return kv[lo]
+    return kv[lo] + (kv[hi] - kv[lo]) * (y - lo) / (hi - lo)
+
+
+def near_label(y):
+    """非锚点年份沿用最近一个政策节点的说法，并标 interpolated"""
+    base = [a for a in ANCHORS if a <= y] or ANCHORS[:1]
+    a = base[-1]
+    return yinfo.get(a, {}).get("label", ""), yinfo.get(a, {}).get("note", "")
 
 provinces = []
 for name in sorted(set(list(med_lv.keys()) + list(drug.keys()))):
@@ -160,7 +195,7 @@ for name in sorted(set(list(med_lv.keys()) + list(drug.keys()))):
         rec["basis_note"] = "仅药品"
 
     # 历史轨迹
-    idx2026 = o.get("history", {}).get("2026") if o else None
+    idx2026 = interp((o or {}).get("history", {}).get("drug"), 2026) if o else None
     hist = {"all": {}, "med": {}, "drug": {}}
     for y in years:
         dv = None
@@ -168,7 +203,7 @@ for name in sorted(set(list(med_lv.keys()) + list(drug.keys()))):
             if y == 2026 or not idx2026:
                 dv = rec["drug"]
             else:
-                hy = (o.get("history") or {}).get(str(y))
+                hy = interp((o.get("history") or {}).get("drug"), y)
                 dv = round(rec["drug"] * (hy / idx2026), 1) if hy else rec["drug"]
         hist["med"][str(y)] = rec["med"]
         hist["drug"][str(y)] = dv
@@ -196,6 +231,7 @@ out = {
         "drug_provinces": sum(1 for p in provinces if p["drug"] is not None),
         "medical_items": med.get("meta", {}).get("items"),
         "medical_priced": med.get("meta", {}).get("priced"),
+        "index_guard": med.get("meta", {}).get("index_guard"),
         "drug_records": sum(p["drug_records"] for p in provinces),
         "drug_baskets": sum(1 for k, v in bags.items() if len(v) >= 2),
         "method": [
@@ -203,12 +239,15 @@ out = {
             "药品：把 " + f"{len(caps.get('entries', [])):,}" + " 条省级挂网价/集采中选价/医保支付标准按「通用名 + 剂量 + 包装」归一后做成跨省篮子（不同省份规格写法差异已统一），同一篮子至少 2 省有价（共 " +
             str(sum(1 for k, v in bags.items() if len(v) >= 2)) + " 个篮子），各省价格 ÷ 篮子全国中位价，取几何均值 ×100；可比值 <5 个的省不纳入。",
             "综合：医疗与药品各占一半，几何平均合成 100 × √(医疗/100 × 药品/100)；某省缺一侧时只显示有数据的一侧，地图提示标「仅医疗 / 仅药品」。",
-            "历史年份：药品按政策阶段模型轨迹等比缩放到 2026 实测水平；医疗服务没有公开历史价，按现状水平代入，不虚构调价。只有 2026 是实测。",
+            "历史年份（逐年 1980–2026，共 47 档）：药品按 1980/1990/2000/2010/2020/2026 六个政策节点的模型轨迹逐年线性插值，再等比缩放到 2026 实测水平；医疗服务没有公开历史价，各年沿用现状水平、不虚构调价。只有 2026 是实测，1981–2025 均为推演。",
         ],
     },
     "years": [
-        {"year": y, "label": yinfo.get(y, {}).get("label", str(y)),
-         "note": yinfo.get(y, {}).get("note", ""), "measured": y == 2026}
+        ({"year": y, "label": yinfo[y]["label"], "note": yinfo[y].get("note", ""), "measured": (y == 2026)}
+         if y in yinfo else
+         {"year": y, "label": near_label(y)[0] + "·插值",
+          "note": (near_label(y)[1] + "（" + str(y) + " 年数据为按政策节点线性插值的推演值）").strip(),
+          "measured": False})
         for y in years
     ],
     "provinces": provinces,

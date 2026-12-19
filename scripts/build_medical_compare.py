@@ -231,8 +231,16 @@ def build_baskets(items_by_prov, prov_name):
     return code_baskets[:8000], name_baskets[:8000]
 
 
-def levels(baskets, provinces):
+def levels(baskets, provinces, max_spread=3.0):
+    """省份价格水平指数（100 = 全国中位）。
+
+    口径守卫：同一个国家编码下，如果各省报价最高/最低超过 max_spread 倍，多半不是“真贵/真便宜”，
+    而是国家码把多个旧项目合并后、各省只映射了其中不同子项（例：012410000120000 山东报“上消化道内镜检查费”
+    370 元整包，别的省报旧码 310901003“硬性食管镜”45 元）。这类篮子只用于榜单展示，不进指数。
+    """
     ratios = {p["key"]: [] for p in provinces}
+    loose = {p["key"]: [] for p in provinces}
+    dropped = 0
     for b in baskets:
         ps = [v for v in b["p"].values() if v]
         if len(ps) < 3:
@@ -240,30 +248,43 @@ def levels(baskets, provinces):
         med = statistics.median(ps)
         if not med:
             continue
+        wide = (max(ps) / min(ps)) > max_spread
+        if wide:
+            dropped += 1
         for k, v in b["p"].items():
             if k in ratios and v:
-                ratios[k].append(v / med)
+                loose[k].append(v / med)
+                if not wide:
+                    ratios[k].append(v / med)
+
+    def agg(rs):
+        rs = sorted(rs)
+        if len(rs) < 5:
+            return None, None, None, None
+        q1 = rs[int(len(rs) * .25)]
+        q3 = rs[int(len(rs) * .75)]
+        core = [r for r in rs if 0.2 <= r <= 5] or rs
+        gm = math.exp(sum(math.log(r) for r in core) / len(core))
+        return gm, statistics.median(rs), q1, q3
+
     out = []
     for p in provinces:
         rs = ratios[p["key"]]
-        rs.sort()
-        if len(rs) >= 5:
-            q1 = rs[int(len(rs) * .25)]
-            q3 = rs[int(len(rs) * .75)]
-            # 中位比在“各省都抄国家上限”的项目上会整片等于 1.0，改用截尾几何均值做主指标
-            core = [r for r in rs if 0.2 <= r <= 5] or rs
-            gm = math.exp(sum(math.log(r) for r in core) / len(core))
-        else:
-            q1 = q3 = gm = None
+        gm, md, q1, q3 = agg(rs)
+        gml, mdl, _, _ = agg(loose[p["key"]])
         out.append({
             "key": p["key"], "province": p["province"],
             "index": round(gm * 100, 1) if gm else None,
-            "median": round(statistics.median(rs) * 100, 1) if len(rs) >= 5 else None,
+            "median": round(md * 100, 1) if md else None,
             "p25": round(q1 * 100, 1) if q1 else None,
             "p75": round(q3 * 100, 1) if q3 else None,
             "baskets": len(rs),
+            "index_loose": round(gml * 100, 1) if gml else None,
+            "baskets_loose": len(loose[p["key"]]),
         })
-    return out
+    out_spread = {"max_spread": max_spread, "baskets_dropped": dropped,
+                  "note": "同码篮子内省际价差 > " + str(max_spread) + " 倍的视为「国家码合并了不同旧子项」，只展示不入指数"}
+    return out, out_spread
 
 
 MISSING = [
@@ -296,7 +317,7 @@ def diag_stats(items_by_prov):
 def main():
     provinces, items_by_prov = load()
     code_b, name_b = build_baskets(items_by_prov, provinces)
-    lv = levels(code_b + name_b, provinces)
+    lv, spread = levels(code_b + name_b, provinces)
     payload = {
         "meta": {
             "title": "医疗项目价全国对比",
@@ -307,20 +328,21 @@ def main():
             "code_baskets": len(code_b),
 
             "name_baskets": len(name_b),
-            "method": "同码/同名项目跨省比对：单省价 ÷ 全国中位价，取比值（0.2–5 倍区间）的几何均值 = 价格水平指数（100=全国中位，可比值<5 项不计）",
+            "method": "同码/同名项目跨省比对：单省价 ÷ 全国中位价，取比值（0.2–5 倍区间）的几何均值 = 价格水平指数（100=全国中位，可比值<5 项不计）；同码篮子内省际价差 >3 倍视为「国家码合并了不同旧子项」，只展示不进指数",
+            "index_guard": spread,
         },
         "provinces": provinces,
         "levels": lv,
         "missing": [m for m in MISSING
                     if not any(p["province"] == m["province"] and p["count"] > 0 for p in provinces)],
-        "diag": {**diag_stats(items_by_prov), "mapped": MAPPED_STATS},
+        "diag": {**diag_stats(items_by_prov), "mapped": MAPPED_STATS, "index_guard": spread},
         "code_baskets": code_b,
         "name_baskets": name_b,
     }
     OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"省份 {len(provinces)}｜项目 {payload['meta']['items']}｜同码比价 {len(code_b)}｜同名比价 {len(name_b)}")
     for p, l in zip(provinces, lv):
-        print(f"  {p['province']:4s} {p['count']:6d} 项 / {p['priced']:6d} 有价  指数 {l['index']}  可比值 {l['baskets']}")
+        print(f"  {p['province']:4s} {p['count']:6d} 项 / {p['priced']:6d} 有价  指数 {l['index']}（不限极差 {l['index_loose']}）  可比值 {l['baskets']}")
     print("->", OUT, round(OUT.stat().st_size / 1e6, 2), "MB")
 
 

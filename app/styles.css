@@ -403,6 +403,7 @@ html[data-theme="light"] .modes .mode.on { color: #fff; }
   transition: color .15s;
 }
 .ticks span.on { color: #fff; }
+.ticks span.dim { color: transparent; }   /* 逐年 47 档：非逢 5 年份只留占位，不显示数字 */
 .era-note {
   margin-top: 8px;
   font-size: 11px;
