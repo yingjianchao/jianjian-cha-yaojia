@@ -18,8 +18,70 @@
     document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
+<style id="world-mobile">
+  /* 桌面上把左侧排名榜收窄，少挡地图 */
+  @media (min-width: 861px) {
+    .world-page .rank-panel { width: 268px; }
+    .world-page .rank-list { font-size: 13px; }
+  }
+  /* 全球版页面专用：手机上把顶栏拆成三行，避免标题被挤成竖排 */
+  @media (max-width: 860px) {
+    .world-page .topbar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding: 10px 12px 6px;
+    }
+    .world-page .brand { align-items: center; }
+    .world-page .brand-text h1 {
+      font-size: 16px;
+      white-space: nowrap;
+      letter-spacing: .02em;
+    }
+    .world-page .actions {
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 2px;
+    }
+    .world-page .actions > * { flex: 0 0 auto; }
+    /* 口径按钮独占一行（4 等分），其余按钮第二行横向滚动 */
+    .world-page #modes {
+      order: -1;
+      flex: 1 0 100%;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .world-page #modes .mode {
+      padding: 7px 2px;
+      font-size: 11.5px;
+      white-space: nowrap;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    /* 手机上顶栏会占掉 2 行，大年份不再压在右上角，改为右下角水印 */
+    .world-page .clock {
+      top: auto;
+      bottom: 96px;
+      right: 14px;
+      text-align: right;
+    }
+    .world-page .clock .year { font-size: 30px; opacity: .9; }
+    .world-page .legend-lite { top: 148px; left: 12px; right: 12px; line-height: 1.6; }
+    .world-page .timeline { bottom: 8px; }
+    .world-page .ticks span { font-size: 9.5px; }
+    .world-page .rank-panel { bottom: 118px; max-height: 46vh; }
+    .world-page .rank-list { font-size: 12.5px; }
+  }
+  @media (max-width: 420px) {
+    .world-page .clock .year { font-size: 26px; }
+  }
+</style>
 </head>
-<body>
+<body class="world-page">
 <canvas id="gl" aria-label="全球医疗费用三维地形图"></canvas>
 <div class="sky"></div>
 <div class="labels" id="labels"></div>
@@ -102,7 +164,7 @@
 </div>
 
 <script src="vendor/three.min.js"></script>
-<script src="world3d.js?v=w1"></script>
-<script src="world-app.js?v=w1"></script>
+<script src="world3d.js?v=w3"></script>
+<script src="world-app.js?v=w3"></script>
 </body>
 </html>

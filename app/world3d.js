@@ -54,7 +54,12 @@
   };
 
   // 只给这些国家挂常显标签，避免 177 国标签糊成一片
-  var LABEL_ISO = ['CHN', 'USA', 'JPN', 'DEU', 'IND', 'BRA', 'RUS', 'GBR', 'FRA', 'CHE', 'KOR', 'AUS', 'CAN', 'MEX', 'NGA', 'ZAF'];
+  var LABEL_ISO = ['CHN', 'USA', 'JPN', 'DEU', 'IND', 'BRA', 'RUS', 'FRA', 'AUS', 'CAN', 'MEX', 'NGA', 'ZAF'];
+  // 手机上横向空间只有桌面的一半，欧洲小国标签会糊成一团，只留几个大国
+  var LABEL_ISO_NARROW = ['CHN', 'USA', 'IND', 'BRA'];
+  function labelSet() {
+    return window.innerWidth < 700 ? LABEL_ISO_NARROW : LABEL_ISO;
+  }
 
   function create(opts) {
     var canvas = opts.canvas;
@@ -174,7 +179,7 @@
       var worldCenter = root.localToWorld(center.clone());
 
       var label = null;
-      if (labelHost && LABEL_ISO.indexOf(iso) >= 0) {
+      if (labelHost && labelSet().indexOf(iso) >= 0) {
         label = document.createElement('div');
         label.className = 'map-label';
         label.innerHTML = '<b>' + data.name + '</b><span></span>';
@@ -193,12 +198,18 @@
     /* ---------- 相机 ---------- */
     function baseDist() {
       var aspect = window.innerWidth / Math.max(1, window.innerHeight);
-      return clamp(320 * Math.pow(1.6 / Math.max(0.4, aspect), 0.75), 250, 560);
+      // 竖屏（手机）横向视野窄，必须退得更远才能看到整张世界地图
+      return clamp(330 * Math.pow(1.6 / Math.max(0.4, aspect), 0.66), 250, 760);
     }
 
-    var view = { yaw: -0.05, pitch: 0.62, dist: baseDist() };
+    function basePitch() { return window.innerWidth < 700 ? 0.54 : 0.62; }
+    // 竖屏上半屏被顶栏占掉、下半屏留白，抬高相机目标点把地图压到视觉中间
+    function baseTy() { return window.innerWidth < 700 ? 5.4 : 1.2; }
+    // 桌面上左侧排名榜会压住美洲，把地图中心右移一点让开
+    function baseTx() { return window.innerWidth >= 700 ? -20 : 0; }
+    var view = { yaw: -0.05, pitch: basePitch(), dist: baseDist() };
     var target = new THREE.Vector3(0, 1.2, 4);
-    var goal = { yaw: view.yaw, pitch: view.pitch, dist: view.dist, tx: target.x, ty: target.y, tz: target.z };
+    var goal = { yaw: view.yaw, pitch: view.pitch, dist: view.dist, tx: target.x + baseTx(), ty: target.y + (baseTy() - 1.2), tz: target.z };
     var focusIso = null;
 
     function applyCamera() {
@@ -245,7 +256,7 @@
         var a = pointers[ids[0]], b = pointers[ids[1]];
         var d = Math.hypot(a.x - b.x, a.y - b.y);
         if (pinchStart > 0 && d > 0) {
-          view.dist = clamp(pinchDist * pinchStart / d, 150, 620);
+          view.dist = clamp(pinchDist * pinchStart / d, 140, 1300);
           goal.dist = view.dist;
         }
         return;
@@ -291,7 +302,7 @@
     canvas.addEventListener('wheel', function (e) {
       e.preventDefault();
       var k = Math.exp((e.deltaY || 0) * 0.0012);
-      view.dist = clamp(view.dist * k, 150, 620);
+      view.dist = clamp(view.dist * k, 140, 1300);
       goal.dist = view.dist;
     }, { passive: false });
 
@@ -320,7 +331,7 @@
       focusIso = iso;
       setHighlight(iso);
       if (!iso) {
-        goal.tx = 0; goal.ty = 1.2; goal.tz = 4; goal.dist = baseDist();
+        goal.tx = baseTx(); goal.ty = baseTy(); goal.tz = 4; goal.dist = baseDist();
         return;
       }
       var p = countries.filter(function (x) { return x.iso === iso; })[0];
@@ -436,7 +447,7 @@
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      if (!focusIso) goal.dist = baseDist();
+      if (!focusIso) { goal.dist = baseDist(); goal.pitch = basePitch(); goal.ty = baseTy(); goal.tx = baseTx(); }
     }
     window.addEventListener('resize', resize);
 
