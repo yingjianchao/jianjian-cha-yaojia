@@ -352,6 +352,11 @@
         '同码 ' + CODE_B.length.toLocaleString() + ' 组是国码口径下“能对上的全部”，不是抽样；换成同名口径能扩到 ' +
         NAME_B.length.toLocaleString() + ' 组，但同名会比进单位不同、内涵不同的项目，得看“单位”列自己判断。</span>';
     }
+    if (DIAG && DIAG.index_guard) {
+      var g = DIAG.index_guard;
+      extra += '。<br><span class="mini">指数口径守卫：同码篮子内省际价差 &gt; ' + g.max_spread + ' 倍的 <b>' +
+        (g.baskets_dropped || 0).toLocaleString() + '</b> 个篮子，判为“国家码把几个旧子项合并成一个、各省报的是不同子项”（例如山东按「上消化道内镜检查费」整包报 370 元，别的省只报旧码「硬性食管镜」45 元），只在明细里展示、<b>不计入省份价格指数</b>，否则会算出假倍数。</span>';
+    }
     $('covStat').innerHTML = '覆盖 ' + PROVS.length + ' 个省级单位，共 ' + items.toLocaleString() +
       ' 条项目记录（' + priced.toLocaleString() + ' 条带价格）｜同码可比值 ' + CODE_B.length +
       ' 组，同名可比值 ' + NAME_B.length + ' 组' +
