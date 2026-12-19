@@ -32,6 +32,8 @@ jobs:
         run: python scripts/build_drug_caps.py
       - name: Build overall index (医疗服务 + 药品)
         run: python scripts/build_overview.py
+      - name: Build world index (全球医疗费用)
+        run: python scripts/build_world.py
       - name: Build drug data coverage
         run: python scripts/build_drug_coverage.py
       - name: build per-capita health spending
@@ -48,6 +50,7 @@ jobs:
           cp data/drug_caps.json app/data/drug_caps.json 2>/dev/null || true
           cp data/drug_coverage.json app/data/drug_coverage.json 2>/dev/null || true
           cp data/percapita_health.json app/data/percapita_health.json 2>/dev/null || true
+          cp data/world.json app/data/world.json 2>/dev/null || true
           mkdir -p app/data/medical
           cp data/medical_services/*.json app/data/medical/ 2>/dev/null || true
       - uses: actions/upload-pages-artifact@v3

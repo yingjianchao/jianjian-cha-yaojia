@@ -9,3 +9,8 @@ scripts/__pycache__/
 idx.txt
 idx*.txt
 dl/
+data/raw_world/oecd_pharma.csv
+data/raw_world/oecd_pharma_2022on.csv
+data/raw_world/GHED_*.json
+data/raw_world/gho_sample.json
+data/raw_world/wb_*.json

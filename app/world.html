@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>全球医疗费用地形图 · 健健查药价</title>
+<meta name="description" content="用三维地形看全球各国医疗费用与药品支出水平：柱高越低越「夯」（便宜），越高越「拉」（贵）；可拉动时间轴查看 2000—2025 年的变化。" />
+<meta name="theme-color" content="#eef3fa" />
+<link rel="stylesheet" href="styles.css?v=theme-2" />
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('jjcyj_theme'); } catch (e) {}
+    if (!t) {
+      var q = new URLSearchParams(location.search).get('theme');
+      t = q === 'dark' ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+</head>
+<body>
+<canvas id="gl" aria-label="全球医疗费用三维地形图"></canvas>
+<div class="sky"></div>
+<div class="labels" id="labels"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">球</div>
+    <div class="brand-text">
+      <h1>全球医疗费用地形图</h1>
+      <p>高度＝相对费用水平（100＝当年全球中位）　绿＝夯（相对便宜）　红＝拉（相对贵）</p>
+    </div>
+  </div>
+  <div class="actions">
+    <div class="modes" id="modes" role="group" aria-label="切换口径">
+      <button class="mode on" data-mode="che" type="button">人均医疗支出</button>
+      <button class="mode" data-mode="drug" type="button">药品支出</button>
+      <button class="mode" data-mode="oop" type="button">自付占比</button>
+      <button class="mode" data-mode="che_gdp" type="button">占 GDP</button>
+    </div>
+    <button id="themeBtn" class="ghost" type="button" aria-label="切换明暗背景">🌙 暗色</button>
+    <button id="btnRank" class="ghost" type="button">排名榜</button>
+    <button id="btnMethod" class="ghost" type="button">口径说明</button>
+    <a class="ghost" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">中国版</a>
+    <a class="ghost" href="medical.html" style="text-decoration:none;display:inline-flex;align-items:center">医疗项目价</a>
+  </div>
+</header>
+
+<section class="clock" id="clock">
+  <div class="year" id="yearLabel">2024</div>
+  <div class="era" id="eraLabel">最新数据年</div>
+  <div class="badge" id="yearBadge">实测</div>
+</section>
+
+<aside class="panel rank-panel" id="rankPanel" aria-label="国家排名">
+  <div class="panel-head">
+    <div>
+      <h2>国家排名</h2>
+      <p class="sub" id="rankSub">共 195 个国家</p>
+    </div>
+    <button class="icon" id="rankClose" type="button" aria-label="收起排名">×</button>
+  </div>
+  <ol class="rank-list" id="rankList"></ol>
+  <div class="panel-foot">
+    <p class="tiny">指数 100＝当年全球中位；色带与柱高按对数刻度，因为最贵与最便宜的国家差 300 倍以上。灰色＝该口径下没有公开数据。</p>
+  </div>
+</aside>
+
+<div class="legend" id="legend">
+  <div class="legend-title">相对费用水平</div>
+  <div class="legend-bar"><span>夯</span><i></i><span>拉</span></div>
+  <div class="legend-scale" id="legendScale"><span>30</span><span>100</span><span>1000</span></div>
+  <div class="legend-rows">
+    <span><b class="dot green"></b>柱高越低＝费用越低</span>
+    <span><b class="dot gray"></b>灰色＝无公开数据</span>
+  </div>
+</div>
+
+<footer class="timeline">
+  <button id="playBtn" class="play" type="button" aria-label="播放年份演变">▶</button>
+  <div class="track-wrap">
+    <input type="range" id="yearSlider" min="0" max="25" step="1" value="24" aria-label="选择年份" />
+    <div class="ticks" id="ticks"></div>
+    <div class="era-note" id="eraNote"></div>
+  </div>
+</footer>
+
+<div class="legend-lite"><i style="background:#0b8a4b"></i>夯·相对便宜<i style="background:#b31a17"></i>拉·相对贵<i style="background:#4e5a6c"></i>无数据</div>
+<div class="hintbar" id="hintbar">拖动旋转 · 滚轮或双指缩放 · 点击国家查看 · ← → 切换年份</div>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<div class="modal" id="methodModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>这张全球图是怎么算的</h2>
+      <button class="icon" id="methodClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body" id="methodBody"></div>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="world3d.js?v=w1"></script>
+<script src="world-app.js?v=w1"></script>
+</body>
+</html>
