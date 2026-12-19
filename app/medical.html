@@ -355,7 +355,7 @@
     if (DIAG && DIAG.index_guard) {
       var g = DIAG.index_guard;
       extra += '。<br><span class="mini">指数口径守卫：同码篮子内省际价差 &gt; ' + g.max_spread + ' 倍的 <b>' +
-        (g.baskets_dropped || 0).toLocaleString() + '</b> 个篮子，判为“国家码把几个旧子项合并成一个、各省报的是不同子项”（例如山东按「上消化道内镜检查费」整包报 370 元，别的省只报旧码「硬性食管镜」45 元），只在明细里展示、<b>不计入省份价格指数</b>，否则会算出假倍数。</span>';
+        (g.baskets_dropped_code != null ? g.baskets_dropped_code : (g.baskets_dropped || 0)).toLocaleString() + '</b> 个同码篮子，判为“国家码把几个旧子项合并成一个、各省报的是不同子项”（例如山东按「上消化道内镜检查费」整包报 370 元，别的省只报旧码「硬性食管镜」45 元），只在明细里展示、<b>不计入省份价格指数</b>，否则会算出假倍数。</span>';
     }
     $('covStat').innerHTML = '覆盖 ' + PROVS.length + ' 个省级单位，共 ' + items.toLocaleString() +
       ' 条项目记录（' + priced.toLocaleString() + ' 条带价格）｜同码可比值 ' + CODE_B.length +
