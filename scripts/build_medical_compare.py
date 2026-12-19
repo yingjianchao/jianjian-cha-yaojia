@@ -240,7 +240,7 @@ def levels(baskets, provinces, max_spread=3.0):
     """
     ratios = {p["key"]: [] for p in provinces}
     loose = {p["key"]: [] for p in provinces}
-    dropped = 0
+    dropped = {"code": 0, "name": 0}
     for b in baskets:
         ps = [v for v in b["p"].values() if v]
         if len(ps) < 3:
@@ -250,7 +250,7 @@ def levels(baskets, provinces, max_spread=3.0):
             continue
         wide = (max(ps) / min(ps)) > max_spread
         if wide:
-            dropped += 1
+            dropped["code" if b.get("code") else "name"] += 1
         for k, v in b["p"].items():
             if k in ratios and v:
                 loose[k].append(v / med)
@@ -282,7 +282,10 @@ def levels(baskets, provinces, max_spread=3.0):
             "index_loose": round(gml * 100, 1) if gml else None,
             "baskets_loose": len(loose[p["key"]]),
         })
-    out_spread = {"max_spread": max_spread, "baskets_dropped": dropped,
+    out_spread = {"max_spread": max_spread,
+                  "baskets_dropped": dropped["code"] + dropped["name"],
+                  "baskets_dropped_code": dropped["code"],
+                  "baskets_dropped_name": dropped["name"],
                   "note": "同码篮子内省际价差 > " + str(max_spread) + " 倍的视为「国家码合并了不同旧子项」，只展示不入指数"}
     return out, out_spread
 
